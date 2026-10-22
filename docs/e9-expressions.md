@@ -1,5 +1,7 @@
 # 常服表情：E9 队列与 latest-three 素材
 
+> 以下为 0.2.x 历史实现。0.3.0 的五款动态立绘已改用新版循环，当前规则与复验入口见 [立绘与动效说明](../src/avatar/README.md) 和 [0.3.0 更新说明](releases/v0.3.0.md)。
+
 > 0.2.1 使用经过人工验收的 latest-three 素材：新 wink/笑眼与 14.4 秒完整闭眼困倦循环。触发队列和表情保持时长不变。运行说明见 [latest-three README](../assets/sway/v4-latest-three/README.md)，当前浏览器回归入口为 `tests/browser/test_latest_three.cjs`（旧 E9 入口转调同一测试）。
 
 ## 0.2.1 latest-three 验证
