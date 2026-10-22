@@ -1,0 +1,1887 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "file": "eye0-normal-00.png",
+      "gazeBase": "eye0-normal-00-base.png",
+      "gazeMask": "eye0-normal-00-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-01.png",
+      "gazeBase": "eye0-normal-01-base.png",
+      "gazeMask": "eye0-normal-01-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.03125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-02.png",
+      "gazeBase": "eye0-normal-02-base.png",
+      "gazeMask": "eye0-normal-02-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.0625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-03.png",
+      "gazeBase": "eye0-normal-03-base.png",
+      "gazeMask": "eye0-normal-03-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.09375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-04.png",
+      "gazeBase": "eye0-normal-04-base.png",
+      "gazeMask": "eye0-normal-04-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-05.png",
+      "gazeBase": "eye0-normal-05-base.png",
+      "gazeMask": "eye0-normal-05-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.15625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-06.png",
+      "gazeBase": "eye0-normal-06-base.png",
+      "gazeMask": "eye0-normal-06-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.1875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-07.png",
+      "gazeBase": "eye0-normal-07-base.png",
+      "gazeMask": "eye0-normal-07-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.21875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-08.png",
+      "gazeBase": "eye0-normal-08-base.png",
+      "gazeMask": "eye0-normal-08-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.25,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-09.png",
+      "gazeBase": "eye0-normal-09-base.png",
+      "gazeMask": "eye0-normal-09-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.28125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-10.png",
+      "gazeBase": "eye0-normal-10-base.png",
+      "gazeMask": "eye0-normal-10-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.3125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-11.png",
+      "gazeBase": "eye0-normal-11-base.png",
+      "gazeMask": "eye0-normal-11-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.34375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-12.png",
+      "gazeBase": "eye0-normal-12-base.png",
+      "gazeMask": "eye0-normal-12-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-13.png",
+      "gazeBase": "eye0-normal-13-base.png",
+      "gazeMask": "eye0-normal-13-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.40625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-14.png",
+      "gazeBase": "eye0-normal-14-base.png",
+      "gazeMask": "eye0-normal-14-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.4375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-15.png",
+      "gazeBase": "eye0-normal-15-base.png",
+      "gazeMask": "eye0-normal-15-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.46875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-16.png",
+      "gazeBase": "eye0-normal-16-base.png",
+      "gazeMask": "eye0-normal-16-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.5,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-17.png",
+      "gazeBase": "eye0-normal-17-base.png",
+      "gazeMask": "eye0-normal-17-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.53125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-18.png",
+      "gazeBase": "eye0-normal-18-base.png",
+      "gazeMask": "eye0-normal-18-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.5625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-19.png",
+      "gazeBase": "eye0-normal-19-base.png",
+      "gazeMask": "eye0-normal-19-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.59375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-20.png",
+      "gazeBase": "eye0-normal-20-base.png",
+      "gazeMask": "eye0-normal-20-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-21.png",
+      "gazeBase": "eye0-normal-21-base.png",
+      "gazeMask": "eye0-normal-21-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.65625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-22.png",
+      "gazeBase": "eye0-normal-22-base.png",
+      "gazeMask": "eye0-normal-22-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.6875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-23.png",
+      "gazeBase": "eye0-normal-23-base.png",
+      "gazeMask": "eye0-normal-23-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.71875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-24.png",
+      "gazeBase": "eye0-normal-24-base.png",
+      "gazeMask": "eye0-normal-24-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.75,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-25.png",
+      "gazeBase": "eye0-normal-25-base.png",
+      "gazeMask": "eye0-normal-25-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.78125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-26.png",
+      "gazeBase": "eye0-normal-26-base.png",
+      "gazeMask": "eye0-normal-26-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.8125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-27.png",
+      "gazeBase": "eye0-normal-27-base.png",
+      "gazeMask": "eye0-normal-27-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.84375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-28.png",
+      "gazeBase": "eye0-normal-28-base.png",
+      "gazeMask": "eye0-normal-28-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-29.png",
+      "gazeBase": "eye0-normal-29-base.png",
+      "gazeMask": "eye0-normal-29-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.90625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-30.png",
+      "gazeBase": "eye0-normal-30-base.png",
+      "gazeMask": "eye0-normal-30-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.9375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-31.png",
+      "gazeBase": "eye0-normal-31-base.png",
+      "gazeMask": "eye0-normal-31-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.96875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-normal-32.png",
+      "gazeBase": "eye0-normal-32-base.png",
+      "gazeMask": "eye0-normal-32-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 1,
+      "smile": 0
+    },
+    {
+      "file": "eye0-smile-00.png",
+      "gazeBase": "eye0-smile-00-base.png",
+      "gazeMask": "eye0-smile-00-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-01.png",
+      "gazeBase": "eye0-smile-01-base.png",
+      "gazeMask": "eye0-smile-01-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.03125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-02.png",
+      "gazeBase": "eye0-smile-02-base.png",
+      "gazeMask": "eye0-smile-02-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.0625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-03.png",
+      "gazeBase": "eye0-smile-03-base.png",
+      "gazeMask": "eye0-smile-03-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.09375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-04.png",
+      "gazeBase": "eye0-smile-04-base.png",
+      "gazeMask": "eye0-smile-04-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-05.png",
+      "gazeBase": "eye0-smile-05-base.png",
+      "gazeMask": "eye0-smile-05-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.15625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-06.png",
+      "gazeBase": "eye0-smile-06-base.png",
+      "gazeMask": "eye0-smile-06-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.1875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-07.png",
+      "gazeBase": "eye0-smile-07-base.png",
+      "gazeMask": "eye0-smile-07-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.21875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-08.png",
+      "gazeBase": "eye0-smile-08-base.png",
+      "gazeMask": "eye0-smile-08-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.25,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-09.png",
+      "gazeBase": "eye0-smile-09-base.png",
+      "gazeMask": "eye0-smile-09-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.28125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-10.png",
+      "gazeBase": "eye0-smile-10-base.png",
+      "gazeMask": "eye0-smile-10-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.3125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-11.png",
+      "gazeBase": "eye0-smile-11-base.png",
+      "gazeMask": "eye0-smile-11-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.34375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-12.png",
+      "gazeBase": "eye0-smile-12-base.png",
+      "gazeMask": "eye0-smile-12-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-13.png",
+      "gazeBase": "eye0-smile-13-base.png",
+      "gazeMask": "eye0-smile-13-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.40625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-14.png",
+      "gazeBase": "eye0-smile-14-base.png",
+      "gazeMask": "eye0-smile-14-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.4375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-15.png",
+      "gazeBase": "eye0-smile-15-base.png",
+      "gazeMask": "eye0-smile-15-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.46875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-16.png",
+      "gazeBase": "eye0-smile-16-base.png",
+      "gazeMask": "eye0-smile-16-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.5,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-17.png",
+      "gazeBase": "eye0-smile-17-base.png",
+      "gazeMask": "eye0-smile-17-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.53125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-18.png",
+      "gazeBase": "eye0-smile-18-base.png",
+      "gazeMask": "eye0-smile-18-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.5625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-19.png",
+      "gazeBase": "eye0-smile-19-base.png",
+      "gazeMask": "eye0-smile-19-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.59375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-20.png",
+      "gazeBase": "eye0-smile-20-base.png",
+      "gazeMask": "eye0-smile-20-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-21.png",
+      "gazeBase": "eye0-smile-21-base.png",
+      "gazeMask": "eye0-smile-21-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.65625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-22.png",
+      "gazeBase": "eye0-smile-22-base.png",
+      "gazeMask": "eye0-smile-22-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.6875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-23.png",
+      "gazeBase": "eye0-smile-23-base.png",
+      "gazeMask": "eye0-smile-23-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.71875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-24.png",
+      "gazeBase": "eye0-smile-24-base.png",
+      "gazeMask": "eye0-smile-24-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.75,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-25.png",
+      "gazeBase": "eye0-smile-25-base.png",
+      "gazeMask": "eye0-smile-25-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.78125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-26.png",
+      "gazeBase": "eye0-smile-26-base.png",
+      "gazeMask": "eye0-smile-26-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.8125,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-27.png",
+      "gazeBase": "eye0-smile-27-base.png",
+      "gazeMask": "eye0-smile-27-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.84375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-28.png",
+      "gazeBase": "eye0-smile-28-base.png",
+      "gazeMask": "eye0-smile-28-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-29.png",
+      "gazeBase": "eye0-smile-29-base.png",
+      "gazeMask": "eye0-smile-29-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.90625,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-30.png",
+      "gazeBase": "eye0-smile-30-base.png",
+      "gazeMask": "eye0-smile-30-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.9375,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-31.png",
+      "gazeBase": "eye0-smile-31-base.png",
+      "gazeMask": "eye0-smile-31-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 0.96875,
+      "smile": 1
+    },
+    {
+      "file": "eye0-smile-32.png",
+      "gazeBase": "eye0-smile-32-base.png",
+      "gazeMask": "eye0-smile-32-window.png",
+      "rect": [
+        505,
+        1140,
+        390,
+        320
+      ],
+      "eye": 0,
+      "openness": 1,
+      "smile": 1
+    },
+    {
+      "file": "eye1-normal-00.png",
+      "gazeBase": "eye1-normal-00-base.png",
+      "gazeMask": "eye1-normal-00-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-01.png",
+      "gazeBase": "eye1-normal-01-base.png",
+      "gazeMask": "eye1-normal-01-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.03125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-02.png",
+      "gazeBase": "eye1-normal-02-base.png",
+      "gazeMask": "eye1-normal-02-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.0625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-03.png",
+      "gazeBase": "eye1-normal-03-base.png",
+      "gazeMask": "eye1-normal-03-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.09375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-04.png",
+      "gazeBase": "eye1-normal-04-base.png",
+      "gazeMask": "eye1-normal-04-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-05.png",
+      "gazeBase": "eye1-normal-05-base.png",
+      "gazeMask": "eye1-normal-05-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.15625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-06.png",
+      "gazeBase": "eye1-normal-06-base.png",
+      "gazeMask": "eye1-normal-06-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.1875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-07.png",
+      "gazeBase": "eye1-normal-07-base.png",
+      "gazeMask": "eye1-normal-07-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.21875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-08.png",
+      "gazeBase": "eye1-normal-08-base.png",
+      "gazeMask": "eye1-normal-08-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.25,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-09.png",
+      "gazeBase": "eye1-normal-09-base.png",
+      "gazeMask": "eye1-normal-09-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.28125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-10.png",
+      "gazeBase": "eye1-normal-10-base.png",
+      "gazeMask": "eye1-normal-10-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.3125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-11.png",
+      "gazeBase": "eye1-normal-11-base.png",
+      "gazeMask": "eye1-normal-11-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.34375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-12.png",
+      "gazeBase": "eye1-normal-12-base.png",
+      "gazeMask": "eye1-normal-12-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-13.png",
+      "gazeBase": "eye1-normal-13-base.png",
+      "gazeMask": "eye1-normal-13-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.40625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-14.png",
+      "gazeBase": "eye1-normal-14-base.png",
+      "gazeMask": "eye1-normal-14-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.4375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-15.png",
+      "gazeBase": "eye1-normal-15-base.png",
+      "gazeMask": "eye1-normal-15-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.46875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-16.png",
+      "gazeBase": "eye1-normal-16-base.png",
+      "gazeMask": "eye1-normal-16-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.5,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-17.png",
+      "gazeBase": "eye1-normal-17-base.png",
+      "gazeMask": "eye1-normal-17-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.53125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-18.png",
+      "gazeBase": "eye1-normal-18-base.png",
+      "gazeMask": "eye1-normal-18-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.5625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-19.png",
+      "gazeBase": "eye1-normal-19-base.png",
+      "gazeMask": "eye1-normal-19-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.59375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-20.png",
+      "gazeBase": "eye1-normal-20-base.png",
+      "gazeMask": "eye1-normal-20-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-21.png",
+      "gazeBase": "eye1-normal-21-base.png",
+      "gazeMask": "eye1-normal-21-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.65625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-22.png",
+      "gazeBase": "eye1-normal-22-base.png",
+      "gazeMask": "eye1-normal-22-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.6875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-23.png",
+      "gazeBase": "eye1-normal-23-base.png",
+      "gazeMask": "eye1-normal-23-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.71875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-24.png",
+      "gazeBase": "eye1-normal-24-base.png",
+      "gazeMask": "eye1-normal-24-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.75,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-25.png",
+      "gazeBase": "eye1-normal-25-base.png",
+      "gazeMask": "eye1-normal-25-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.78125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-26.png",
+      "gazeBase": "eye1-normal-26-base.png",
+      "gazeMask": "eye1-normal-26-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.8125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-27.png",
+      "gazeBase": "eye1-normal-27-base.png",
+      "gazeMask": "eye1-normal-27-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.84375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-28.png",
+      "gazeBase": "eye1-normal-28-base.png",
+      "gazeMask": "eye1-normal-28-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-29.png",
+      "gazeBase": "eye1-normal-29-base.png",
+      "gazeMask": "eye1-normal-29-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.90625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-30.png",
+      "gazeBase": "eye1-normal-30-base.png",
+      "gazeMask": "eye1-normal-30-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.9375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-31.png",
+      "gazeBase": "eye1-normal-31-base.png",
+      "gazeMask": "eye1-normal-31-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.96875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-normal-32.png",
+      "gazeBase": "eye1-normal-32-base.png",
+      "gazeMask": "eye1-normal-32-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 1,
+      "smile": 0
+    },
+    {
+      "file": "eye1-smile-00.png",
+      "gazeBase": "eye1-smile-00-base.png",
+      "gazeMask": "eye1-smile-00-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-01.png",
+      "gazeBase": "eye1-smile-01-base.png",
+      "gazeMask": "eye1-smile-01-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.03125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-02.png",
+      "gazeBase": "eye1-smile-02-base.png",
+      "gazeMask": "eye1-smile-02-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.0625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-03.png",
+      "gazeBase": "eye1-smile-03-base.png",
+      "gazeMask": "eye1-smile-03-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.09375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-04.png",
+      "gazeBase": "eye1-smile-04-base.png",
+      "gazeMask": "eye1-smile-04-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-05.png",
+      "gazeBase": "eye1-smile-05-base.png",
+      "gazeMask": "eye1-smile-05-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.15625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-06.png",
+      "gazeBase": "eye1-smile-06-base.png",
+      "gazeMask": "eye1-smile-06-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.1875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-07.png",
+      "gazeBase": "eye1-smile-07-base.png",
+      "gazeMask": "eye1-smile-07-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.21875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-08.png",
+      "gazeBase": "eye1-smile-08-base.png",
+      "gazeMask": "eye1-smile-08-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.25,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-09.png",
+      "gazeBase": "eye1-smile-09-base.png",
+      "gazeMask": "eye1-smile-09-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.28125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-10.png",
+      "gazeBase": "eye1-smile-10-base.png",
+      "gazeMask": "eye1-smile-10-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.3125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-11.png",
+      "gazeBase": "eye1-smile-11-base.png",
+      "gazeMask": "eye1-smile-11-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.34375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-12.png",
+      "gazeBase": "eye1-smile-12-base.png",
+      "gazeMask": "eye1-smile-12-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-13.png",
+      "gazeBase": "eye1-smile-13-base.png",
+      "gazeMask": "eye1-smile-13-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.40625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-14.png",
+      "gazeBase": "eye1-smile-14-base.png",
+      "gazeMask": "eye1-smile-14-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.4375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-15.png",
+      "gazeBase": "eye1-smile-15-base.png",
+      "gazeMask": "eye1-smile-15-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.46875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-16.png",
+      "gazeBase": "eye1-smile-16-base.png",
+      "gazeMask": "eye1-smile-16-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.5,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-17.png",
+      "gazeBase": "eye1-smile-17-base.png",
+      "gazeMask": "eye1-smile-17-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.53125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-18.png",
+      "gazeBase": "eye1-smile-18-base.png",
+      "gazeMask": "eye1-smile-18-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.5625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-19.png",
+      "gazeBase": "eye1-smile-19-base.png",
+      "gazeMask": "eye1-smile-19-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.59375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-20.png",
+      "gazeBase": "eye1-smile-20-base.png",
+      "gazeMask": "eye1-smile-20-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-21.png",
+      "gazeBase": "eye1-smile-21-base.png",
+      "gazeMask": "eye1-smile-21-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.65625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-22.png",
+      "gazeBase": "eye1-smile-22-base.png",
+      "gazeMask": "eye1-smile-22-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.6875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-23.png",
+      "gazeBase": "eye1-smile-23-base.png",
+      "gazeMask": "eye1-smile-23-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.71875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-24.png",
+      "gazeBase": "eye1-smile-24-base.png",
+      "gazeMask": "eye1-smile-24-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.75,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-25.png",
+      "gazeBase": "eye1-smile-25-base.png",
+      "gazeMask": "eye1-smile-25-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.78125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-26.png",
+      "gazeBase": "eye1-smile-26-base.png",
+      "gazeMask": "eye1-smile-26-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.8125,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-27.png",
+      "gazeBase": "eye1-smile-27-base.png",
+      "gazeMask": "eye1-smile-27-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.84375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-28.png",
+      "gazeBase": "eye1-smile-28-base.png",
+      "gazeMask": "eye1-smile-28-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-29.png",
+      "gazeBase": "eye1-smile-29-base.png",
+      "gazeMask": "eye1-smile-29-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.90625,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-30.png",
+      "gazeBase": "eye1-smile-30-base.png",
+      "gazeMask": "eye1-smile-30-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.9375,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-31.png",
+      "gazeBase": "eye1-smile-31-base.png",
+      "gazeMask": "eye1-smile-31-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 0.96875,
+      "smile": 1
+    },
+    {
+      "file": "eye1-smile-32.png",
+      "gazeBase": "eye1-smile-32-base.png",
+      "gazeMask": "eye1-smile-32-window.png",
+      "rect": [
+        1035,
+        1135,
+        410,
+        330
+      ],
+      "eye": 1,
+      "openness": 1,
+      "smile": 1
+    }
+  ],
+  "nativeGaze": {
+    "rangePixels": [
+      12,
+      7
+    ],
+    "alphaMode": "straight",
+    "windowChannel": "r",
+    "coordinateSpace": "original-png-pixels-y-down",
+    "eyes": [
+      {
+        "eye": 0,
+        "rect": [
+          505,
+          1140,
+          390,
+          320
+        ],
+        "iris": "eye0-iris.png",
+        "background": "eye0-background.png"
+      },
+      {
+        "eye": 1,
+        "rect": [
+          1035,
+          1135,
+          410,
+          330
+        ],
+        "iris": "eye1-iris.png",
+        "background": "eye1-background.png"
+      }
+    ]
+  },
+  "provenance": "PNG visible colors and fixed hair; ML3 eyelid/iris alpha geometry only; all eye pigments are original PNG."
+}

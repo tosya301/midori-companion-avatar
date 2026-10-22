@@ -92,7 +92,7 @@ async function post(route,body){
       await p.click('#swayBtn');
       await p.waitForFunction(()=>document.querySelector('#swayBtn').getAttribute('aria-busy')==='false');
       assert.equal(await p.locator('#avatar').getAttribute('data-sway-mode'),mode);
-      if(mode!=='off')assert(await p.locator('#avatarSwayFrame').evaluate(e=>{if(e.tagName==='IMG')return e.naturalWidth>0;const svg=e.querySelector(':scope > svg')||e.querySelector('object')?.contentDocument?.documentElement;return svg?.localName==='svg'&&Boolean(svg.querySelector('path,image'))&&e.getBoundingClientRect().width>0;}),`loaded SVG artwork: ${mode}`);
+      if(mode!=='off')assert(await p.locator('#avatarSwayFrame').evaluate(e=>{if(e.tagName==='IMG')return e.naturalWidth>0;const canvas=e.querySelector('canvas');if(canvas)return canvas.width>0&&canvas.height>0;const svg=e.querySelector(':scope > svg')||e.querySelector('object')?.contentDocument?.documentElement;return svg?.localName==='svg'&&Boolean(svg.querySelector('path,image'))&&e.getBoundingClientRect().width>0;}),`loaded artwork: ${mode}`);
       report.modes.push(mode);
     }
     report.checks.push('all seven avatar states retain original cycle and loaded assets');

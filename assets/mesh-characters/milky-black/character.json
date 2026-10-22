@@ -1,0 +1,92 @@
+{
+  "id": "milky-black",
+  "name": "奶黑",
+  "subtitle": "原始 PNG 画面 · Mesh Avatar",
+  "expressions": [
+    {
+      "id": "natural",
+      "label": "自然",
+      "pose": {}
+    },
+    {
+      "id": "daze",
+      "label": "发呆",
+      "pose": {
+        "mouthDaze": 1
+      }
+    },
+    {
+      "id": "softSmile",
+      "label": "浅笑",
+      "pose": {
+        "mouthSoftSmile": 1
+      }
+    },
+    {
+      "id": "smile",
+      "label": "微笑",
+      "pose": {
+        "mouthSmile": 1
+      }
+    },
+    {
+      "id": "thoughtful",
+      "label": "思考",
+      "pose": {
+        "mouthThoughtful": 1
+      }
+    },
+    {
+      "id": "sleepy",
+      "label": "困倦",
+      "pose": {
+        "eyeLOpen": 0.55,
+        "eyeROpen": 0.55,
+        "mouthSleepy": 1
+      }
+    },
+    {
+      "id": "surprised",
+      "label": "惊讶",
+      "pose": {
+        "mouthOpen": 0.72,
+        "mouthForm": 0.9
+      }
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "pose": {
+        "eyeLOpen": 0,
+        "eyeROpen": 0,
+        "eyeSmile": 1,
+        "eyeSmileL": 1,
+        "mouthSmile": 1
+      }
+    }
+  ],
+  "blink": {
+    "period": 10.8,
+    "onsets": [
+      2.1,
+      7
+    ],
+    "close": 0.09,
+    "hold": 0.035,
+    "open": 0.155,
+    "closeBezier": [
+      0.35,
+      0,
+      0.72,
+      1
+    ],
+    "openBezier": [
+      0.15,
+      0.55,
+      0.4,
+      1
+    ]
+  },
+  "speechReleaseSeconds": 0.24,
+  "endpointEyeFamilies": true
+}

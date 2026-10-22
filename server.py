@@ -795,7 +795,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if relative in ('help', 'help/', 'lyrics-stage/', 'moon/'):
             relative = relative.rstrip('/') + '/index.html'
         target = Path(relative)
-        if relative not in STATIC_FILES and (target.parts[0] not in STATIC_DIRS or target.suffix.lower() not in STATIC_EXTENSIONS):
+        avatar_module = target.parts[:2] == ('src', 'avatar') and target.suffix.lower() in {'.js', '.mjs', '.css'}
+        if not avatar_module and relative not in STATIC_FILES and (target.parts[0] not in STATIC_DIRS or target.suffix.lower() not in STATIC_EXTENSIONS):
             raise APIError(404, 'Not found', 'not_found')
         current = self.runtime.root
         for part in target.parts:

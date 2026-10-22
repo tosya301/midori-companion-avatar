@@ -1,0 +1,6284 @@
+{
+ "version": 1,
+ "frames": [
+  {
+   "file": "eye0-blink-00.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-00-base.png",
+   "gazeMask": "eye0-blink-00-window.png"
+  },
+  {
+   "file": "eye0-blink-01.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.015625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-01-base.png",
+   "gazeMask": "eye0-blink-01-window.png"
+  },
+  {
+   "file": "eye0-blink-02.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.03125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-02-base.png",
+   "gazeMask": "eye0-blink-02-window.png"
+  },
+  {
+   "file": "eye0-blink-03.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.046875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-03-base.png",
+   "gazeMask": "eye0-blink-03-window.png"
+  },
+  {
+   "file": "eye0-blink-04.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.0625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-04-base.png",
+   "gazeMask": "eye0-blink-04-window.png"
+  },
+  {
+   "file": "eye0-blink-05.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.078125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-05-base.png",
+   "gazeMask": "eye0-blink-05-window.png"
+  },
+  {
+   "file": "eye0-blink-06.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.09375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-06-base.png",
+   "gazeMask": "eye0-blink-06-window.png"
+  },
+  {
+   "file": "eye0-blink-07.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.109375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-07-base.png",
+   "gazeMask": "eye0-blink-07-window.png"
+  },
+  {
+   "file": "eye0-blink-08.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-08-base.png",
+   "gazeMask": "eye0-blink-08-window.png"
+  },
+  {
+   "file": "eye0-blink-09.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.140625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-09-base.png",
+   "gazeMask": "eye0-blink-09-window.png"
+  },
+  {
+   "file": "eye0-blink-10.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.15625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-10-base.png",
+   "gazeMask": "eye0-blink-10-window.png"
+  },
+  {
+   "file": "eye0-blink-11.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.171875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-11-base.png",
+   "gazeMask": "eye0-blink-11-window.png"
+  },
+  {
+   "file": "eye0-blink-12.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.1875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-12-base.png",
+   "gazeMask": "eye0-blink-12-window.png"
+  },
+  {
+   "file": "eye0-blink-13.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.203125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-13-base.png",
+   "gazeMask": "eye0-blink-13-window.png"
+  },
+  {
+   "file": "eye0-blink-14.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.21875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-14-base.png",
+   "gazeMask": "eye0-blink-14-window.png"
+  },
+  {
+   "file": "eye0-blink-15.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.234375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-15-base.png",
+   "gazeMask": "eye0-blink-15-window.png"
+  },
+  {
+   "file": "eye0-blink-16.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.25,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-16-base.png",
+   "gazeMask": "eye0-blink-16-window.png"
+  },
+  {
+   "file": "eye0-blink-17.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.265625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-17-base.png",
+   "gazeMask": "eye0-blink-17-window.png"
+  },
+  {
+   "file": "eye0-blink-18.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.28125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-18-base.png",
+   "gazeMask": "eye0-blink-18-window.png"
+  },
+  {
+   "file": "eye0-blink-19.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.296875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-19-base.png",
+   "gazeMask": "eye0-blink-19-window.png"
+  },
+  {
+   "file": "eye0-blink-20.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.3125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-20-base.png",
+   "gazeMask": "eye0-blink-20-window.png"
+  },
+  {
+   "file": "eye0-blink-21.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.328125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-21-base.png",
+   "gazeMask": "eye0-blink-21-window.png"
+  },
+  {
+   "file": "eye0-blink-22.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.34375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-22-base.png",
+   "gazeMask": "eye0-blink-22-window.png"
+  },
+  {
+   "file": "eye0-blink-23.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.359375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-23-base.png",
+   "gazeMask": "eye0-blink-23-window.png"
+  },
+  {
+   "file": "eye0-blink-24.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-24-base.png",
+   "gazeMask": "eye0-blink-24-window.png"
+  },
+  {
+   "file": "eye0-blink-25.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.390625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-25-base.png",
+   "gazeMask": "eye0-blink-25-window.png"
+  },
+  {
+   "file": "eye0-blink-26.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.40625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-26-base.png",
+   "gazeMask": "eye0-blink-26-window.png"
+  },
+  {
+   "file": "eye0-blink-27.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.421875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-27-base.png",
+   "gazeMask": "eye0-blink-27-window.png"
+  },
+  {
+   "file": "eye0-blink-28.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.4375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-28-base.png",
+   "gazeMask": "eye0-blink-28-window.png"
+  },
+  {
+   "file": "eye0-blink-29.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.453125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-29-base.png",
+   "gazeMask": "eye0-blink-29-window.png"
+  },
+  {
+   "file": "eye0-blink-30.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.46875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-30-base.png",
+   "gazeMask": "eye0-blink-30-window.png"
+  },
+  {
+   "file": "eye0-blink-31.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.484375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-31-base.png",
+   "gazeMask": "eye0-blink-31-window.png"
+  },
+  {
+   "file": "eye0-blink-32.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-32-base.png",
+   "gazeMask": "eye0-blink-32-window.png"
+  },
+  {
+   "file": "eye0-blink-33.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.515625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-33-base.png",
+   "gazeMask": "eye0-blink-33-window.png"
+  },
+  {
+   "file": "eye0-blink-34.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.53125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-34-base.png",
+   "gazeMask": "eye0-blink-34-window.png"
+  },
+  {
+   "file": "eye0-blink-35.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.546875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-35-base.png",
+   "gazeMask": "eye0-blink-35-window.png"
+  },
+  {
+   "file": "eye0-blink-36.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-36-base.png",
+   "gazeMask": "eye0-blink-36-window.png"
+  },
+  {
+   "file": "eye0-blink-37.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.578125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-37-base.png",
+   "gazeMask": "eye0-blink-37-window.png"
+  },
+  {
+   "file": "eye0-blink-38.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.59375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-38-base.png",
+   "gazeMask": "eye0-blink-38-window.png"
+  },
+  {
+   "file": "eye0-blink-39.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.609375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-39-base.png",
+   "gazeMask": "eye0-blink-39-window.png"
+  },
+  {
+   "file": "eye0-blink-40.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-40-base.png",
+   "gazeMask": "eye0-blink-40-window.png"
+  },
+  {
+   "file": "eye0-blink-41.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.640625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-41-base.png",
+   "gazeMask": "eye0-blink-41-window.png"
+  },
+  {
+   "file": "eye0-blink-42.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.65625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-42-base.png",
+   "gazeMask": "eye0-blink-42-window.png"
+  },
+  {
+   "file": "eye0-blink-43.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.671875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-43-base.png",
+   "gazeMask": "eye0-blink-43-window.png"
+  },
+  {
+   "file": "eye0-blink-44.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.6875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-44-base.png",
+   "gazeMask": "eye0-blink-44-window.png"
+  },
+  {
+   "file": "eye0-blink-45.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.703125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-45-base.png",
+   "gazeMask": "eye0-blink-45-window.png"
+  },
+  {
+   "file": "eye0-blink-46.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.71875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-46-base.png",
+   "gazeMask": "eye0-blink-46-window.png"
+  },
+  {
+   "file": "eye0-blink-47.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.734375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-47-base.png",
+   "gazeMask": "eye0-blink-47-window.png"
+  },
+  {
+   "file": "eye0-blink-48.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.75,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-48-base.png",
+   "gazeMask": "eye0-blink-48-window.png"
+  },
+  {
+   "file": "eye0-blink-49.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.765625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-49-base.png",
+   "gazeMask": "eye0-blink-49-window.png"
+  },
+  {
+   "file": "eye0-blink-50.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.78125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-50-base.png",
+   "gazeMask": "eye0-blink-50-window.png"
+  },
+  {
+   "file": "eye0-blink-51.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.796875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-51-base.png",
+   "gazeMask": "eye0-blink-51-window.png"
+  },
+  {
+   "file": "eye0-blink-52.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.8125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-52-base.png",
+   "gazeMask": "eye0-blink-52-window.png"
+  },
+  {
+   "file": "eye0-blink-53.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.828125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-53-base.png",
+   "gazeMask": "eye0-blink-53-window.png"
+  },
+  {
+   "file": "eye0-blink-54.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.84375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-54-base.png",
+   "gazeMask": "eye0-blink-54-window.png"
+  },
+  {
+   "file": "eye0-blink-55.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.859375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-55-base.png",
+   "gazeMask": "eye0-blink-55-window.png"
+  },
+  {
+   "file": "eye0-blink-56.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-56-base.png",
+   "gazeMask": "eye0-blink-56-window.png"
+  },
+  {
+   "file": "eye0-blink-57.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.890625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-57-base.png",
+   "gazeMask": "eye0-blink-57-window.png"
+  },
+  {
+   "file": "eye0-blink-58.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.90625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-58-base.png",
+   "gazeMask": "eye0-blink-58-window.png"
+  },
+  {
+   "file": "eye0-blink-59.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.921875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-59-base.png",
+   "gazeMask": "eye0-blink-59-window.png"
+  },
+  {
+   "file": "eye0-blink-60.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.9375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-60-base.png",
+   "gazeMask": "eye0-blink-60-window.png"
+  },
+  {
+   "file": "eye0-blink-61.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.953125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-61-base.png",
+   "gazeMask": "eye0-blink-61-window.png"
+  },
+  {
+   "file": "eye0-blink-62.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.96875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-62-base.png",
+   "gazeMask": "eye0-blink-62-window.png"
+  },
+  {
+   "file": "eye0-blink-63.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.984375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-63-base.png",
+   "gazeMask": "eye0-blink-63-window.png"
+  },
+  {
+   "file": "eye0-blink-64.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 1,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-blink-64-base.png",
+   "gazeMask": "eye0-blink-64-window.png"
+  },
+  {
+   "file": "eye0-soft-00.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-00-base.png",
+   "gazeMask": "eye0-soft-00-window.png"
+  },
+  {
+   "file": "eye0-soft-01.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.015625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-01-base.png",
+   "gazeMask": "eye0-soft-01-window.png"
+  },
+  {
+   "file": "eye0-soft-02.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.03125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-02-base.png",
+   "gazeMask": "eye0-soft-02-window.png"
+  },
+  {
+   "file": "eye0-soft-03.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.046875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-03-base.png",
+   "gazeMask": "eye0-soft-03-window.png"
+  },
+  {
+   "file": "eye0-soft-04.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.0625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-04-base.png",
+   "gazeMask": "eye0-soft-04-window.png"
+  },
+  {
+   "file": "eye0-soft-05.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.078125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-05-base.png",
+   "gazeMask": "eye0-soft-05-window.png"
+  },
+  {
+   "file": "eye0-soft-06.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.09375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-06-base.png",
+   "gazeMask": "eye0-soft-06-window.png"
+  },
+  {
+   "file": "eye0-soft-07.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.109375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-07-base.png",
+   "gazeMask": "eye0-soft-07-window.png"
+  },
+  {
+   "file": "eye0-soft-08.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-08-base.png",
+   "gazeMask": "eye0-soft-08-window.png"
+  },
+  {
+   "file": "eye0-soft-09.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.140625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-09-base.png",
+   "gazeMask": "eye0-soft-09-window.png"
+  },
+  {
+   "file": "eye0-soft-10.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.15625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-10-base.png",
+   "gazeMask": "eye0-soft-10-window.png"
+  },
+  {
+   "file": "eye0-soft-11.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.171875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-11-base.png",
+   "gazeMask": "eye0-soft-11-window.png"
+  },
+  {
+   "file": "eye0-soft-12.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.1875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-12-base.png",
+   "gazeMask": "eye0-soft-12-window.png"
+  },
+  {
+   "file": "eye0-soft-13.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.203125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-13-base.png",
+   "gazeMask": "eye0-soft-13-window.png"
+  },
+  {
+   "file": "eye0-soft-14.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.21875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-14-base.png",
+   "gazeMask": "eye0-soft-14-window.png"
+  },
+  {
+   "file": "eye0-soft-15.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.234375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-15-base.png",
+   "gazeMask": "eye0-soft-15-window.png"
+  },
+  {
+   "file": "eye0-soft-16.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.25,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-16-base.png",
+   "gazeMask": "eye0-soft-16-window.png"
+  },
+  {
+   "file": "eye0-soft-17.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.265625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-17-base.png",
+   "gazeMask": "eye0-soft-17-window.png"
+  },
+  {
+   "file": "eye0-soft-18.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.28125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-18-base.png",
+   "gazeMask": "eye0-soft-18-window.png"
+  },
+  {
+   "file": "eye0-soft-19.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.296875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-19-base.png",
+   "gazeMask": "eye0-soft-19-window.png"
+  },
+  {
+   "file": "eye0-soft-20.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.3125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-20-base.png",
+   "gazeMask": "eye0-soft-20-window.png"
+  },
+  {
+   "file": "eye0-soft-21.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.328125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-21-base.png",
+   "gazeMask": "eye0-soft-21-window.png"
+  },
+  {
+   "file": "eye0-soft-22.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.34375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-22-base.png",
+   "gazeMask": "eye0-soft-22-window.png"
+  },
+  {
+   "file": "eye0-soft-23.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.359375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-23-base.png",
+   "gazeMask": "eye0-soft-23-window.png"
+  },
+  {
+   "file": "eye0-soft-24.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-24-base.png",
+   "gazeMask": "eye0-soft-24-window.png"
+  },
+  {
+   "file": "eye0-soft-25.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.390625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-25-base.png",
+   "gazeMask": "eye0-soft-25-window.png"
+  },
+  {
+   "file": "eye0-soft-26.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.40625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-26-base.png",
+   "gazeMask": "eye0-soft-26-window.png"
+  },
+  {
+   "file": "eye0-soft-27.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.421875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-27-base.png",
+   "gazeMask": "eye0-soft-27-window.png"
+  },
+  {
+   "file": "eye0-soft-28.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.4375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-28-base.png",
+   "gazeMask": "eye0-soft-28-window.png"
+  },
+  {
+   "file": "eye0-soft-29.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.453125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-29-base.png",
+   "gazeMask": "eye0-soft-29-window.png"
+  },
+  {
+   "file": "eye0-soft-30.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.46875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-30-base.png",
+   "gazeMask": "eye0-soft-30-window.png"
+  },
+  {
+   "file": "eye0-soft-31.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.484375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-31-base.png",
+   "gazeMask": "eye0-soft-31-window.png"
+  },
+  {
+   "file": "eye0-soft-32.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-32-base.png",
+   "gazeMask": "eye0-soft-32-window.png"
+  },
+  {
+   "file": "eye0-soft-33.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.515625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-33-base.png",
+   "gazeMask": "eye0-soft-33-window.png"
+  },
+  {
+   "file": "eye0-soft-34.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.53125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-34-base.png",
+   "gazeMask": "eye0-soft-34-window.png"
+  },
+  {
+   "file": "eye0-soft-35.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.546875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-35-base.png",
+   "gazeMask": "eye0-soft-35-window.png"
+  },
+  {
+   "file": "eye0-soft-36.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-36-base.png",
+   "gazeMask": "eye0-soft-36-window.png"
+  },
+  {
+   "file": "eye0-soft-37.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.578125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-37-base.png",
+   "gazeMask": "eye0-soft-37-window.png"
+  },
+  {
+   "file": "eye0-soft-38.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.59375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-38-base.png",
+   "gazeMask": "eye0-soft-38-window.png"
+  },
+  {
+   "file": "eye0-soft-39.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.609375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-39-base.png",
+   "gazeMask": "eye0-soft-39-window.png"
+  },
+  {
+   "file": "eye0-soft-40.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-40-base.png",
+   "gazeMask": "eye0-soft-40-window.png"
+  },
+  {
+   "file": "eye0-soft-41.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.640625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-41-base.png",
+   "gazeMask": "eye0-soft-41-window.png"
+  },
+  {
+   "file": "eye0-soft-42.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.65625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-42-base.png",
+   "gazeMask": "eye0-soft-42-window.png"
+  },
+  {
+   "file": "eye0-soft-43.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.671875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-43-base.png",
+   "gazeMask": "eye0-soft-43-window.png"
+  },
+  {
+   "file": "eye0-soft-44.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.6875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-44-base.png",
+   "gazeMask": "eye0-soft-44-window.png"
+  },
+  {
+   "file": "eye0-soft-45.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.703125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-45-base.png",
+   "gazeMask": "eye0-soft-45-window.png"
+  },
+  {
+   "file": "eye0-soft-46.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.71875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-46-base.png",
+   "gazeMask": "eye0-soft-46-window.png"
+  },
+  {
+   "file": "eye0-soft-47.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.734375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-47-base.png",
+   "gazeMask": "eye0-soft-47-window.png"
+  },
+  {
+   "file": "eye0-soft-48.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.75,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-48-base.png",
+   "gazeMask": "eye0-soft-48-window.png"
+  },
+  {
+   "file": "eye0-soft-49.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.765625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-49-base.png",
+   "gazeMask": "eye0-soft-49-window.png"
+  },
+  {
+   "file": "eye0-soft-50.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.78125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-50-base.png",
+   "gazeMask": "eye0-soft-50-window.png"
+  },
+  {
+   "file": "eye0-soft-51.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.796875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-51-base.png",
+   "gazeMask": "eye0-soft-51-window.png"
+  },
+  {
+   "file": "eye0-soft-52.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.8125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-52-base.png",
+   "gazeMask": "eye0-soft-52-window.png"
+  },
+  {
+   "file": "eye0-soft-53.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.828125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-53-base.png",
+   "gazeMask": "eye0-soft-53-window.png"
+  },
+  {
+   "file": "eye0-soft-54.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.84375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-54-base.png",
+   "gazeMask": "eye0-soft-54-window.png"
+  },
+  {
+   "file": "eye0-soft-55.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.859375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-55-base.png",
+   "gazeMask": "eye0-soft-55-window.png"
+  },
+  {
+   "file": "eye0-soft-56.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-56-base.png",
+   "gazeMask": "eye0-soft-56-window.png"
+  },
+  {
+   "file": "eye0-soft-57.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.890625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-57-base.png",
+   "gazeMask": "eye0-soft-57-window.png"
+  },
+  {
+   "file": "eye0-soft-58.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.90625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-58-base.png",
+   "gazeMask": "eye0-soft-58-window.png"
+  },
+  {
+   "file": "eye0-soft-59.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.921875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-59-base.png",
+   "gazeMask": "eye0-soft-59-window.png"
+  },
+  {
+   "file": "eye0-soft-60.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.9375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-60-base.png",
+   "gazeMask": "eye0-soft-60-window.png"
+  },
+  {
+   "file": "eye0-soft-61.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.953125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-61-base.png",
+   "gazeMask": "eye0-soft-61-window.png"
+  },
+  {
+   "file": "eye0-soft-62.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.96875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-62-base.png",
+   "gazeMask": "eye0-soft-62-window.png"
+  },
+  {
+   "file": "eye0-soft-63.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.984375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-63-base.png",
+   "gazeMask": "eye0-soft-63-window.png"
+  },
+  {
+   "file": "eye0-soft-64.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 1,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-soft-64-base.png",
+   "gazeMask": "eye0-soft-64-window.png"
+  },
+  {
+   "file": "eye0-smile-00.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-00-base.png",
+   "gazeMask": "eye0-smile-00-window.png"
+  },
+  {
+   "file": "eye0-smile-01.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.015625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-01-base.png",
+   "gazeMask": "eye0-smile-01-window.png"
+  },
+  {
+   "file": "eye0-smile-02.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.03125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-02-base.png",
+   "gazeMask": "eye0-smile-02-window.png"
+  },
+  {
+   "file": "eye0-smile-03.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.046875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-03-base.png",
+   "gazeMask": "eye0-smile-03-window.png"
+  },
+  {
+   "file": "eye0-smile-04.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.0625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-04-base.png",
+   "gazeMask": "eye0-smile-04-window.png"
+  },
+  {
+   "file": "eye0-smile-05.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.078125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-05-base.png",
+   "gazeMask": "eye0-smile-05-window.png"
+  },
+  {
+   "file": "eye0-smile-06.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.09375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-06-base.png",
+   "gazeMask": "eye0-smile-06-window.png"
+  },
+  {
+   "file": "eye0-smile-07.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.109375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-07-base.png",
+   "gazeMask": "eye0-smile-07-window.png"
+  },
+  {
+   "file": "eye0-smile-08.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-08-base.png",
+   "gazeMask": "eye0-smile-08-window.png"
+  },
+  {
+   "file": "eye0-smile-09.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.140625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-09-base.png",
+   "gazeMask": "eye0-smile-09-window.png"
+  },
+  {
+   "file": "eye0-smile-10.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.15625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-10-base.png",
+   "gazeMask": "eye0-smile-10-window.png"
+  },
+  {
+   "file": "eye0-smile-11.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.171875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-11-base.png",
+   "gazeMask": "eye0-smile-11-window.png"
+  },
+  {
+   "file": "eye0-smile-12.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.1875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-12-base.png",
+   "gazeMask": "eye0-smile-12-window.png"
+  },
+  {
+   "file": "eye0-smile-13.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.203125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-13-base.png",
+   "gazeMask": "eye0-smile-13-window.png"
+  },
+  {
+   "file": "eye0-smile-14.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.21875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-14-base.png",
+   "gazeMask": "eye0-smile-14-window.png"
+  },
+  {
+   "file": "eye0-smile-15.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.234375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-15-base.png",
+   "gazeMask": "eye0-smile-15-window.png"
+  },
+  {
+   "file": "eye0-smile-16.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.25,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-16-base.png",
+   "gazeMask": "eye0-smile-16-window.png"
+  },
+  {
+   "file": "eye0-smile-17.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.265625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-17-base.png",
+   "gazeMask": "eye0-smile-17-window.png"
+  },
+  {
+   "file": "eye0-smile-18.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.28125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-18-base.png",
+   "gazeMask": "eye0-smile-18-window.png"
+  },
+  {
+   "file": "eye0-smile-19.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.296875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-19-base.png",
+   "gazeMask": "eye0-smile-19-window.png"
+  },
+  {
+   "file": "eye0-smile-20.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.3125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-20-base.png",
+   "gazeMask": "eye0-smile-20-window.png"
+  },
+  {
+   "file": "eye0-smile-21.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.328125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-21-base.png",
+   "gazeMask": "eye0-smile-21-window.png"
+  },
+  {
+   "file": "eye0-smile-22.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.34375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-22-base.png",
+   "gazeMask": "eye0-smile-22-window.png"
+  },
+  {
+   "file": "eye0-smile-23.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.359375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-23-base.png",
+   "gazeMask": "eye0-smile-23-window.png"
+  },
+  {
+   "file": "eye0-smile-24.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-24-base.png",
+   "gazeMask": "eye0-smile-24-window.png"
+  },
+  {
+   "file": "eye0-smile-25.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.390625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-25-base.png",
+   "gazeMask": "eye0-smile-25-window.png"
+  },
+  {
+   "file": "eye0-smile-26.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.40625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-26-base.png",
+   "gazeMask": "eye0-smile-26-window.png"
+  },
+  {
+   "file": "eye0-smile-27.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.421875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-27-base.png",
+   "gazeMask": "eye0-smile-27-window.png"
+  },
+  {
+   "file": "eye0-smile-28.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.4375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-28-base.png",
+   "gazeMask": "eye0-smile-28-window.png"
+  },
+  {
+   "file": "eye0-smile-29.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.453125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-29-base.png",
+   "gazeMask": "eye0-smile-29-window.png"
+  },
+  {
+   "file": "eye0-smile-30.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.46875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-30-base.png",
+   "gazeMask": "eye0-smile-30-window.png"
+  },
+  {
+   "file": "eye0-smile-31.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.484375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-31-base.png",
+   "gazeMask": "eye0-smile-31-window.png"
+  },
+  {
+   "file": "eye0-smile-32.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-32-base.png",
+   "gazeMask": "eye0-smile-32-window.png"
+  },
+  {
+   "file": "eye0-smile-33.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.515625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-33-base.png",
+   "gazeMask": "eye0-smile-33-window.png"
+  },
+  {
+   "file": "eye0-smile-34.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.53125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-34-base.png",
+   "gazeMask": "eye0-smile-34-window.png"
+  },
+  {
+   "file": "eye0-smile-35.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.546875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-35-base.png",
+   "gazeMask": "eye0-smile-35-window.png"
+  },
+  {
+   "file": "eye0-smile-36.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.5625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-36-base.png",
+   "gazeMask": "eye0-smile-36-window.png"
+  },
+  {
+   "file": "eye0-smile-37.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.578125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-37-base.png",
+   "gazeMask": "eye0-smile-37-window.png"
+  },
+  {
+   "file": "eye0-smile-38.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.59375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-38-base.png",
+   "gazeMask": "eye0-smile-38-window.png"
+  },
+  {
+   "file": "eye0-smile-39.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.609375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-39-base.png",
+   "gazeMask": "eye0-smile-39-window.png"
+  },
+  {
+   "file": "eye0-smile-40.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-40-base.png",
+   "gazeMask": "eye0-smile-40-window.png"
+  },
+  {
+   "file": "eye0-smile-41.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.640625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-41-base.png",
+   "gazeMask": "eye0-smile-41-window.png"
+  },
+  {
+   "file": "eye0-smile-42.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.65625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-42-base.png",
+   "gazeMask": "eye0-smile-42-window.png"
+  },
+  {
+   "file": "eye0-smile-43.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.671875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-43-base.png",
+   "gazeMask": "eye0-smile-43-window.png"
+  },
+  {
+   "file": "eye0-smile-44.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.6875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-44-base.png",
+   "gazeMask": "eye0-smile-44-window.png"
+  },
+  {
+   "file": "eye0-smile-45.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.703125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-45-base.png",
+   "gazeMask": "eye0-smile-45-window.png"
+  },
+  {
+   "file": "eye0-smile-46.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.71875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-46-base.png",
+   "gazeMask": "eye0-smile-46-window.png"
+  },
+  {
+   "file": "eye0-smile-47.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.734375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-47-base.png",
+   "gazeMask": "eye0-smile-47-window.png"
+  },
+  {
+   "file": "eye0-smile-48.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.75,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-48-base.png",
+   "gazeMask": "eye0-smile-48-window.png"
+  },
+  {
+   "file": "eye0-smile-49.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.765625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-49-base.png",
+   "gazeMask": "eye0-smile-49-window.png"
+  },
+  {
+   "file": "eye0-smile-50.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.78125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-50-base.png",
+   "gazeMask": "eye0-smile-50-window.png"
+  },
+  {
+   "file": "eye0-smile-51.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.796875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-51-base.png",
+   "gazeMask": "eye0-smile-51-window.png"
+  },
+  {
+   "file": "eye0-smile-52.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.8125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-52-base.png",
+   "gazeMask": "eye0-smile-52-window.png"
+  },
+  {
+   "file": "eye0-smile-53.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.828125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-53-base.png",
+   "gazeMask": "eye0-smile-53-window.png"
+  },
+  {
+   "file": "eye0-smile-54.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.84375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-54-base.png",
+   "gazeMask": "eye0-smile-54-window.png"
+  },
+  {
+   "file": "eye0-smile-55.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.859375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-55-base.png",
+   "gazeMask": "eye0-smile-55-window.png"
+  },
+  {
+   "file": "eye0-smile-56.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-56-base.png",
+   "gazeMask": "eye0-smile-56-window.png"
+  },
+  {
+   "file": "eye0-smile-57.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.890625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-57-base.png",
+   "gazeMask": "eye0-smile-57-window.png"
+  },
+  {
+   "file": "eye0-smile-58.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.90625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-58-base.png",
+   "gazeMask": "eye0-smile-58-window.png"
+  },
+  {
+   "file": "eye0-smile-59.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.921875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-59-base.png",
+   "gazeMask": "eye0-smile-59-window.png"
+  },
+  {
+   "file": "eye0-smile-60.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.9375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-60-base.png",
+   "gazeMask": "eye0-smile-60-window.png"
+  },
+  {
+   "file": "eye0-smile-61.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.953125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-61-base.png",
+   "gazeMask": "eye0-smile-61-window.png"
+  },
+  {
+   "file": "eye0-smile-62.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.96875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-62-base.png",
+   "gazeMask": "eye0-smile-62-window.png"
+  },
+  {
+   "file": "eye0-smile-63.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 0.984375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-63-base.png",
+   "gazeMask": "eye0-smile-63-window.png"
+  },
+  {
+   "file": "eye0-smile-64.png",
+   "rect": [
+    383,
+    492,
+    127,
+    104
+   ],
+   "eye": 0,
+   "openness": 1,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye0-smile-64-base.png",
+   "gazeMask": "eye0-smile-64-window.png"
+  },
+  {
+   "file": "eye1-blink-00.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-00-base.png",
+   "gazeMask": "eye1-blink-00-window.png"
+  },
+  {
+   "file": "eye1-blink-01.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.015625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-01-base.png",
+   "gazeMask": "eye1-blink-01-window.png"
+  },
+  {
+   "file": "eye1-blink-02.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.03125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-02-base.png",
+   "gazeMask": "eye1-blink-02-window.png"
+  },
+  {
+   "file": "eye1-blink-03.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.046875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-03-base.png",
+   "gazeMask": "eye1-blink-03-window.png"
+  },
+  {
+   "file": "eye1-blink-04.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.0625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-04-base.png",
+   "gazeMask": "eye1-blink-04-window.png"
+  },
+  {
+   "file": "eye1-blink-05.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.078125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-05-base.png",
+   "gazeMask": "eye1-blink-05-window.png"
+  },
+  {
+   "file": "eye1-blink-06.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.09375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-06-base.png",
+   "gazeMask": "eye1-blink-06-window.png"
+  },
+  {
+   "file": "eye1-blink-07.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.109375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-07-base.png",
+   "gazeMask": "eye1-blink-07-window.png"
+  },
+  {
+   "file": "eye1-blink-08.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-08-base.png",
+   "gazeMask": "eye1-blink-08-window.png"
+  },
+  {
+   "file": "eye1-blink-09.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.140625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-09-base.png",
+   "gazeMask": "eye1-blink-09-window.png"
+  },
+  {
+   "file": "eye1-blink-10.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.15625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-10-base.png",
+   "gazeMask": "eye1-blink-10-window.png"
+  },
+  {
+   "file": "eye1-blink-11.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.171875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-11-base.png",
+   "gazeMask": "eye1-blink-11-window.png"
+  },
+  {
+   "file": "eye1-blink-12.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.1875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-12-base.png",
+   "gazeMask": "eye1-blink-12-window.png"
+  },
+  {
+   "file": "eye1-blink-13.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.203125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-13-base.png",
+   "gazeMask": "eye1-blink-13-window.png"
+  },
+  {
+   "file": "eye1-blink-14.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.21875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-14-base.png",
+   "gazeMask": "eye1-blink-14-window.png"
+  },
+  {
+   "file": "eye1-blink-15.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.234375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-15-base.png",
+   "gazeMask": "eye1-blink-15-window.png"
+  },
+  {
+   "file": "eye1-blink-16.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.25,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-16-base.png",
+   "gazeMask": "eye1-blink-16-window.png"
+  },
+  {
+   "file": "eye1-blink-17.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.265625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-17-base.png",
+   "gazeMask": "eye1-blink-17-window.png"
+  },
+  {
+   "file": "eye1-blink-18.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.28125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-18-base.png",
+   "gazeMask": "eye1-blink-18-window.png"
+  },
+  {
+   "file": "eye1-blink-19.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.296875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-19-base.png",
+   "gazeMask": "eye1-blink-19-window.png"
+  },
+  {
+   "file": "eye1-blink-20.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.3125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-20-base.png",
+   "gazeMask": "eye1-blink-20-window.png"
+  },
+  {
+   "file": "eye1-blink-21.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.328125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-21-base.png",
+   "gazeMask": "eye1-blink-21-window.png"
+  },
+  {
+   "file": "eye1-blink-22.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.34375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-22-base.png",
+   "gazeMask": "eye1-blink-22-window.png"
+  },
+  {
+   "file": "eye1-blink-23.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.359375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-23-base.png",
+   "gazeMask": "eye1-blink-23-window.png"
+  },
+  {
+   "file": "eye1-blink-24.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-24-base.png",
+   "gazeMask": "eye1-blink-24-window.png"
+  },
+  {
+   "file": "eye1-blink-25.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.390625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-25-base.png",
+   "gazeMask": "eye1-blink-25-window.png"
+  },
+  {
+   "file": "eye1-blink-26.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.40625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-26-base.png",
+   "gazeMask": "eye1-blink-26-window.png"
+  },
+  {
+   "file": "eye1-blink-27.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.421875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-27-base.png",
+   "gazeMask": "eye1-blink-27-window.png"
+  },
+  {
+   "file": "eye1-blink-28.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.4375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-28-base.png",
+   "gazeMask": "eye1-blink-28-window.png"
+  },
+  {
+   "file": "eye1-blink-29.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.453125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-29-base.png",
+   "gazeMask": "eye1-blink-29-window.png"
+  },
+  {
+   "file": "eye1-blink-30.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.46875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-30-base.png",
+   "gazeMask": "eye1-blink-30-window.png"
+  },
+  {
+   "file": "eye1-blink-31.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.484375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-31-base.png",
+   "gazeMask": "eye1-blink-31-window.png"
+  },
+  {
+   "file": "eye1-blink-32.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-32-base.png",
+   "gazeMask": "eye1-blink-32-window.png"
+  },
+  {
+   "file": "eye1-blink-33.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.515625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-33-base.png",
+   "gazeMask": "eye1-blink-33-window.png"
+  },
+  {
+   "file": "eye1-blink-34.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.53125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-34-base.png",
+   "gazeMask": "eye1-blink-34-window.png"
+  },
+  {
+   "file": "eye1-blink-35.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.546875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-35-base.png",
+   "gazeMask": "eye1-blink-35-window.png"
+  },
+  {
+   "file": "eye1-blink-36.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-36-base.png",
+   "gazeMask": "eye1-blink-36-window.png"
+  },
+  {
+   "file": "eye1-blink-37.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.578125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-37-base.png",
+   "gazeMask": "eye1-blink-37-window.png"
+  },
+  {
+   "file": "eye1-blink-38.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.59375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-38-base.png",
+   "gazeMask": "eye1-blink-38-window.png"
+  },
+  {
+   "file": "eye1-blink-39.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.609375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-39-base.png",
+   "gazeMask": "eye1-blink-39-window.png"
+  },
+  {
+   "file": "eye1-blink-40.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-40-base.png",
+   "gazeMask": "eye1-blink-40-window.png"
+  },
+  {
+   "file": "eye1-blink-41.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.640625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-41-base.png",
+   "gazeMask": "eye1-blink-41-window.png"
+  },
+  {
+   "file": "eye1-blink-42.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.65625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-42-base.png",
+   "gazeMask": "eye1-blink-42-window.png"
+  },
+  {
+   "file": "eye1-blink-43.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.671875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-43-base.png",
+   "gazeMask": "eye1-blink-43-window.png"
+  },
+  {
+   "file": "eye1-blink-44.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.6875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-44-base.png",
+   "gazeMask": "eye1-blink-44-window.png"
+  },
+  {
+   "file": "eye1-blink-45.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.703125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-45-base.png",
+   "gazeMask": "eye1-blink-45-window.png"
+  },
+  {
+   "file": "eye1-blink-46.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.71875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-46-base.png",
+   "gazeMask": "eye1-blink-46-window.png"
+  },
+  {
+   "file": "eye1-blink-47.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.734375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-47-base.png",
+   "gazeMask": "eye1-blink-47-window.png"
+  },
+  {
+   "file": "eye1-blink-48.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.75,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-48-base.png",
+   "gazeMask": "eye1-blink-48-window.png"
+  },
+  {
+   "file": "eye1-blink-49.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.765625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-49-base.png",
+   "gazeMask": "eye1-blink-49-window.png"
+  },
+  {
+   "file": "eye1-blink-50.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.78125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-50-base.png",
+   "gazeMask": "eye1-blink-50-window.png"
+  },
+  {
+   "file": "eye1-blink-51.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.796875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-51-base.png",
+   "gazeMask": "eye1-blink-51-window.png"
+  },
+  {
+   "file": "eye1-blink-52.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.8125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-52-base.png",
+   "gazeMask": "eye1-blink-52-window.png"
+  },
+  {
+   "file": "eye1-blink-53.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.828125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-53-base.png",
+   "gazeMask": "eye1-blink-53-window.png"
+  },
+  {
+   "file": "eye1-blink-54.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.84375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-54-base.png",
+   "gazeMask": "eye1-blink-54-window.png"
+  },
+  {
+   "file": "eye1-blink-55.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.859375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-55-base.png",
+   "gazeMask": "eye1-blink-55-window.png"
+  },
+  {
+   "file": "eye1-blink-56.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-56-base.png",
+   "gazeMask": "eye1-blink-56-window.png"
+  },
+  {
+   "file": "eye1-blink-57.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.890625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-57-base.png",
+   "gazeMask": "eye1-blink-57-window.png"
+  },
+  {
+   "file": "eye1-blink-58.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.90625,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-58-base.png",
+   "gazeMask": "eye1-blink-58-window.png"
+  },
+  {
+   "file": "eye1-blink-59.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.921875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-59-base.png",
+   "gazeMask": "eye1-blink-59-window.png"
+  },
+  {
+   "file": "eye1-blink-60.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.9375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-60-base.png",
+   "gazeMask": "eye1-blink-60-window.png"
+  },
+  {
+   "file": "eye1-blink-61.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.953125,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-61-base.png",
+   "gazeMask": "eye1-blink-61-window.png"
+  },
+  {
+   "file": "eye1-blink-62.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.96875,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-62-base.png",
+   "gazeMask": "eye1-blink-62-window.png"
+  },
+  {
+   "file": "eye1-blink-63.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.984375,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-63-base.png",
+   "gazeMask": "eye1-blink-63-window.png"
+  },
+  {
+   "file": "eye1-blink-64.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 1,
+   "smile": 0,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-blink-64-base.png",
+   "gazeMask": "eye1-blink-64-window.png"
+  },
+  {
+   "file": "eye1-soft-00.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-00-base.png",
+   "gazeMask": "eye1-soft-00-window.png"
+  },
+  {
+   "file": "eye1-soft-01.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.015625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-01-base.png",
+   "gazeMask": "eye1-soft-01-window.png"
+  },
+  {
+   "file": "eye1-soft-02.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.03125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-02-base.png",
+   "gazeMask": "eye1-soft-02-window.png"
+  },
+  {
+   "file": "eye1-soft-03.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.046875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-03-base.png",
+   "gazeMask": "eye1-soft-03-window.png"
+  },
+  {
+   "file": "eye1-soft-04.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.0625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-04-base.png",
+   "gazeMask": "eye1-soft-04-window.png"
+  },
+  {
+   "file": "eye1-soft-05.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.078125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-05-base.png",
+   "gazeMask": "eye1-soft-05-window.png"
+  },
+  {
+   "file": "eye1-soft-06.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.09375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-06-base.png",
+   "gazeMask": "eye1-soft-06-window.png"
+  },
+  {
+   "file": "eye1-soft-07.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.109375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-07-base.png",
+   "gazeMask": "eye1-soft-07-window.png"
+  },
+  {
+   "file": "eye1-soft-08.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-08-base.png",
+   "gazeMask": "eye1-soft-08-window.png"
+  },
+  {
+   "file": "eye1-soft-09.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.140625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-09-base.png",
+   "gazeMask": "eye1-soft-09-window.png"
+  },
+  {
+   "file": "eye1-soft-10.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.15625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-10-base.png",
+   "gazeMask": "eye1-soft-10-window.png"
+  },
+  {
+   "file": "eye1-soft-11.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.171875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-11-base.png",
+   "gazeMask": "eye1-soft-11-window.png"
+  },
+  {
+   "file": "eye1-soft-12.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.1875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-12-base.png",
+   "gazeMask": "eye1-soft-12-window.png"
+  },
+  {
+   "file": "eye1-soft-13.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.203125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-13-base.png",
+   "gazeMask": "eye1-soft-13-window.png"
+  },
+  {
+   "file": "eye1-soft-14.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.21875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-14-base.png",
+   "gazeMask": "eye1-soft-14-window.png"
+  },
+  {
+   "file": "eye1-soft-15.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.234375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-15-base.png",
+   "gazeMask": "eye1-soft-15-window.png"
+  },
+  {
+   "file": "eye1-soft-16.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.25,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-16-base.png",
+   "gazeMask": "eye1-soft-16-window.png"
+  },
+  {
+   "file": "eye1-soft-17.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.265625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-17-base.png",
+   "gazeMask": "eye1-soft-17-window.png"
+  },
+  {
+   "file": "eye1-soft-18.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.28125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-18-base.png",
+   "gazeMask": "eye1-soft-18-window.png"
+  },
+  {
+   "file": "eye1-soft-19.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.296875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-19-base.png",
+   "gazeMask": "eye1-soft-19-window.png"
+  },
+  {
+   "file": "eye1-soft-20.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.3125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-20-base.png",
+   "gazeMask": "eye1-soft-20-window.png"
+  },
+  {
+   "file": "eye1-soft-21.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.328125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-21-base.png",
+   "gazeMask": "eye1-soft-21-window.png"
+  },
+  {
+   "file": "eye1-soft-22.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.34375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-22-base.png",
+   "gazeMask": "eye1-soft-22-window.png"
+  },
+  {
+   "file": "eye1-soft-23.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.359375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-23-base.png",
+   "gazeMask": "eye1-soft-23-window.png"
+  },
+  {
+   "file": "eye1-soft-24.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-24-base.png",
+   "gazeMask": "eye1-soft-24-window.png"
+  },
+  {
+   "file": "eye1-soft-25.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.390625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-25-base.png",
+   "gazeMask": "eye1-soft-25-window.png"
+  },
+  {
+   "file": "eye1-soft-26.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.40625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-26-base.png",
+   "gazeMask": "eye1-soft-26-window.png"
+  },
+  {
+   "file": "eye1-soft-27.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.421875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-27-base.png",
+   "gazeMask": "eye1-soft-27-window.png"
+  },
+  {
+   "file": "eye1-soft-28.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.4375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-28-base.png",
+   "gazeMask": "eye1-soft-28-window.png"
+  },
+  {
+   "file": "eye1-soft-29.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.453125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-29-base.png",
+   "gazeMask": "eye1-soft-29-window.png"
+  },
+  {
+   "file": "eye1-soft-30.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.46875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-30-base.png",
+   "gazeMask": "eye1-soft-30-window.png"
+  },
+  {
+   "file": "eye1-soft-31.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.484375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-31-base.png",
+   "gazeMask": "eye1-soft-31-window.png"
+  },
+  {
+   "file": "eye1-soft-32.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-32-base.png",
+   "gazeMask": "eye1-soft-32-window.png"
+  },
+  {
+   "file": "eye1-soft-33.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.515625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-33-base.png",
+   "gazeMask": "eye1-soft-33-window.png"
+  },
+  {
+   "file": "eye1-soft-34.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.53125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-34-base.png",
+   "gazeMask": "eye1-soft-34-window.png"
+  },
+  {
+   "file": "eye1-soft-35.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.546875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-35-base.png",
+   "gazeMask": "eye1-soft-35-window.png"
+  },
+  {
+   "file": "eye1-soft-36.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-36-base.png",
+   "gazeMask": "eye1-soft-36-window.png"
+  },
+  {
+   "file": "eye1-soft-37.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.578125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-37-base.png",
+   "gazeMask": "eye1-soft-37-window.png"
+  },
+  {
+   "file": "eye1-soft-38.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.59375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-38-base.png",
+   "gazeMask": "eye1-soft-38-window.png"
+  },
+  {
+   "file": "eye1-soft-39.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.609375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-39-base.png",
+   "gazeMask": "eye1-soft-39-window.png"
+  },
+  {
+   "file": "eye1-soft-40.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-40-base.png",
+   "gazeMask": "eye1-soft-40-window.png"
+  },
+  {
+   "file": "eye1-soft-41.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.640625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-41-base.png",
+   "gazeMask": "eye1-soft-41-window.png"
+  },
+  {
+   "file": "eye1-soft-42.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.65625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-42-base.png",
+   "gazeMask": "eye1-soft-42-window.png"
+  },
+  {
+   "file": "eye1-soft-43.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.671875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-43-base.png",
+   "gazeMask": "eye1-soft-43-window.png"
+  },
+  {
+   "file": "eye1-soft-44.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.6875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-44-base.png",
+   "gazeMask": "eye1-soft-44-window.png"
+  },
+  {
+   "file": "eye1-soft-45.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.703125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-45-base.png",
+   "gazeMask": "eye1-soft-45-window.png"
+  },
+  {
+   "file": "eye1-soft-46.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.71875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-46-base.png",
+   "gazeMask": "eye1-soft-46-window.png"
+  },
+  {
+   "file": "eye1-soft-47.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.734375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-47-base.png",
+   "gazeMask": "eye1-soft-47-window.png"
+  },
+  {
+   "file": "eye1-soft-48.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.75,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-48-base.png",
+   "gazeMask": "eye1-soft-48-window.png"
+  },
+  {
+   "file": "eye1-soft-49.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.765625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-49-base.png",
+   "gazeMask": "eye1-soft-49-window.png"
+  },
+  {
+   "file": "eye1-soft-50.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.78125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-50-base.png",
+   "gazeMask": "eye1-soft-50-window.png"
+  },
+  {
+   "file": "eye1-soft-51.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.796875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-51-base.png",
+   "gazeMask": "eye1-soft-51-window.png"
+  },
+  {
+   "file": "eye1-soft-52.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.8125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-52-base.png",
+   "gazeMask": "eye1-soft-52-window.png"
+  },
+  {
+   "file": "eye1-soft-53.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.828125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-53-base.png",
+   "gazeMask": "eye1-soft-53-window.png"
+  },
+  {
+   "file": "eye1-soft-54.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.84375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-54-base.png",
+   "gazeMask": "eye1-soft-54-window.png"
+  },
+  {
+   "file": "eye1-soft-55.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.859375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-55-base.png",
+   "gazeMask": "eye1-soft-55-window.png"
+  },
+  {
+   "file": "eye1-soft-56.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-56-base.png",
+   "gazeMask": "eye1-soft-56-window.png"
+  },
+  {
+   "file": "eye1-soft-57.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.890625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-57-base.png",
+   "gazeMask": "eye1-soft-57-window.png"
+  },
+  {
+   "file": "eye1-soft-58.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.90625,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-58-base.png",
+   "gazeMask": "eye1-soft-58-window.png"
+  },
+  {
+   "file": "eye1-soft-59.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.921875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-59-base.png",
+   "gazeMask": "eye1-soft-59-window.png"
+  },
+  {
+   "file": "eye1-soft-60.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.9375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-60-base.png",
+   "gazeMask": "eye1-soft-60-window.png"
+  },
+  {
+   "file": "eye1-soft-61.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.953125,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-61-base.png",
+   "gazeMask": "eye1-soft-61-window.png"
+  },
+  {
+   "file": "eye1-soft-62.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.96875,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-62-base.png",
+   "gazeMask": "eye1-soft-62-window.png"
+  },
+  {
+   "file": "eye1-soft-63.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.984375,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-63-base.png",
+   "gazeMask": "eye1-soft-63-window.png"
+  },
+  {
+   "file": "eye1-soft-64.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 1,
+   "smile": 0.22,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-soft-64-base.png",
+   "gazeMask": "eye1-soft-64-window.png"
+  },
+  {
+   "file": "eye1-smile-00.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-00-base.png",
+   "gazeMask": "eye1-smile-00-window.png"
+  },
+  {
+   "file": "eye1-smile-01.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.015625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-01-base.png",
+   "gazeMask": "eye1-smile-01-window.png"
+  },
+  {
+   "file": "eye1-smile-02.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.03125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-02-base.png",
+   "gazeMask": "eye1-smile-02-window.png"
+  },
+  {
+   "file": "eye1-smile-03.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.046875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-03-base.png",
+   "gazeMask": "eye1-smile-03-window.png"
+  },
+  {
+   "file": "eye1-smile-04.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.0625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-04-base.png",
+   "gazeMask": "eye1-smile-04-window.png"
+  },
+  {
+   "file": "eye1-smile-05.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.078125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-05-base.png",
+   "gazeMask": "eye1-smile-05-window.png"
+  },
+  {
+   "file": "eye1-smile-06.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.09375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-06-base.png",
+   "gazeMask": "eye1-smile-06-window.png"
+  },
+  {
+   "file": "eye1-smile-07.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.109375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-07-base.png",
+   "gazeMask": "eye1-smile-07-window.png"
+  },
+  {
+   "file": "eye1-smile-08.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-08-base.png",
+   "gazeMask": "eye1-smile-08-window.png"
+  },
+  {
+   "file": "eye1-smile-09.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.140625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-09-base.png",
+   "gazeMask": "eye1-smile-09-window.png"
+  },
+  {
+   "file": "eye1-smile-10.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.15625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-10-base.png",
+   "gazeMask": "eye1-smile-10-window.png"
+  },
+  {
+   "file": "eye1-smile-11.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.171875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-11-base.png",
+   "gazeMask": "eye1-smile-11-window.png"
+  },
+  {
+   "file": "eye1-smile-12.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.1875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-12-base.png",
+   "gazeMask": "eye1-smile-12-window.png"
+  },
+  {
+   "file": "eye1-smile-13.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.203125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-13-base.png",
+   "gazeMask": "eye1-smile-13-window.png"
+  },
+  {
+   "file": "eye1-smile-14.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.21875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-14-base.png",
+   "gazeMask": "eye1-smile-14-window.png"
+  },
+  {
+   "file": "eye1-smile-15.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.234375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-15-base.png",
+   "gazeMask": "eye1-smile-15-window.png"
+  },
+  {
+   "file": "eye1-smile-16.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.25,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-16-base.png",
+   "gazeMask": "eye1-smile-16-window.png"
+  },
+  {
+   "file": "eye1-smile-17.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.265625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-17-base.png",
+   "gazeMask": "eye1-smile-17-window.png"
+  },
+  {
+   "file": "eye1-smile-18.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.28125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-18-base.png",
+   "gazeMask": "eye1-smile-18-window.png"
+  },
+  {
+   "file": "eye1-smile-19.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.296875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-19-base.png",
+   "gazeMask": "eye1-smile-19-window.png"
+  },
+  {
+   "file": "eye1-smile-20.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.3125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-20-base.png",
+   "gazeMask": "eye1-smile-20-window.png"
+  },
+  {
+   "file": "eye1-smile-21.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.328125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-21-base.png",
+   "gazeMask": "eye1-smile-21-window.png"
+  },
+  {
+   "file": "eye1-smile-22.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.34375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-22-base.png",
+   "gazeMask": "eye1-smile-22-window.png"
+  },
+  {
+   "file": "eye1-smile-23.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.359375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-23-base.png",
+   "gazeMask": "eye1-smile-23-window.png"
+  },
+  {
+   "file": "eye1-smile-24.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-24-base.png",
+   "gazeMask": "eye1-smile-24-window.png"
+  },
+  {
+   "file": "eye1-smile-25.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.390625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-25-base.png",
+   "gazeMask": "eye1-smile-25-window.png"
+  },
+  {
+   "file": "eye1-smile-26.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.40625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-26-base.png",
+   "gazeMask": "eye1-smile-26-window.png"
+  },
+  {
+   "file": "eye1-smile-27.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.421875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-27-base.png",
+   "gazeMask": "eye1-smile-27-window.png"
+  },
+  {
+   "file": "eye1-smile-28.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.4375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-28-base.png",
+   "gazeMask": "eye1-smile-28-window.png"
+  },
+  {
+   "file": "eye1-smile-29.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.453125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-29-base.png",
+   "gazeMask": "eye1-smile-29-window.png"
+  },
+  {
+   "file": "eye1-smile-30.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.46875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-30-base.png",
+   "gazeMask": "eye1-smile-30-window.png"
+  },
+  {
+   "file": "eye1-smile-31.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.484375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-31-base.png",
+   "gazeMask": "eye1-smile-31-window.png"
+  },
+  {
+   "file": "eye1-smile-32.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-32-base.png",
+   "gazeMask": "eye1-smile-32-window.png"
+  },
+  {
+   "file": "eye1-smile-33.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.515625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-33-base.png",
+   "gazeMask": "eye1-smile-33-window.png"
+  },
+  {
+   "file": "eye1-smile-34.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.53125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-34-base.png",
+   "gazeMask": "eye1-smile-34-window.png"
+  },
+  {
+   "file": "eye1-smile-35.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.546875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-35-base.png",
+   "gazeMask": "eye1-smile-35-window.png"
+  },
+  {
+   "file": "eye1-smile-36.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.5625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-36-base.png",
+   "gazeMask": "eye1-smile-36-window.png"
+  },
+  {
+   "file": "eye1-smile-37.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.578125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-37-base.png",
+   "gazeMask": "eye1-smile-37-window.png"
+  },
+  {
+   "file": "eye1-smile-38.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.59375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-38-base.png",
+   "gazeMask": "eye1-smile-38-window.png"
+  },
+  {
+   "file": "eye1-smile-39.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.609375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-39-base.png",
+   "gazeMask": "eye1-smile-39-window.png"
+  },
+  {
+   "file": "eye1-smile-40.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-40-base.png",
+   "gazeMask": "eye1-smile-40-window.png"
+  },
+  {
+   "file": "eye1-smile-41.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.640625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-41-base.png",
+   "gazeMask": "eye1-smile-41-window.png"
+  },
+  {
+   "file": "eye1-smile-42.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.65625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-42-base.png",
+   "gazeMask": "eye1-smile-42-window.png"
+  },
+  {
+   "file": "eye1-smile-43.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.671875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-43-base.png",
+   "gazeMask": "eye1-smile-43-window.png"
+  },
+  {
+   "file": "eye1-smile-44.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.6875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-44-base.png",
+   "gazeMask": "eye1-smile-44-window.png"
+  },
+  {
+   "file": "eye1-smile-45.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.703125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-45-base.png",
+   "gazeMask": "eye1-smile-45-window.png"
+  },
+  {
+   "file": "eye1-smile-46.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.71875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-46-base.png",
+   "gazeMask": "eye1-smile-46-window.png"
+  },
+  {
+   "file": "eye1-smile-47.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.734375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-47-base.png",
+   "gazeMask": "eye1-smile-47-window.png"
+  },
+  {
+   "file": "eye1-smile-48.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.75,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-48-base.png",
+   "gazeMask": "eye1-smile-48-window.png"
+  },
+  {
+   "file": "eye1-smile-49.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.765625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-49-base.png",
+   "gazeMask": "eye1-smile-49-window.png"
+  },
+  {
+   "file": "eye1-smile-50.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.78125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-50-base.png",
+   "gazeMask": "eye1-smile-50-window.png"
+  },
+  {
+   "file": "eye1-smile-51.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.796875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-51-base.png",
+   "gazeMask": "eye1-smile-51-window.png"
+  },
+  {
+   "file": "eye1-smile-52.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.8125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-52-base.png",
+   "gazeMask": "eye1-smile-52-window.png"
+  },
+  {
+   "file": "eye1-smile-53.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.828125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-53-base.png",
+   "gazeMask": "eye1-smile-53-window.png"
+  },
+  {
+   "file": "eye1-smile-54.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.84375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-54-base.png",
+   "gazeMask": "eye1-smile-54-window.png"
+  },
+  {
+   "file": "eye1-smile-55.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.859375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-55-base.png",
+   "gazeMask": "eye1-smile-55-window.png"
+  },
+  {
+   "file": "eye1-smile-56.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-56-base.png",
+   "gazeMask": "eye1-smile-56-window.png"
+  },
+  {
+   "file": "eye1-smile-57.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.890625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-57-base.png",
+   "gazeMask": "eye1-smile-57-window.png"
+  },
+  {
+   "file": "eye1-smile-58.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.90625,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-58-base.png",
+   "gazeMask": "eye1-smile-58-window.png"
+  },
+  {
+   "file": "eye1-smile-59.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.921875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-59-base.png",
+   "gazeMask": "eye1-smile-59-window.png"
+  },
+  {
+   "file": "eye1-smile-60.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.9375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-60-base.png",
+   "gazeMask": "eye1-smile-60-window.png"
+  },
+  {
+   "file": "eye1-smile-61.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.953125,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-61-base.png",
+   "gazeMask": "eye1-smile-61-window.png"
+  },
+  {
+   "file": "eye1-smile-62.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.96875,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-62-base.png",
+   "gazeMask": "eye1-smile-62-window.png"
+  },
+  {
+   "file": "eye1-smile-63.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 0.984375,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-63-base.png",
+   "gazeMask": "eye1-smile-63-window.png"
+  },
+  {
+   "file": "eye1-smile-64.png",
+   "rect": [
+    536,
+    492,
+    132,
+    104
+   ],
+   "eye": 1,
+   "openness": 1,
+   "smile": 1,
+   "gazeX": 0,
+   "gazeY": 0,
+   "gazeBase": "eye1-smile-64-base.png",
+   "gazeMask": "eye1-smile-64-window.png"
+  }
+ ],
+ "nativeGaze": {
+  "rangePixels": [
+   4.666666666666667,
+   2.2666666666666666
+  ],
+  "rangeDownPixels": 2.2666666666666666,
+  "alphaMode": "straight",
+  "windowChannel": "r",
+  "eyes": [
+   {
+    "eye": 0,
+    "rect": [
+     383,
+     492,
+     127,
+     104
+    ],
+    "iris": "eye0-iris.png",
+    "background": "eye0-background.png"
+   },
+   {
+    "eye": 1,
+    "rect": [
+     536,
+     492,
+     132,
+     104
+    ],
+    "iris": "eye1-iris.png",
+    "background": "eye1-background.png"
+   }
+  ]
+ },
+ "coordinates": {
+  "width": 1024,
+  "height": 1536,
+  "eye0": "image-left / eyeROpen",
+  "eye1": "image-right / eyeLOpen"
+ }
+}

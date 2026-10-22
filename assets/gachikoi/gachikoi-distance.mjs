@@ -45,6 +45,7 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
   const writeStyle = (node, property, value) => {
     if (node.style[property] !== value) node.style[property] = value;
   };
+  const lilArtwork = frame => getMode() === 'lil' ? frame.querySelector('.avatar-render-surface, svg') : null;
 
   // Sample authored CSS endpoints once, not the scaled/animated frame each tick.
   // Temporary class reads are synchronous: no intermediate state can paint.
@@ -71,9 +72,14 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
     const close = sample();
     body.classList.toggle('gachikoi-active', wasActive);
     body.classList.toggle('gachikoi-transitioning', wasTransitioning);
-    const svg = getMode() === 'lil' ? frame.querySelector('svg') : null;
-    const restoreArt = calibration?.frame === frame ? calibration.restoreArt : svg?.style.transform || '';
-    calibration = {frame, svg, width, height, normal, close, restoreTransform, restoreTranslate, restoreArt};
+    const art = lilArtwork(frame);
+    const sameArt = calibration?.frame === frame && calibration.art === art;
+    const restoreArt = sameArt ? calibration.restoreArt : art?.style.transform || '';
+    const restoreArtOrigin = sameArt ? calibration.restoreArtOrigin : art?.style.transformOrigin || '';
+    calibration = {frame, art, width, height, normal, close, restoreTransform, restoreTranslate, restoreArt, restoreArtOrigin};
+    // The original Lil SVG used its bottom edge as the artwork-only anchor.
+    // Keep that same calibration when its surface is a WebGL canvas.
+    if (art) art.style.transformOrigin = '50% 100%';
     frame.style.translate = 'none';
   }
   function releaseCalibration() {
@@ -81,7 +87,10 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
     const c = calibration;
     c.frame.style.transform = c.restoreTransform;
     c.frame.style.translate = c.restoreTranslate;
-    if (c.svg) c.svg.style.transform = c.restoreArt;
+    if (c.art) {
+      c.art.style.transform = c.restoreArt;
+      c.art.style.transformOrigin = c.restoreArtOrigin;
+    }
     calibration = null;
   }
 
@@ -144,7 +153,7 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
   }
   function hitArtwork(x, y) {
     const frame = getFrame();
-    const art = getMode() === 'lil' ? frame.querySelector('svg') || frame : frame;
+    const art = lilArtwork(frame) || frame;
     const r = art.getBoundingClientRect();
     if (x < r.left || x >= r.right || y < r.top || y >= r.bottom) return false;
     if (!currentMask) return false;
@@ -154,7 +163,7 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
   }
 
   function animateTo(target) {
-    if (!calibration || calibration.frame !== getFrame()) readCalibration();
+    if (!calibration || calibration.frame !== getFrame() || calibration.art !== lilArtwork(getFrame())) readCalibration();
     tween = {from: progress, to: target, at: performance.now()};
     document.body.classList.add('gachikoi-transitioning');
     // Pin the current presentation before the first asynchronous paint.
@@ -164,7 +173,7 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
   function tick(now) {
     raf = 0;
     if (disposed || document.hidden) return;
-    if (!calibration || calibration.frame !== getFrame()) readCalibration();
+    if (!calibration || calibration.frame !== getFrame() || calibration.art !== lilArtwork(getFrame())) readCalibration();
     if (tween) {
       const elapsed = motion.matches ? 1 : Math.max(0, Math.min(1, (now - tween.at) / ZOOM_MS));
       const eased = 1 - (1 - elapsed) ** 3;
@@ -172,7 +181,7 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
       if (elapsed === 1) tween = null;
     }
     const a = avatar.getBoundingClientRect(), cropTop = dock.getBoundingClientRect().top;
-    const {frame, svg, height, normal, close} = calibration;
+    const {frame, art, height, normal, close} = calibration;
     const viewportBottom = window.visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
     const closeHeight = height * close.scale * GACHIKOI_SCALE;
     const finalTy = viewportBottom - a.bottom - GACHIKOI_SCALE * (cropTop - a.bottom)
@@ -187,15 +196,14 @@ export function initGachikoiDistance({avatar, swayBtn, dock, voice, getFrame, ge
     const frameTransform = `translate(${x.toFixed(6)}px, ${y.toFixed(6)}px) scale(${frameScale.toFixed(8)})`;
     const transform = `translateY(${ty.toFixed(4)}px) scale(${scale.toFixed(6)})`;
     const clip = `inset(-100vmax -100vmax ${(a.bottom - viewportBottom).toFixed(4)}px -100vmax)`;
-    if (svg && height > 0) {
+    if (art && height > 0) {
       const presentedScale = mix(normal.scale, close.scale * GACHIKOI_SCALE * .8, progress);
       const artScale = presentedScale / (frameScale * scale);
       const finalBottom = viewportBottom + BOTTOM_BLEED_PX + closeHeight * .8 * (1 - (currentMask?.bottom ?? 1));
       const bottom = mix(a.bottom + normal.y, finalBottom, progress);
       const localShift = (bottom - (a.bottom + ty + scale * y)) / (frameScale * scale);
-      // Non-inherited transform: no per-frame custom-property cascade through
-      // the thousands of authored SVG descendants; body/blink clock stays live.
-      writeStyle(svg, 'transform', `translateY(${localShift.toFixed(6)}px) scale(${artScale.toFixed(8)})`);
+      // Non-inherited surface transform keeps the body/blink clock independent.
+      writeStyle(art, 'transform', `translateY(${localShift.toFixed(6)}px) scale(${artScale.toFixed(8)})`);
     }
     writeStyle(frame, 'transform', frameTransform);
     if (transform !== lastTransform) { layer.style.transform = transform; lastTransform = transform; }

@@ -1,0 +1,98 @@
+{
+  "id": "lil",
+  "name": "奶小绿",
+  "subtitle": "原画 PNG · 独立网格半身",
+  "expressions": [
+    {
+      "id": "natural",
+      "label": "自然",
+      "pose": {}
+    },
+    {
+      "id": "softSmile",
+      "label": "浅笑",
+      "pose": {
+        "mouthSoftSmile": 1
+      }
+    },
+    {
+      "id": "smile",
+      "label": "咧嘴笑",
+      "pose": {
+        "mouthSmile": 1
+      }
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "pose": {
+        "eyeLOpen": 0,
+        "eyeROpen": 0,
+        "eyeSmile": 1,
+        "eyeSmileL": 1,
+        "mouthSmile": 1
+      }
+    },
+    {
+      "id": "cat",
+      "label": "猫嘴",
+      "pose": {
+        "mouthCat": 1
+      }
+    },
+    {
+      "id": "daze",
+      "label": "嘟嘴",
+      "pose": {
+        "mouthDaze": 1
+      }
+    },
+    {
+      "id": "angry",
+      "label": "思索",
+      "pose": {
+        "mouthDaze": 1,
+        "expressionAngry": 1
+      }
+    },
+    {
+      "id": "surprised",
+      "label": "惊讶",
+      "pose": {
+        "mouthSurprised": 0.75
+      }
+    },
+    {
+      "id": "thoughtfulCat",
+      "label": "思索猫嘴",
+      "pose": {
+        "expressionAngry": 1,
+        "mouthCat": 1
+      }
+    }
+  ],
+  "blink": {
+    "period": 10.8,
+    "onsets": [
+      2.1,
+      7
+    ],
+    "close": 0.09,
+    "hold": 0.035,
+    "open": 0.155,
+    "closeBezier": [
+      0.35,
+      0,
+      0.72,
+      1
+    ],
+    "openBezier": [
+      0.15,
+      0.55,
+      0.4,
+      1
+    ]
+  },
+  "speechReleaseSeconds": 0.24,
+  "thinkingExpression": "surprised"
+}

@@ -250,6 +250,21 @@ class RuntimeTests(unittest.TestCase):
         for path in ('/assets/leak.json', '/assets/outside/notes.html'):
             self.assertEqual(self.req('GET', path)[0], 404)
 
+    def test_avatar_modules_do_not_expose_other_source_or_configuration(self):
+        avatar = self.root / 'src' / 'avatar'
+        avatar.mkdir(parents=True)
+        for name in ('renderer.mjs', 'engine.js', 'avatar.css'):
+            (avatar / name).write_text('/* local renderer fixture */')
+            self.assertEqual(self.req('GET', '/src/avatar/' + name)[0], 200)
+        for relative in ('src/avatar/settings.json', 'src/avatar/server.py', 'src/private.mjs', 'src/other/code.js'):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('not public')
+            self.assertEqual(self.req('GET', '/' + relative)[0], 404)
+        (avatar / 'linked.mjs').symlink_to(self.root / 'app.js')
+        for path in ('/src/avatar/', '/src/avatar/linked.mjs', '/src/avatar/../private.mjs'):
+            self.assertEqual(self.req('GET', path)[0], 404)
+
     def test_static_media_ranges(self):
         status, data, headers = self.req('GET', '/assets/tone.wav', headers={'Range': 'bytes=0-11'})
         self.assertEqual((status, data), (206, TONE[:12]))

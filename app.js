@@ -1,5 +1,7 @@
 import { publicFetch } from './public-api.js';
 import { offerLocalAudition, stopLocalAudition } from './assets/local-audition/player.js';
+import { AVATAR_CATALOG, getAvatar } from './src/avatar/catalog.mjs';
+import { createAvatarRenderer } from './src/avatar/renderer.mjs';
 document.querySelector('#localAuditionOpen')?.addEventListener('click', (event) => {
   setMidoriInputContext('spotify');
   void offerLocalAudition(event.currentTarget, { manual: true });
@@ -210,18 +212,7 @@ const DIRECTION_FRAME_CALIBRATION = {
   },
 };
 // Mode is independent of Freeze. Registry insertion order defines the cycle.
-const SWAY_AVATARS = Object.freeze({
-  green: { label: '奶绿', src: './assets/sway/milky-green.svg' },
-  white: { label: '奶白', src: './assets/sway/milky-white.svg' },
-  black: { label: '奶黑', src: './assets/sway/milky-black.svg' },
-  swim: { label: '泳装奶绿', src: './assets/sway/swim-milky-green-animated.svg' },
-  classic: { label: '初代奶绿', src: './assets/sway/milky-green-v1.1-animated.svg' },
-  lil: { label: '奶小绿', src: './assets/sway/lil/bounds.svg', talking: {
-    assetBase: './assets/sway/lil/',
-    rendererOptions: { idleId: 'mlt-idle-mouth', talkId: 'mlt-speaking-mouth', catId: 'mlt-cat-mouth' },
-    idleExpression: { pose: 'cat', every: 2, holdMs: 12000, easeMs: 0, owner: 'cat' },
-  } },
-});
+const SWAY_AVATARS = Object.freeze(Object.fromEntries(AVATAR_CATALOG.filter(item => item.id !== 'off').map(item => [item.id, item])));
 const SWAY_MODE_ORDER = Object.freeze(['off', ...Object.keys(SWAY_AVATARS)]);
 let swayMode = 'off';
 let requestedSwayMode = 'off';
@@ -4146,7 +4137,13 @@ function setAvatarLook(x, y) {
   avatar.style.setProperty('--look-x', lookX.toFixed(3));
   avatar.style.setProperty('--look-y', lookY.toFixed(3));
 
-  // Do not fetch/swap hidden PNG direction frames while a front-facing SVG is shown.
+  // Dynamic renderers own gaze. Keep the page anchor still and avoid loading hidden PNG poses.
+  if (talkingSway?.point) {
+    avatar.style.setProperty('--look-x', '0');
+    avatar.style.setProperty('--look-y', '0');
+    talkingSway.point(lookX, lookY);
+    return;
+  }
   if (swayMode !== 'off') return;
   if (slot === requestedDirectionSlot && currentDirectionSet === setId) return;
   requestedDirectionSlot = slot;
@@ -4194,9 +4191,9 @@ function preloadDirectionFrames(setId = requestedDirectionSet) {
     else window.setTimeout(resolve, 80);
   });
   const warmNext = async () => {
-    while (slots.length && requestedDirectionSet === setId) {
+    while (slots.length && requestedDirectionSet === setId && swayMode === 'off') {
       await idle();
-      if (document.hidden || requestedDirectionSet !== setId) return;
+      if (document.hidden || requestedDirectionSet !== setId || swayMode !== 'off') return;
       const next = slots.shift();
       if (!next) return;
       await warmDirectionFrame(`c${next.col}_r${next.row}`, directionFrameUrl(next.col, next.row, setId), setId).ready;
@@ -4971,6 +4968,7 @@ audio.addEventListener('ended', () => {
 });
 
 window.addEventListener('pointermove', (event) => {
+  talkingSway?.activity?.();
   const rect = avatar.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height * 0.48;
@@ -4979,6 +4977,8 @@ window.addEventListener('pointermove', (event) => {
   const y = clamp((event.clientY - cy) / range, -1, 1);
   requestAvatarLook(x, y);
 });
+window.addEventListener('blur', () => talkingSway?.leave?.());
+document.addEventListener('pointerleave', () => talkingSway?.leave?.());
 
 stage?.addEventListener('pointerdown', spawnHeartBurst);
 
@@ -5081,6 +5081,7 @@ function syncFrozenBlink() {
 
 function toggleFreeze() {
   isAvatarFrozen = !isAvatarFrozen;
+  talkingSway?.setFrozen?.(isAvatarFrozen);
   avatar.classList.toggle('is-frozen', isAvatarFrozen);
   freezeBtn.classList.toggle('is-active', isAvatarFrozen);
   freezeBtn.setAttribute('aria-pressed', isAvatarFrozen ? 'true' : 'false');
@@ -5213,12 +5214,14 @@ async function setSwayMode(nextMode) {
     avatarSwayFrame?.setAttribute('aria-hidden', 'true');
     avatarSwayFrame?.removeAttribute('src');
     if (!isAvatarFrozen) setAvatarLook(renderedLookX, renderedLookY);
+    preloadDirectionFrames(requestedDirectionSet);
     avatar.setAttribute('aria-label', `阿绿方向帧头像：${currentDirectionSlot} · ${directionSetConfig(currentDirectionSet).label}`);
     syncSpecialVisualState();
     syncSwayControls();
     refreshSiteIconForbiddenRect(true);
-    if (avatarSwayStatus) avatarSwayStatus.textContent = '已回到原立绘';
-    return;
+    if (avatarSwayStatus) avatarSwayStatus.textContent = '已回到方向立绘';
+    emitAvatarChange();
+    return true;
   }
 
   const config = SWAY_AVATARS[next];
@@ -5233,32 +5236,27 @@ async function setSwayMode(nextMode) {
   image.draggable = false;
   image.setAttribute('aria-hidden', 'true');
   try {
-    if (next === 'green' || config.talking) {
-      // Latest-three owns only green; little-Midori keeps its accepted controller.
-      const { createTalkingSway } = next === 'green'
-        ? await import('./assets/sway/v4-latest-three/sway-expressions.mjs?v=latest-three-preview-1')
-        : await import('./assets/sway/v4-r4/sway-mouth.mjs?v=stable-owner-2');
-      candidate = await createTalkingSway({
-        audio, readEnergy: audioLevel, contextRunning: () => audioCtx?.state === 'running', boundsSrc: config.src,
-        ...config.talking,
+    if (config.renderer === 'svg' || config.renderer === 'mesh') {
+      candidate = await createAvatarRenderer({
+        id: next, audio, readEnergy: audioLevel, contextRunning: () => audioCtx?.state === 'running',
+        bounds: avatar.getBoundingClientRect(),
+        onError: error => reportAvatarError(next, error),
+        onRecovery: () => { if (swayMode === next) emitAvatarChange(); },
       });
-      image = candidate.element;
-    } else if (next === 'swim') {
-      const { createSvgDocument } = await import('./assets/sway/svg-document.mjs?v=native-doc-transparent-2');
-      candidate = await createSvgDocument({src: config.src, host: avatarSwayFrame.parentElement});
       image = candidate.element;
     } else {
       image.src = config.src;
       await image.decode();
-      if (!image.naturalWidth || !image.naturalHeight) throw new Error('SVG has no drawable size');
+      if (!image.naturalWidth || !image.naturalHeight) throw new Error('立绘没有可绘制内容');
     }
-  } catch {
+  } catch (error) {
     candidate?.dispose();
-    if (token !== swaySwapToken) return;
+    if (token !== swaySwapToken) return false;
+    reportAvatarError(next, error);
     requestedSwayMode = swayMode;
     syncSwayControls();
-    if (avatarSwayStatus) avatarSwayStatus.textContent = `${config.label}轻摇加载失败，已保留当前立绘，请重试。`;
-    return;
+    if (avatarSwayStatus) avatarSwayStatus.textContent = `${config.label}加载失败，已保留当前立绘，请重试。`;
+    return false;
   }
   if (token !== swaySwapToken) { candidate?.dispose(); return; }
   directionSwapToken += 1; // Invalidate any outstanding PNG swap.
@@ -5273,15 +5271,58 @@ async function setSwayMode(nextMode) {
   else avatarSwayFrame.replaceWith(image);
   avatarSwayFrame = image;
   talkingSway = candidate;
-  talkingSway?.start();
   swayMode = next;
+  talkingSway?.setFrozen(isAvatarFrozen);
+  talkingSway?.start();
+  avatar.style.setProperty('--look-x', '0');
+  avatar.style.setProperty('--look-y', '0');
   avatar.classList.add('sway-mode-active');
   avatar.setAttribute('aria-label', `${config.label}轻摇立绘：自动轻摇与眨眼${next === 'swim' ? '' : '、微笑'}`);
   syncSpecialVisualState();
   syncSwayControls();
   refreshSiteIconForbiddenRect(true);
-  if (avatarSwayStatus) avatarSwayStatus.textContent = `已开启${config.label}轻摇`;
+  if (avatarSwayStatus) avatarSwayStatus.textContent = `已切换${config.label}`;
+  emitAvatarChange();
+  return true;
 }
+
+function avatarSnapshot() {
+  return { ...talkingSway?.getState?.(), id: swayMode, requestedId: requestedSwayMode,
+    expression: talkingSway?.getState?.().expression || 'neutral',
+    loading: swayMode !== requestedSwayMode, frozen: isAvatarFrozen };
+}
+
+function emitAvatarChange() {
+  window.dispatchEvent(new CustomEvent('midori:avatar-change', { detail: avatarSnapshot() }));
+}
+
+function reportAvatarError(id, error) {
+  window.dispatchEvent(new CustomEvent('midori:avatar-error', { detail: { id, message: error?.message || '立绘载入失败' } }));
+}
+
+window.midoriAvatar = Object.freeze({
+  catalog: AVATAR_CATALOG,
+  async select(id) {
+    if (!getAvatar(id)) throw new Error('未知的立绘');
+    const selected = await setSwayMode(id);
+    if (!selected) throw new Error('立绘未能完成切换');
+    return avatarSnapshot();
+  },
+  setExpression(id) {
+    if (!getAvatar(swayMode)?.expressions.includes(id)) throw new Error('当前立绘不支持这个表情');
+    talkingSway.setExpression(id);
+    emitAvatarChange(); return avatarSnapshot();
+  },
+  setMotion(options) {
+    talkingSway?.setMotion?.(options);
+    emitAvatarChange(); return avatarSnapshot();
+  },
+  getState: avatarSnapshot,
+});
+// The existing chat form remains the source of truth for pending replies.
+const avatarConversationObserver = new MutationObserver(() => talkingSway?.setRuntime?.({ replying: midoriInputDock.dataset.busy === 'true' }));
+avatarConversationObserver.observe(midoriInputDock, { attributes: true, attributeFilter: ['data-busy'] });
+window.addEventListener('pagehide', event => { if (!event.persisted) { talkingSway?.dispose(); avatarConversationObserver.disconnect(); } });
 
 swayBtn?.addEventListener('click', (event) => {
   if (isModifiedActivation(event)) return;

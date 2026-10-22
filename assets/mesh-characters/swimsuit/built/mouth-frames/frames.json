@@ -1,0 +1,5032 @@
+{
+ "version": 1,
+ "rect": [
+  487,
+  627,
+  74,
+  47
+ ],
+ "frames": [
+  {
+   "file": "mouth-a-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.015625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.03125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.046875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.0625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.078125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.09375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.109375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.140625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.15625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.171875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.1875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.203125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.21875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.234375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.25,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.265625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.28125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.296875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.3125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.328125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.34375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.359375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.390625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.40625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.421875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.4375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.453125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.46875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.484375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.5,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-33.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.515625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-34.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.53125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-35.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.546875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-36.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.5625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-37.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.578125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-38.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.59375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-39.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.609375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-40.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-41.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.640625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-42.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.65625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-43.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.671875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-44.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.6875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-45.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.703125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-46.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.71875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-47.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.734375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-48.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.75,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-49.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.765625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-50.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.78125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-51.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.796875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-52.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.8125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-53.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.828125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-54.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.84375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-55.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.859375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-56.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-57.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.890625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-58.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.90625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-59.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.921875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-60.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.9375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-61.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.953125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-62.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.96875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-63.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 0.984375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-a-64.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "a",
+   "openness": 1,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.015625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.03125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.046875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.0625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.078125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.09375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.109375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.140625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.15625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.171875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.1875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.203125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.21875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.234375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.25,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.265625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.28125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.296875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.3125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.328125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.34375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.359375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.390625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.40625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.421875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.4375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.453125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.46875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.484375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.5,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-33.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.515625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-34.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.53125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-35.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.546875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-36.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.5625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-37.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.578125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-38.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.59375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-39.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.609375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-40.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-41.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.640625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-42.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.65625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-43.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.671875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-44.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.6875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-45.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.703125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-46.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.71875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-47.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.734375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-48.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.75,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-49.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.765625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-50.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.78125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-51.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.796875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-52.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.8125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-53.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.828125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-54.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.84375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-55.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.859375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-56.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-57.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.890625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-58.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.90625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-59.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.921875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-60.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.9375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-61.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.953125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-62.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.96875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-63.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 0.984375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-i-64.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "i",
+   "openness": 1,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "energy"
+  },
+  {
+   "file": "mouth-o-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.015625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.03125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.046875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.0625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.078125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.09375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.109375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.140625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.15625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.171875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.1875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.203125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.21875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.234375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.25,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.265625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.28125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.296875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.3125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.328125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.34375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.359375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.390625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.40625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.421875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.4375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.453125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.46875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.484375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.5,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-33.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.515625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-34.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.53125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-35.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.546875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-36.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.5625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-37.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.578125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-38.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.59375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-39.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.609375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-40.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-41.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.640625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-42.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.65625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-43.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.671875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-44.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.6875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-45.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.703125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-46.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.71875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-47.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.734375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-48.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.75,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-49.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.765625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-50.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.78125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-51.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.796875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-52.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.8125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-53.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.828125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-54.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.84375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-55.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.859375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-56.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-57.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.890625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-58.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.90625,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-59.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.921875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-60.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.9375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-61.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.953125,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-62.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.96875,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-63.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 0.984375,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-o-64.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "o",
+   "openness": 1,
+   "sourceCharacter": "milky-green-v4",
+   "sourceTrack": "round"
+  },
+  {
+   "file": "mouth-grin-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.03125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.0625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.09375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.15625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.1875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.21875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.25,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.28125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.3125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.34375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.40625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.4375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.46875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.5,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.53125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.5625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.59375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.65625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.6875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.71875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.75,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.78125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.8125,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.84375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.90625,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.9375,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 0.96875,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grin-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grin",
+   "openness": 1,
+   "sourcePose": "smile"
+  },
+  {
+   "file": "mouth-grinV4-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.03125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.0625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.09375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.15625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.1875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.21875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.25,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.28125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.3125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.34375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.40625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.4375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.46875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.5,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.53125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.5625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.59375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.65625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.6875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.71875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.75,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.78125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.8125,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.84375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.90625,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.9375,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 0.96875,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-grinV4-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "grinV4",
+   "openness": 1,
+   "sourcePose": "smileReference",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.03125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.0625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.09375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.15625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.1875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.21875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.25,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.28125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.3125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.34375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.40625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.4375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.46875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.5,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.53125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.5625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.59375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.65625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.6875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.71875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.75,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.78125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.8125,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.84375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.90625,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.9375,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 0.96875,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-sleepy-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "sleepy",
+   "openness": 1,
+   "sourcePose": "sleepySmall",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-closedSmile-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.03125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.0625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.09375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.15625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.1875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.21875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.25,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.28125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.3125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.34375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.40625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.4375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.46875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.5,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.53125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.5625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.59375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.65625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.6875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.71875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.75,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.78125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.8125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.84375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.90625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.9375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 0.96875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-closedSmile-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "closedSmile",
+   "openness": 1,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-daze-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.03125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.0625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.09375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.15625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.1875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.21875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.25,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.28125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.3125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.34375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.40625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.4375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.46875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.5,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.53125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.5625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.59375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.65625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.6875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.71875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.75,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.78125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.8125,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.84375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.90625,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.9375,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 0.96875,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-daze-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "daze",
+   "openness": 1,
+   "sourcePose": "round",
+   "sourceCharacter": "milky-green-v4"
+  },
+  {
+   "file": "mouth-softSmile-0.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-1.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.03125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-2.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.0625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-3.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.09375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-4.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-5.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.15625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-6.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.1875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-7.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.21875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-8.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.25,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-9.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.28125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-10.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.3125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-11.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.34375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-12.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-13.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.40625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-14.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.4375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-15.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.46875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-16.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.5,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-17.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.53125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-18.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.5625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-19.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.59375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-20.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-21.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.65625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-22.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.6875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-23.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.71875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-24.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.75,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-25.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.78125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-26.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.8125,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-27.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.84375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-28.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-29.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.90625,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-30.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.9375,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-31.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 0.96875,
+   "sourcePose": "closedSmile"
+  },
+  {
+   "file": "mouth-softSmile-32.png",
+   "rect": [
+    487,
+    627,
+    74,
+    47
+   ],
+   "form": "softSmile",
+   "openness": 1,
+   "sourcePose": "closedSmile"
+  }
+ ],
+ "sourceProfiles": {
+  "grin": "smile",
+  "grinV4": "v4Grin",
+  "sleepy": "v4Sleepy",
+  "closedSmile": "closedSmile",
+  "daze": "v4Round",
+  "softSmile": "closedSmile",
+  "a": "v4Energy",
+  "i": "v4Energy",
+  "o": "v4Round"
+ }
+}

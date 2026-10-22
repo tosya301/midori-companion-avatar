@@ -1,0 +1,49 @@
+{
+  "id": "milky-green-v4",
+  "name": "奶绿 V4",
+  "revision": "milky-v4-motion-r15.7-desktop",
+  "renderer": "svg-mouth-rig-v1",
+  "svg": "avatar.svg",
+  "mouthRig": "mouth-rig.json",
+  "controller": "companion-mouth.mjs",
+  "desktopViewport": [
+    160,
+    20,
+    1480,
+    1950
+  ],
+  "controlsAnchor": [
+    1410,
+    -35
+  ],
+  "bubbleAnchor": [
+    820,
+    80
+  ],
+  "poses": [
+    "rest",
+    "small",
+    "half",
+    "open",
+    "round",
+    "closedSmile",
+    "smileReference",
+    "sleepySmall"
+  ],
+  "description": "奶绿 R15.7 · 统一表情、视线、头部、呼吸与轻摇；真实语音及鼠标浅笑。",
+  "expressionRig": "expression-rig.json",
+  "expressionController": "companion-expressions.mjs",
+  "expressions": [
+    "neutral",
+    "softSmile",
+    "thoughtful",
+    "smile",
+    "sleepy"
+  ],
+  "actions": [
+    "wink",
+    "surprise"
+  ],
+  "latestExpressions": true,
+  "motionRevision": "r15.7"
+}

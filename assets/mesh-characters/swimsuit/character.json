@@ -1,0 +1,77 @@
+{
+  "id": "swimsuit",
+  "name": "泳装奶绿",
+  "subtitle": "原 PNG 色彩 · SW3 眼嘴曲线 · 半身 Mesh",
+  "expressions": [
+    {
+      "id": "natural",
+      "label": "自然",
+      "pose": {}
+    },
+    {
+      "id": "closedSmile",
+      "label": "闭口笑",
+      "pose": {
+        "mouthClosedSmile": 1
+      }
+    },
+    {
+      "id": "smile",
+      "label": "咧嘴笑",
+      "pose": {
+        "mouthGrin": 1
+      }
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "pose": {
+        "eyeLOpen": 0,
+        "eyeROpen": 0,
+        "eyeSmile": 1,
+        "eyeSmileL": 1,
+        "mouthGrin": 1
+      }
+    },
+    {
+      "id": "sleepy",
+      "label": "困倦",
+      "pose": {
+        "eyeLOpen": 0.7,
+        "eyeROpen": 0.7,
+        "mouthSleepy": 1
+      }
+    },
+    {
+      "id": "daze",
+      "label": "圆口",
+      "pose": {
+        "mouthDaze": 1
+      }
+    }
+  ],
+  "blink": {
+    "period": 11.2,
+    "onsets": [
+      2.35,
+      7.65
+    ],
+    "close": 0.09,
+    "hold": 0.035,
+    "open": 0.155,
+    "closeBezier": [
+      0.35,
+      0,
+      0.72,
+      1
+    ],
+    "openBezier": [
+      0.15,
+      0.55,
+      0.4,
+      1
+    ]
+  },
+  "speechReleaseSeconds": 0.24,
+  "defaultView": "portrait"
+}

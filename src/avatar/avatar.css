@@ -1,0 +1,15 @@
+/* Mature renderers own head and eye motion; their host retains page placement. */
+.avatar-modern-frame > .avatar-render-surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.avatar-modern-frame > .avatar-context-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

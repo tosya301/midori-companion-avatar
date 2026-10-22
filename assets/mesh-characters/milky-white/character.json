@@ -1,0 +1,100 @@
+{
+  "id": "milky-white",
+  "name": "奶白",
+  "subtitle": "原 PNG 色彩 · 连续网格 · 原生眼口",
+  "defaultView": "portrait",
+  "expressions": [
+    {
+      "id": "natural",
+      "label": "自然",
+      "pose": {}
+    },
+    {
+      "id": "daze",
+      "label": "发呆",
+      "pose": {
+        "mouthDaze": 1
+      }
+    },
+    {
+      "id": "softSmile",
+      "label": "浅笑",
+      "pose": {
+        "mouthSoftSmile": 1
+      }
+    },
+    {
+      "id": "smile",
+      "label": "咧嘴笑",
+      "pose": {
+        "mouthSmile": 1
+      }
+    },
+    {
+      "id": "thoughtful",
+      "label": "思索",
+      "pose": {
+        "mouthThoughtful": 1
+      }
+    },
+    {
+      "id": "sleepy",
+      "label": "困倦",
+      "pose": {
+        "eyeLOpen": 0.62,
+        "eyeROpen": 0.62,
+        "mouthSleepy": 1
+      }
+    },
+    {
+      "id": "surprised",
+      "label": "惊讶",
+      "pose": {
+        "mouthOpen": 0.72,
+        "mouthForm": 0.9
+      }
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "pose": {
+        "eyeLOpen": 0,
+        "eyeROpen": 0,
+        "mouthSmile": 1,
+        "eyeSmile": 1,
+        "eyeSmileL": 1
+      }
+    },
+    {
+      "id": "wink",
+      "label": "眨眼",
+      "pose": {
+        "eyeROpen": 0
+      }
+    }
+  ],
+  "blink": {
+    "period": 10.8,
+    "onsets": [
+      2.1,
+      7.0
+    ],
+    "close": 0.09,
+    "hold": 0.035,
+    "open": 0.155,
+    "closeBezier": [
+      0.35,
+      0,
+      0.72,
+      1
+    ],
+    "openBezier": [
+      0.15,
+      0.55,
+      0.4,
+      1
+    ]
+  },
+  "speechReleaseSeconds": 0.12,
+  "endpointEyeFamilies": true
+}

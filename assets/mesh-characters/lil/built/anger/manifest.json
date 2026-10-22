@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "coordinateSpace": "source-png-pixels-y-down",
+  "sourceSize": [
+    1914,
+    1989
+  ],
+  "parameter": "expressionAngry",
+  "defaultStrength": 1,
+  "cleanHead": {
+    "file": "head-brow-clean.png",
+    "rect": [
+      148,
+      342,
+      1728,
+      1647
+    ],
+    "sourceLayer": "head"
+  },
+  "brows": [
+    {
+      "eye": 0,
+      "file": "brow0-neutral.png",
+      "rect": [
+        557,
+        1037,
+        260,
+        70
+      ],
+      "outerX": 572,
+      "innerX": 802,
+      "innerDown": 40,
+      "outerUp": 10,
+      "innerShift": 6,
+      "curve": [
+        [
+          565,
+          1089
+        ],
+        [
+          580,
+          1082
+        ],
+        [
+          605,
+          1072
+        ],
+        [
+          634,
+          1063
+        ],
+        [
+          659,
+          1058
+        ],
+        [
+          687,
+          1054
+        ],
+        [
+          715,
+          1052
+        ],
+        [
+          741,
+          1052
+        ],
+        [
+          763,
+          1053
+        ],
+        [
+          787,
+          1056
+        ],
+        [
+          799,
+          1059
+        ],
+        [
+          805,
+          1061
+        ]
+      ]
+    },
+    {
+      "eye": 1,
+      "file": "brow1-neutral.png",
+      "rect": [
+        1094,
+        1036,
+        255,
+        68
+      ],
+      "outerX": 1332,
+      "innerX": 1105,
+      "innerDown": 40,
+      "outerUp": 10,
+      "innerShift": -6,
+      "curve": [
+        [
+          1100,
+          1059.5
+        ],
+        [
+          1120,
+          1056.5
+        ],
+        [
+          1140,
+          1053.5
+        ],
+        [
+          1160,
+          1051.5
+        ],
+        [
+          1180,
+          1051.5
+        ],
+        [
+          1200,
+          1052.5
+        ],
+        [
+          1220,
+          1055
+        ],
+        [
+          1240,
+          1057.7
+        ],
+        [
+          1260,
+          1061.9
+        ],
+        [
+          1280,
+          1066.5
+        ],
+        [
+          1300,
+          1073
+        ],
+        [
+          1320,
+          1080
+        ],
+        [
+          1335,
+          1086
+        ]
+      ]
+    }
+  ],
+  "eyes": [],
+  "mouth": {
+    "parameter": "mouthDaze",
+    "value": 1,
+    "unchanged": true
+  },
+  "notes": [
+    "Brow-only lil candidate: no eye masks or glasses.",
+    "Zero strength retains original head; nonzero uses shared engine clean-head transition.",
+    "All pigments and hidden-background estimates come from lil original head.",
+    "Requires conditional thoughtful-fixed-hair foreground layer; see ../foreground-layer.json."
+  ]
+}
