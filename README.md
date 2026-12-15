@@ -3,8 +3,10 @@
 <p align="center">和奶绿聊聊天，听她读回复，或一起听首歌。</p>
 
 <p align="center">
-  <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0.zip">下载 v0.4.0</a></strong>
-  · <a href="docs/CONNECTIONS.md">连接指南</a>
+  <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0.zip">下载 v0.4.0 完整版</a></strong>
+  · <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0-lite.zip">下载 v0.4.0 精简版</a></strong>
+  <br>
+  <a href="docs/CONNECTIONS.md">连接指南</a>
   · <a href="docs/MUSIC.md">音乐歌词</a>
   · <a href="docs/releases/v0.4.0.md">更新说明</a>
 </p>
