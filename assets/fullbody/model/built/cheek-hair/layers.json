@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "experiment": "two-cheek-locks",
+  "sourceSha256": "1293dd167a3f921969736524b3bc8e6d2e3510f3bc79a444c21998e877e93e40",
+  "inputHeadSha256": "0f9f07f2a610f7c789a4610c0f16dbe83cc6ca45358b71f184b5f2b40960c55e",
+  "replacementHead": {
+    "file": "head.png",
+    "rect": [
+      600,
+      78,
+      809,
+      956
+    ]
+  },
+  "layers": [
+    {
+      "name": "cheek-face-underlay",
+      "file": "face-underlay.png",
+      "rect": [
+        770,
+        684,
+        368,
+        98
+      ],
+      "owner": "head",
+      "drawOrder": "foreground",
+      "moving": false
+    },
+    {
+      "name": "cheek-left",
+      "file": "cheek-left.png",
+      "rect": [
+        770,
+        684,
+        97,
+        71
+      ],
+      "owner": "head",
+      "drawOrder": "foreground",
+      "moving": true
+    },
+    {
+      "name": "cheek-right",
+      "file": "cheek-right.png",
+      "rect": [
+        1042,
+        689,
+        96,
+        93
+      ],
+      "owner": "head",
+      "drawOrder": "foreground",
+      "moving": true
+    }
+  ],
+  "recommendedMotion": {
+    "cheek-left": {
+      "anchorX": 785,
+      "rootY": 696,
+      "tipY": 749,
+      "maxX": 2,
+      "maxY": 0.1,
+      "protectedRects": [],
+      "ignoreGlobalProtectedRects": true,
+      "seams": [
+        {
+          "points": [
+            [
+              778,
+              689
+            ],
+            [
+              785,
+              720
+            ],
+            [
+              798,
+              734
+            ]
+          ],
+          "core": 2,
+          "feather": 8
+        }
+      ]
+    },
+    "cheek-right": {
+      "anchorX": 1125,
+      "rootY": 704,
+      "tipY": 777,
+      "maxX": 3,
+      "maxY": 0.1,
+      "protectedRects": [],
+      "ignoreGlobalProtectedRects": true,
+      "seams": []
+    }
+  },
+  "allowedChangeEnvelopes": [
+    {
+      "name": "cheek-left",
+      "file": "cheek-left-change-envelope.png",
+      "rect": [
+        0,
+        0,
+        1914,
+        1989
+      ],
+      "bounds": [
+        771,
+        685,
+        95,
+        69
+      ],
+      "sourceMarginPixels": 4
+    },
+    {
+      "name": "cheek-right",
+      "file": "cheek-right-change-envelope.png",
+      "rect": [
+        0,
+        0,
+        1914,
+        1989
+      ],
+      "bounds": [
+        1042,
+        689,
+        96,
+        93
+      ],
+      "sourceMarginPixels": 5
+    }
+  ],
+  "notes": [
+    "Experimental assets only; all accepted five-lock, body, eye and mouth assets are read-only inputs.",
+    "Render cheek-face-underlay after every eye/mouth patch, then the two cheek locks, in manifest layer order. It clears old static hair copied into immutable eye frames.",
+    "Only lower cheek-facing sections move. Upper temple/root and eye-adjacent hair remain in the accepted static material.",
+    "Face underpaint uses neighboring original PNG skin pixels and is restricted exactly to opaque extracted lock support.",
+    "617 fixed right-eye corner pixels are excluded. No layer pixels exist above y689 left / y694 right.",
+    "Lower source hair tips also exist in the immutable jaw material; the foreground overlay clears them after jaw and expression rendering.",
+    "CPU neutral is RGBA-exact against the complete accepted body/head/five-lock/neck/jaw/collar composition. Actual WebGL neutral, expression and motion validation is the parent integration responsibility."
+  ]
+}

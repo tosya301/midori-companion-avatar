@@ -1,0 +1,57 @@
+/* Inner scrolling area only. Both layouts keep their header and navigation. */
+#controlCard #deck #firstRunGuide:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px;
+  margin: var(--space) var(--pad) 0;
+  padding: 9px 11px 10px;
+  border-radius: 15px;
+  color: var(--ink);
+  background: var(--soft);
+}
+#firstRunGuide .first-run-actions, #firstRunGuide strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#firstRunGuide strong { font-size: 13px; }
+#firstRunGuide strong span { font-size: 11px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+#firstRunGuide strong b { font-weight: 620; }
+#firstRunGuide p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; text-wrap: pretty; }
+#controlCard #deck :is(#firstRunGuide button, #firstRunRestart) {
+  min-height: 29px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+}
+#controlCard #deck #firstRunGuide [data-first-close] {
+  min-height: 26px;
+  min-width: 26px;
+  margin: 0 -5px 0 0;
+  font-size: 18px;
+  padding: 0;
+}
+#controlCard #deck #firstRunGuide [data-first-next] {
+  color: var(--accent);
+  background: var(--item);
+  font-weight: 620;
+  padding-inline: 10px;
+}
+#controlCard #deck #firstRunRestart {
+  align-self: flex-start;
+  color: var(--accent);
+  margin-left: -6px;
+}
+#controlCard #deck :is(#firstRunGuide button, #firstRunRestart):hover { background: var(--selected); }
+#deck:has(#firstRunGuide[data-step=options]:not([hidden])) #openConnectionsBtn,
+#deck:has(#firstRunGuide[data-step=sound]:not([hidden])) [data-voice-play],
+#deck:has(#firstRunGuide[data-step=portrait]:not([hidden])) #pickerButton {
+  box-shadow: 0 0 0 2px var(--selection-line);
+}

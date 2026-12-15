@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>虹光 Aurora · 透明歌词</title>
+  <style>
+    html, body, #aurora {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      color-scheme: normal;
+    }
+    #aurora { position: absolute; inset: 0; pointer-events: none; }
+    /* Short viewports put the subtitle over the avatar. Limit contrast
+       backing to the active line so the rest of the scene stays clear. */
+    #aurora > div > div:not(:empty) {
+      padding: .04em .44em;
+      border-radius: .45em;
+      background: rgba(247, 255, 249, .83);
+      backdrop-filter: blur(10px);
+    }
+    html[data-theme="night"] #aurora > div > div:not(:empty) {
+      background: rgba(6, 15, 37, .78);
+    }
+    html[data-theme="light"] #aurora span { filter: brightness(.65); }
+    #aurora > div > div {
+      --aurora-dim: rgba(12, 42, 33, .46);
+    }
+    html[data-theme="night"] #aurora > div > div {
+      --aurora-dim: rgba(255, 255, 255, .54);
+    }
+    @media (min-height: 112px) and (min-width: 821px) {
+      #aurora > div > div:not(:empty) {
+        background: transparent;
+        backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="aurora" aria-label="虹光歌词"></main>
+  <script type="module" src="./bridge.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "layers": [
+    {
+      "name": "determined-surface-0",
+      "file": "surface0.png",
+      "rect": [
+        746,
+        480,
+        205,
+        288
+      ]
+    },
+    {
+      "name": "determined-surface-1",
+      "file": "surface1.png",
+      "rect": [
+        968,
+        480,
+        210,
+        288
+      ]
+    }
+  ]
+}

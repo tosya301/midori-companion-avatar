@@ -27,8 +27,8 @@ for record in manifest['source_payload']:
     check(target.read_bytes(), record)
 print('Source payload verified:', len(manifest['source_payload']), 'files (manifest itself excluded)')
 if args.artifacts:
-    artifact_root = root / 'lyrics-stage/folia'
-    actual = {str(p.relative_to(root)) for p in artifact_root.rglob('*') if p.is_file()}
+    actual = {p.relative_to(root).as_posix() for name in ('folia', 'folia-084')
+              for p in (root / 'lyrics-stage' / name).rglob('*') if p.is_file()}
     assert actual == {r['path'] for r in manifest['deployed_artifacts']}, 'Artifact file set mismatch'
     for record in manifest['deployed_artifacts']:
         check((root / record['path']).read_bytes(), record)

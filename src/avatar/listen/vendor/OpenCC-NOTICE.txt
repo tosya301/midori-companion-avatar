@@ -1,0 +1,5 @@
+OpenCC TSCharacters dictionary
+Copyright OpenCC contributors
+Source: https://raw.githubusercontent.com/BYVoid/OpenCC/3ac34aa439a9908dd49fa92b5174b46314787ac2/data/dictionary/TSCharacters.txt
+Original SHA256: 9ff46a7d30e5765375eb13d33f2b03a34d298913caf2b120380679f33ae1642d
+Apache License 2.0; adapted to an ECMAScript map of first candidates, omitting identity mappings.

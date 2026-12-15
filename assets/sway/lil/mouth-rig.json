@@ -17,8 +17,8 @@
     "pucker": 0.3
   },
   "avatar_key": "lil",
-  "accepted_avatar_svg": "/Users/dperenn/Documents/Codex/2026-09-05/wen/outputs/milky-lil-svg/milky-lil-static.svg",
-  "source_svg": "/Users/dperenn/Documents/Codex/2026-09-05/wen/work/milky-lil/adobe-original.svg",
+  "accepted_avatar_svg": "milky-lil-static.svg",
+  "source_svg": "adobe-original.svg",
   "coordinate_system": {
     "width": 1914,
     "height": 1989,

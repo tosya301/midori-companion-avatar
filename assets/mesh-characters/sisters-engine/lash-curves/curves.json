@@ -1,0 +1,58 @@
+{
+  "milky-white": [
+    {
+      "file": "milky-white-0.png",
+      "rect": [
+        21,
+        66,
+        133,
+        86
+      ],
+      "size": [
+        180,
+        190
+      ]
+    },
+    {
+      "file": "milky-white-1.png",
+      "rect": [
+        3,
+        66,
+        150,
+        84
+      ],
+      "size": [
+        175,
+        190
+      ]
+    }
+  ],
+  "milky-black": [
+    {
+      "file": "milky-black-0.png",
+      "rect": [
+        25,
+        53,
+        130,
+        54
+      ],
+      "size": [
+        180,
+        160
+      ]
+    },
+    {
+      "file": "milky-black-1.png",
+      "rect": [
+        25,
+        53,
+        137,
+        56
+      ],
+      "size": [
+        195,
+        160
+      ]
+    }
+  ]
+}

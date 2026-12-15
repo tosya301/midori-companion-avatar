@@ -54,15 +54,11 @@ function mount(family) {
     const item = apps[order[0]];
     group.dataset.familyCurrent = order[0];
     art.src = item.src; art.draggable = false;
-    main.setAttribute('aria-label', item.launch ? '启动本地 Blender' : `打开 ${item.fullName || item.name}`);
+    main.setAttribute('aria-label', `打开 ${item.fullName || item.name}`);
     main.removeAttribute('title'); label.removeAttribute('title');
-    if (item.launch) {
-      main.removeAttribute('href'); main.setAttribute('role', 'button'); main.tabIndex = 0;
-    } else {
-      main.href = item.href; main.removeAttribute('role'); main.removeAttribute('tabindex');
-    }
+    main.href = item.href;
     label.textContent = item.name;
-    label.setAttribute('aria-label', item.context ? `将下一条消息设为 ${item.name} 上下文` : item.launch ? '启动本地 Blender' : `${item.fullName || item.name}：尚未接入阿绿工具`);
+    label.setAttribute('aria-label', item.context ? `使用 ${item.name} 聊天上下文` : `${item.fullName || item.name} 尚未接入阿绿工具`);
     label.setAttribute('aria-pressed', String(Boolean(item.context) && document.querySelector('#midoriInputDock').dataset.context === item.context));
     group.setAttribute('aria-label', item.fullName || item.name);
     buttons.forEach((button, i) => {
@@ -138,7 +134,7 @@ function mount(family) {
   }
   async function select(index) {
     if (busy || panel.hidden) return;
-    if (window.midoriFamilyCanSwitch?.(group) === false) { notify(group.dataset.launchState === 'pending' ? '正在确认 Blender 启动结果，请稍后再切换。' : '阿绿正在回复，结束后再切换应用。'); return; }
+    if (window.midoriFamilyCanSwitch?.(group) === false) { notify('阿绿正在回复，结束后再切换应用。'); return; }
     busy = true; group.dataset.familyBusy = 'true';
     const token = ++generation;
     const next = apps[order[index]], image = new Image(); image.src = next.src;
@@ -150,11 +146,11 @@ function mount(family) {
       return;
     } finally { clearTimeout(timeout); }
     if (token !== generation) return;
-    // Decode yields: a chat turn or Blender launch can start while the icon loads.
+    // Decode yields: a chat turn can start while the icon loads.
     // Recheck the ownership barrier immediately before changing order/context.
     if (window.midoriFamilyCanSwitch?.(group) === false) {
       clearMotion();
-      notify(group.dataset.launchState === 'pending' ? '正在确认 Blender 启动结果，请稍后再切换。' : '阿绿正在回复，结束后再切换应用。');
+      notify('阿绿正在回复，结束后再切换应用。');
       return;
     }
     entrances.forEach(a => a.cancel()); entrances = [];
@@ -185,14 +181,11 @@ function mount(family) {
       buttons[(i + (e.key === 'ArrowDown' ? 1 : buttons.length - 1)) % buttons.length].focus();
     }
   });
-  main.addEventListener('keydown', e => {
-    if (apps[order[0]].launch && !modified(e) && ['Enter', ' '].includes(e.key)) { e.preventDefault(); main.click(); }
-  });
   label.addEventListener('click', e => {
     const item = apps[order[0]];
-    if (item.context || item.launch || modified(e)) return;
+    if (item.context || modified(e)) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    notify(`${item.fullName || item.name} 尚未接入阿绿工具；点击上方大图标打开网站。`);
+    notify(`${item.fullName || item.name} 尚未接入阿绿工具。点击上方大图标打开网站。`);
   }, true);
   main.addEventListener('click', () => close());
   group.addEventListener('focusout', () => setTimeout(() => { if (!group.contains(document.activeElement)) close(); }, 0));

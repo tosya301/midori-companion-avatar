@@ -1,1 +1,35 @@
-import{c}from"./index-FguNceyA.js";import{c as m}from"./controller-CIqNBzZR.js";import{a as d,D as E,E as M}from"./controller-CIqNBzZR.js";async function l(i,s){const t=await c(i,{...s,manual:!0});t.setAutoIdle(!1),t.setAutoMotion(!1),t.setTalkGain(0),t.stopLipSync();const a=m(s.characterController);let r=!1;function n(o=0){if(r)return a.snapshot();const e=a.snapshot(),p=a.advance(o);return t.setSwayGain(e.options.hair?Math.min(1,e.motionStrength/100):0),t.setParameters(p),t.advance(e.paused||e.hidden?0:Math.max(0,Math.min(.1,Number.isFinite(o)?o:0))),a.snapshot()}return n(0),{controller:a,render:n,getState:()=>({...a.snapshot(),hair:t.getHairState?.()}),dispose(){r||(r=!0,a.dispose(),t.destroy())}}}export{d as DEFAULT_OPTIONS,E as DEFAULT_POSE,M as EXPRESSION_POSES,m as createCompanionController,l as createMilkyCompanion};
+import { c as createAvatar } from './index-FguNceyA.js';
+import { c as createController } from './controller-CIqNBzZR.js';
+import { withLilEyes } from '../lil-blink.js';
+export { a as DEFAULT_OPTIONS, D as DEFAULT_POSE, E as EXPRESSION_POSES } from './controller-CIqNBzZR.js';
+
+export const createCompanionController = withLilEyes(createController);
+
+export async function createMilkyCompanion(canvas, options) {
+  const avatar = await createAvatar(canvas, { ...options, manual: true });
+  avatar.setAutoIdle(false);
+  avatar.setAutoMotion(false);
+  avatar.setTalkGain(0);
+  avatar.stopLipSync();
+  const controller = createCompanionController(options.characterController);
+  let disposed = false;
+  function getState() { return { ...controller.snapshot(), hair: avatar.getHairState?.() }; }
+
+  function render(seconds = 0) {
+    if (disposed) return controller.snapshot();
+    const state = controller.snapshot();
+    const pose = controller.advance(seconds);
+    avatar.setSwayGain(state.options.hair ? Math.min(1, state.motionStrength / 100) : 0);
+    avatar.setParameters(pose);
+    avatar.advance(state.paused || state.hidden ? 0 : Math.max(0, Math.min(.1, Number.isFinite(seconds) ? seconds : 0)));
+    return controller.snapshot();
+  }
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    controller.dispose();
+    avatar.destroy();
+  }
+  render();
+  return { controller, render, getState, dispose };
+}

@@ -5,6 +5,7 @@ export function publicFetch(input, init = {}) {
   const method = String(init.method || 'GET').toUpperCase();
   if (url.origin === location.origin && url.pathname.startsWith('/api/') && !['GET', 'HEAD'].includes(method)) {
     headers.set('X-Midori-Action', 'public-ui');
+    return fetch(input, { ...init, headers, mode: 'same-origin', redirect: 'error' });
   }
   return fetch(input, { ...init, headers });
 }

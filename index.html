@@ -3,11 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Midori Companion Avatar 0.3.0</title>
+  <link rel="icon" href="./assets/ui-icons/heart-yellow-pixel.png" />
+  <title>Midori Companion Avatar 0.4.0</title>
   <meta name="description" content="非官方粉丝制作的本地 Companion Avatar；支持通用 Agent 接入、可选 TTS 与歌词视觉舞台。" />
   <script>
     (() => {
       const query = new URLSearchParams(window.location.search);
+      try {
+        const returning = [...Object.keys(localStorage), ...Object.keys(sessionStorage)].some(k => /^midori/i.test(k));
+        if (!returning && !location.hash) document.documentElement.dataset.firstVisit = '1';
+      } catch {}
       const queryTheme = query.get('theme');
       const backgroundMode = query.get('bg');
       const captureMode = backgroundMode === 'transparent' || backgroundMode === 'chromakey';
@@ -19,23 +24,58 @@
           ? queryTheme
           : storedTheme === 'night' ? 'night' : 'light';
       document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.proposal = query.get('design') === 'b' ? 'b' : 'a';
       if (captureMode) document.documentElement.dataset.bg = backgroundMode;
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=lil-normal-95-up15-v4" />
-  <link rel="stylesheet" href="./assets/gachikoi/gachikoi-distance.css?v=classic-gachi-up40-v1" />
-  <link rel="stylesheet" href="./assets/aqua-cat/night-aqua-cat.css?v=accepted-v1" />
+  <link rel="stylesheet" href="./styles.css?v=sky-flight-v5" />
+  <link rel="stylesheet" href="./assets/gachikoi/gachikoi-distance.css?v=lil-size-v2" />
+  <link rel="stylesheet" href="./assets/aqua-cat/night-aqua-cat.css?v=95-viewport" />
   <link rel="stylesheet" href="./assets/shortcut-families/families.css?v=accepted-v1">
   <link rel="stylesheet" href="./assets/local-audition/player.css?v=1">
-  <link rel="stylesheet" href="./src/avatar/avatar.css?v=1">
+  <link rel="stylesheet" href="./src/avatar/avatar.css?v=v4-views">
+  <link rel="stylesheet" href="./assets/companion/console.css">
+  <link rel="stylesheet" href="./assets/companion/connections.css">
+  <link rel="stylesheet" href="./assets/atelier/layout.css">
+  <link rel="stylesheet" href="./assets/atelier/first-run.css">
+  <link rel="stylesheet" href="./assets/companion/chat-history.css">
 </head>
-<body>
+<body data-view="companion">
+  <canvas id="sugar" aria-hidden="true" hidden></canvas>
+  <div id="mitten" aria-hidden="true" hidden>
+    <svg viewBox="0 0 44 51" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none" aria-hidden="true">
+     <defs>
+      <linearGradient id="wool" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#ce4834"/><stop offset=".55" stop-color="#c83e30"/><stop offset="1" stop-color="#bc3829"/></linearGradient>
+      <linearGradient id="fur" x2=".15" y2="1"><stop stop-color="#fffaf5"/><stop offset="1" stop-color="#eee9de"/></linearGradient>
+      <pattern id="stitch" width="5.05" height="5.23" patternUnits="userSpaceOnUse" x="8.8" y="2.2"><path d="M1.3 1.75 2.4 2.9 3.43 1.75" stroke="#812b20" stroke-width="1.12" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/></pattern>
+     </defs>
+     <path d="M9.2 27.3V8.55C9.2 2.9 12.4.3 18.4.3h6.1c6 0 9.25 3.1 9.25 8.65v23.8H12.8L8 32.5Z" fill="url(#wool)"/>
+     <path d="M9.2 24V8.55C9.2 2.9 12.4.3 18.4.3h6.1c6 0 9.25 3.1 9.25 8.65V30H9.2Z" fill="url(#stitch)"/>
+     <path fill="url(#wool)" d="M11.5 23.6 8.9 21.9C6.3 20.2 3.2 20.6 1.75 23.1c-1.54 2.69-.48 5.34 1.36 7.2l5.45 4.98L16 32.5z"/>
+     <path d="M11.3 24.1 9.2 22.2" stroke="#95281d" stroke-width=".6" opacity=".68"/>
+     <rect x="6.7" y="30.1" width="29.2" height="10.25" rx="3.9" fill="url(#fur)"/>
+     <g fill="#bb3b31"><circle cx="13.4" cy="35.2" r="1.55"/><circle cx="21.3" cy="35.2" r="1.55"/><circle cx="29.1" cy="35.2" r="1.55"/></g>
+    </svg>
+  </div>
+  <canvas id="snow" aria-hidden="true" hidden></canvas>
   <div id="nightStarfield" class="night-starfield" aria-hidden="true"></div>
   <div id="nightMoonLayer" class="night-moon-layer" aria-hidden="true">
     <div class="night-moon-fallback"></div>
     <canvas id="nightMoonCanvas" class="night-moon-canvas" aria-hidden="true"></canvas>
     <div class="night-moon-art-host" aria-hidden="true">
       <div id="nightMoonArtRenderer" class="night-moon-art-renderer"></div>
+    </div>
+  </div>
+  <div id="nightSpaceship" class="night-spaceship" aria-hidden="true">
+    <div class="night-spaceship-wobble">
+      <div class="night-spaceship-exhaust" aria-hidden="true">
+        <i class="night-spaceship-exhaust-flame night-spaceship-exhaust-flame-outer"></i>
+        <i class="night-spaceship-exhaust-flame night-spaceship-exhaust-flame-core"></i>
+        <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-1"></i>
+        <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-2"></i>
+        <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-3"></i>
+      </div>
+      <img class="night-spaceship-art" src="./assets/spaceship/midori-night-spaceship-v1.png" alt="" decoding="async" draggable="false" />
     </div>
   </div>
   <div
@@ -69,12 +109,23 @@
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" /></svg>
     </button>
     <div id="spotifyLyricsMenuPanel" class="spotify-lyrics-menu-panel" role="group" aria-label="选择歌词视觉模式" hidden>
+      <div id="spotifyLyricsHint" hidden>
+        <span role="status"></span>
+        <button type="button" data-import-spotify-lrc>导入 LRC</button>
+      </div>
       <div id="spotifyLyricsMenuModes" class="spotify-lyrics-menu-modes"></div>
     </div>
   </aside>
 
   <span class="mode-toggle-aura" aria-hidden="true"></span>
-  <span class="mode-toggle-frame" aria-hidden="true"></span>
+  <div class="mode-toggle-frame">
+    <div class="status-row">
+      <span class="status-dot is-pending" aria-hidden="true"></span>
+      <span id="bridgeSummary" role="status" lang="en" aria-label="Local connection">Connecting</span>
+      <span id="statusText">本地演示已就绪 · 不会自动调用 AI 或 TTS</span>
+      <span id="bridgeStatus" class="bridge-status">Bridge connecting…</span>
+    </div>
+  </div>
   <button class="mode-toggle switch" id="modeToggleBtn" role="switch" aria-checked="false" aria-label="切换深色模式">
     <span class="track track--day"></span>
     <span class="track track--night"></span>
@@ -104,15 +155,9 @@
     <span class="knob"></span>
   </button>
 
-  <main class="stage" aria-label="Midori speaking avatar MVP">
+  <main class="stage is-control-panel-collapsed" aria-label="Midori speaking avatar MVP">
     <section class="avatar-shell" aria-label="Avatar preview">
-      <div class="status-row">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="statusText">本地演示已就绪 · 不会自动调用 AI 或 TTS</span>
-        <span id="bridgeStatus" class="bridge-status">Bridge connecting…</span>
-      </div>
-
-      <div id="avatar" class="avatar" aria-label="阿绿 5×5 方向帧头像。指针移动会切换视线方向，音频 RMS 会驱动嘴型。" role="img">
+      <div id="avatar" class="avatar sway-mode-active" aria-label="正在加载动态立绘" role="img">
         <div class="avatar-glow" aria-hidden="true">
           <svg class="voice-ring" viewBox="0 0 200 200" focusable="false">
             <defs>
@@ -143,28 +188,7 @@
             <path class="voice-ring-wave" d="M 178.00 100.00 C 178.45 102.55, 178.92 105.18, 178.99 107.78 C 179.05 110.38, 178.84 113.03, 178.41 115.60 C 177.97 118.16, 177.19 120.69, 176.38 123.17 C 175.57 125.65, 174.58 128.08, 173.55 130.46 C 172.51 132.85, 171.42 135.23, 170.16 137.50 C 168.90 139.77, 167.52 142.00, 165.99 144.10 C 164.47 146.19, 162.76 148.17, 161.01 150.07 C 159.27 151.98, 157.42 153.79, 155.54 155.54 C 153.66 157.30, 151.75 159.03, 149.72 160.59 C 147.69 162.15, 145.58 163.64, 143.37 164.90 C 141.15 166.17, 138.79 167.21, 136.44 168.18 C 134.10 169.15, 131.67 169.89, 129.30 170.74 C 126.93 171.59, 124.59 172.42, 122.22 173.26 C 119.85 174.09, 117.50 175.06, 115.07 175.76 C 112.64 176.46, 110.14 177.14, 107.63 177.48 C 105.12 177.81, 102.54 177.88, 100.00 177.79 C 97.46 177.71, 94.92 177.34, 92.42 176.97 C 89.91 176.60, 87.43 176.12, 84.97 175.57 C 82.51 175.02, 80.05 174.42, 77.65 173.67 C 75.25 172.92, 72.88 172.04, 70.56 171.08 C 68.23 170.12, 65.97 169.02, 63.69 167.92 C 61.42 166.83, 59.15 165.71, 56.90 164.51 C 54.65 163.30, 52.35 162.10, 50.21 160.67 C 48.08 159.23, 45.97 157.67, 44.09 155.91 C 42.21 154.16, 40.52 152.15, 38.91 150.14 C 37.29 148.12, 35.87 145.96, 34.41 143.83 C 32.94 141.70, 31.48 139.57, 30.09 137.37 C 28.71 135.16, 27.26 132.95, 26.11 130.60 C 24.97 128.26, 23.93 125.80, 23.21 123.29 C 22.49 120.79, 22.07 118.15, 21.79 115.56 C 21.51 112.96, 21.49 110.32, 21.52 107.73 C 21.56 105.14, 21.72 102.55, 22.00 100.00 C 22.28 97.45, 22.69 94.92, 23.23 92.44 C 23.76 89.96, 24.50 87.53, 25.21 85.12 C 25.92 82.72, 26.75 80.38, 27.51 78.01 C 28.27 75.64, 28.96 73.27, 29.76 70.91 C 30.56 68.54, 31.31 66.12, 32.33 63.83 C 33.35 61.54, 34.52 59.27, 35.89 57.16 C 37.25 55.05, 38.88 53.10, 40.50 51.17 C 42.12 49.25, 43.88 47.45, 45.60 45.60 C 47.32 43.75, 49.02 41.88, 50.82 40.08 C 52.63 38.28, 54.44 36.42, 56.43 34.80 C 58.42 33.17, 60.55 31.65, 62.77 30.35 C 64.99 29.04, 67.36 27.95, 69.74 26.95 C 72.13 25.96, 74.59 25.12, 77.06 24.39 C 79.54 23.65, 82.06 23.01, 84.60 22.56 C 87.13 22.12, 89.72 21.85, 92.29 21.72 C 94.86 21.59, 97.44 21.71, 100.00 21.79 C 102.56 21.88, 105.10 22.07, 107.66 22.23 C 110.22 22.39, 112.80 22.47, 115.36 22.76 C 117.93 23.05, 120.56 23.33, 123.06 23.97 C 125.57 24.62, 128.06 25.51, 130.40 26.61 C 132.74 27.72, 134.94 29.17, 137.10 30.60 C 139.25 32.03, 141.28 33.63, 143.30 35.20 C 145.33 36.76, 147.33 38.33, 149.24 40.00 C 151.15 41.67, 153.04 43.38, 154.77 45.23 C 156.49 47.09, 158.08 49.08, 159.58 51.11 C 161.07 53.14, 162.41 55.28, 163.72 57.43 C 165.02 59.57, 166.27 61.74, 167.42 63.96 C 168.56 66.19, 169.66 68.45, 170.58 70.77 C 171.49 73.09, 172.24 75.49, 172.91 77.88 C 173.57 80.28, 174.04 82.73, 174.59 85.16 C 175.15 87.60, 175.70 90.02, 176.26 92.49 C 176.83 94.96, 177.55 97.45, 178.00 100.00 Z"></path>
           </svg>
         </div>
-        <div id="pragmataDrift" class="pragmata-drift" aria-hidden="true">
-          <img class="pragmata-drift-art" src="./assets/pragmata/diana-hugh-zero-g-v2.png" alt="" decoding="async" draggable="false" />
-        </div>
-        <div id="nightSpaceship" class="night-spaceship" aria-hidden="true">
-          <div class="night-spaceship-wobble">
-            <div class="night-spaceship-exhaust" aria-hidden="true">
-              <i class="night-spaceship-exhaust-flame night-spaceship-exhaust-flame-outer"></i>
-              <i class="night-spaceship-exhaust-flame night-spaceship-exhaust-flame-core"></i>
-              <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-1"></i>
-              <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-2"></i>
-              <i class="night-spaceship-exhaust-spark night-spaceship-exhaust-spark-3"></i>
-            </div>
-            <img class="night-spaceship-art" src="./assets/spaceship/midori-night-spaceship-v1.png" alt="" decoding="async" draggable="false" />
-          </div>
-        </div>
-        <img id="avatarFrame" class="avatar-frame is-active" src="./assets/directions/c2_r2.png" alt="" decoding="async" fetchpriority="high" />
-        <img id="avatarFrameNext" class="avatar-frame" src="./assets/directions/c2_r2.png" alt="" decoding="async" aria-hidden="true" />
-        <img id="avatarBlinkHalf" class="avatar-frame avatar-blink-frame" src="./assets/blinks/default/c2_r2/half.png?v=eye-overlay-v3" alt="" decoding="async" loading="eager" aria-hidden="true" />
-        <img id="avatarBlinkClosed" class="avatar-frame avatar-blink-frame" src="./assets/blinks/default/c2_r2/closed.png?v=eye-overlay-v3" alt="" decoding="async" loading="eager" aria-hidden="true" />
-        <img id="avatarSpecialFrame" class="avatar-frame avatar-special-frame" src="./assets/special-poses/default/angry-cute-arms-crossed.png" alt="" decoding="async" aria-hidden="true" />
-        <img id="avatarSwayFrame" class="avatar-frame avatar-sway-frame" alt="" decoding="async" draggable="false" aria-hidden="true" />
-        <div id="mouth" class="mouth mouth-closed" aria-hidden="true"></div>
+        <div id="avatarSwayFrame" class="avatar-frame avatar-sway-frame" aria-hidden="true"></div>
         <canvas id="voiceVisualizer" class="voice-capsule-visualizer" width="520" height="360" aria-hidden="true"></canvas>
       </div>
 
@@ -172,7 +196,7 @@
         <div class="midori-input-composer">
           <span id="midoriInputContextToken" class="midori-input-context-token" aria-hidden="true" aria-live="polite">
             <span class="midori-input-context-terminal" aria-hidden="true">&gt;_</span>
-            <span id="midoriInputContextName" class="midori-input-context-command"></span>
+            <button type="button" id="clearContextBtn" aria-label="清除聊天上下文" disabled><span id="midoriInputContextName" class="midori-input-context-command"></span></button>
           </span>
           <textarea id="midoriInput" class="midori-input" rows="1" wrap="soft" placeholder="和阿绿说点什么" aria-label="输入给阿绿的信息"></textarea>
         </div>
@@ -182,7 +206,9 @@
             <path d="m9 10-5 5 5 5" />
           </svg>
         </button>
-        <div id="midoriReply" class="midori-reply" role="status" aria-live="polite" aria-atomic="false"></div>
+        <div class="midori-reply-float">
+          <div id="midoriReply" class="midori-reply" role="status" aria-live="polite" aria-atomic="false"></div>
+        </div>
       </form>
       <span id="midoriInputStatus" class="sr-only" role="status" aria-live="polite"></span>
 
@@ -195,7 +221,7 @@
               </span>
             </span>
           </a>
-          <button class="site-icon-label site-icon-context" type="button" aria-label="将下一条消息设为 YouTube 上下文" aria-pressed="false">YouTube</button>
+          <button class="site-icon-label site-icon-context" type="button" aria-label="使用 YouTube 聊天上下文" aria-pressed="false">YouTube</button>
         </div>
         <div class="site-icon-link" data-site="x">
           <a class="site-icon-target" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="打开 X">
@@ -205,17 +231,7 @@
               </span>
             </span>
           </a>
-          <button class="site-icon-label site-icon-context" type="button" aria-label="将下一条消息设为 X 上下文" aria-pressed="false">X</button>
-        </div>
-        <div class="site-icon-link" data-site="figma">
-          <a class="site-icon-target" href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" aria-label="打开 Figma">
-            <span class="site-icon-visual" aria-hidden="true">
-              <span class="site-icon-glass">
-                <img src="./assets/site-icons/figma.png" alt="" loading="eager" decoding="async" draggable="false" />
-              </span>
-            </span>
-          </a>
-          <button class="site-icon-label site-icon-context" type="button" aria-label="将下一条消息设为 Figma 上下文" aria-pressed="false">Figma</button>
+          <button class="site-icon-label site-icon-context" type="button" aria-label="使用 X 聊天上下文" aria-pressed="false">X</button>
         </div>
         <div class="site-icon-link" data-site="gmail">
           <a class="site-icon-target" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener noreferrer" aria-label="打开 Gmail">
@@ -223,10 +239,9 @@
               <span class="site-icon-glass">
                 <img src="./assets/site-icons/gmail.png" alt="" loading="eager" decoding="async" draggable="false" />
               </span>
-              <span class="site-icon-badge" aria-hidden="true" hidden></span>
             </span>
           </a>
-          <button class="site-icon-label site-icon-context" type="button" aria-label="将下一条消息设为 Gmail 上下文" aria-pressed="false">Gmail</button>
+          <button class="site-icon-label site-icon-context" type="button" aria-label="使用 Gmail 聊天上下文" aria-pressed="false">Gmail</button>
         </div>
         <div class="site-icon-link" data-site="spotify">
           <a class="site-icon-target" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="打开 Spotify">
@@ -236,11 +251,10 @@
               </span>
             </span>
           </a>
-          <button class="site-icon-label site-icon-context" type="button" aria-label="将下一条消息设为 Spotify 上下文" aria-pressed="false">Spotify</button>
+          <button class="site-icon-label site-icon-context" type="button" aria-label="使用 Spotify 聊天上下文" aria-pressed="false">Spotify</button>
         </div>
       </nav>
       <span id="avatarSwayStatus" class="sr-only" role="status" aria-live="polite"></span>
-      <span id="blenderLaunchStatus" class="sr-only" role="status" aria-live="polite"></span>
 
       <div class="avatar-toolbar quiet-reveal" role="group" aria-label="人物控制">
         <button id="siteIconToggleBtn" class="avatar-tool-btn site-icon-toggle-btn" type="button" data-tool="apps" aria-label="收起漂浮应用图标" aria-controls="siteIconDock" aria-expanded="true" data-tooltip="收起漂浮应用图标">
@@ -255,7 +269,7 @@
             <path d="m15 8-3 3-3-3" />
           </svg>
         </button>
-        <button id="swayBtn" class="avatar-tool-btn" type="button" data-tool="sway" data-sway-mode="off" aria-label="开启轻摇" aria-pressed="false" aria-controls="avatarSwayFrame" data-tooltip="开启轻摇">
+        <button id="swayBtn" class="avatar-tool-btn is-active" type="button" data-tool="sway" data-sway-mode="green" aria-label="切换轻摇立绘" aria-controls="avatarSwayFrame" data-tooltip="切换轻摇立绘">
           <svg class="avatar-tool-icon" data-lucide="face-slightly-smiling-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M13.267 2.08a10 10 0 1 0 8.653 8.653" />
             <path d="M15 10V9" />
@@ -265,7 +279,7 @@
             <path d="M9 10V9" />
           </svg>
         </button>
-        <button id="freezeBtn" class="avatar-tool-btn" type="button" data-tool="freeze" aria-label="冻结立绘朝向" aria-pressed="false" data-tooltip="冻结立绘朝向">
+        <button id="freezeBtn" class="avatar-tool-btn" type="button" data-tool="freeze" aria-label="暂停鼠标跟随" aria-pressed="false" data-tooltip="暂停鼠标跟随">
           <svg class="avatar-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="m10 20-1.25-2.5L6 18" />
             <path d="M10 4 8.75 6.5 6 6" />
@@ -281,14 +295,7 @@
             <path d="m7 3 3 6h4" />
           </svg>
         </button>
-        <button id="cycleDirBtn" class="avatar-tool-btn is-disabled" type="button" data-tool="rotate" aria-label="冻结后可切换立绘" data-tooltip="冻结后可切换立绘" disabled>
-          <svg class="avatar-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
-            <path d="M16.47214 7.52786 A 5 10 0 1 0 13 21.79796" />
-            <path d="M21.79796 11 A 10 5 0 1 0 19 15.57071" />
-          </svg>
-        </button>
-        <button id="panelToggleBtn" class="avatar-tool-btn panel-toggle-btn is-active" type="button" data-tool="voice" aria-label="收起语音控制面板" aria-controls="controlCard" aria-expanded="true" data-tooltip="收起语音控制面板">
+        <button id="panelToggleBtn" class="avatar-tool-btn panel-toggle-btn" type="button" data-tool="voice" aria-label="展开控制台" aria-controls="controlCard" aria-expanded="false" data-tooltip="展开控制台">
           <svg class="avatar-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 10v3" />
             <path d="M6 6v11" />
@@ -302,65 +309,68 @@
 
     </section>
 
-    <section id="controlCard" class="control-card" aria-label="Midori Agent playback controls">
-      <button id="collapsePanelBtn" class="panel-collapse-hotspot" type="button" aria-label="收起语音控制面板" aria-controls="controlCard" aria-expanded="true" title="收起语音控制面板">
-        <span class="panel-collapse-cue" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M7 9.5 12 14.5 17 9.5" />
-          </svg>
-        </span>
-      </button>
-      <div class="live-panel" id="livePanel">
-        <p class="eyebrow">Midori Companion · Agent Bridge</p>
-        <h2>阿绿语音控制面板</h2>
-        <p id="publicIntro">先体验头像，再接入你自己的 Agent。<a href="./help.html" target="_blank" rel="noopener">使用与接入说明 ↗</a></p>
+    <section id="controlCard" class="control-card" aria-label="控制台" aria-hidden="true" inert>
+      <div class="shelf-heading">
+        <h2>控制台</h2>
+        <button id="collapsePanelBtn" class="round-action" type="button" aria-label="收起控制面板" aria-controls="controlCard"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <nav class="views" aria-label="显示模式">
+        <button data-view="full" title="显示全部控件" type="button" aria-pressed="false"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM15 4v16"/></svg>完整</button>
+        <button data-view="companion" title="保留立绘、输入框和连接状态" type="button" aria-pressed="true"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 6 0 12 6c6-6 14 0 8 7Z"/></svg>陪伴</button>
+        <button data-view="immersive" title="隐藏输入框，闲置时淡出工具栏" type="button" aria-pressed="false"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg>沉浸</button>
+      </nav>
+      <section id="wardrobe" hidden aria-labelledby="wardrobeTitle">
+        <div class="shelf-heading">
+          <h2 id="wardrobeTitle">立绘与互动</h2>
+          <button type="button" class="round-action" id="closeWardrobe" aria-label="返回控制台"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div class="portrait-list gallery" aria-label="选择立绘"></div>
+        <div class="shelf-heading"><h3>表情</h3><button type="button" class="text-action" id="glassesBtn" hidden>眼镜</button></div>
+        <div class="expression-list"></div>
+        <div class="shelf-heading" id="mouthControls">
+          <h3>口型</h3>
+          <button type="button" class="text-action" id="previewSpeech" title="静音预览元音口型" aria-pressed="false">预览说话</button>
+          <button type="button" id="singLyrics" role="switch" title="播放歌曲时跟随同步歌词" aria-checked="true">跟唱<span aria-hidden="true"></span></button>
+        </div>
+        <label class="motion-control">动作幅度<input type="range" id="motionStrength" min="0" max="100"><output for="motionStrength"></output></label>
+        <div class="wardrobe-actions">
+          <button type="button" id="randomPortrait"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机换一套</button>
+          <button type="button" id="zoomPortrait" aria-pressed="false"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg>近距离</button>
+        </div>
+        <p id="portraitHint"></p>
+      </section>
+      <section class="portrait-section">
+        <div class="shelf-heading"><h3 id="portraitName">奶绿</h3><button type="button" id="customizeBtn" class="text-action" aria-controls="wardrobe">立绘与互动 <svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+        <div class="portrait-list" aria-label="立绘快捷选择"></div>
+      </section>
+      <section hidden aria-labelledby="shelfSettingsTitle">
+        <div class="shelf-heading"><h3 id="shelfSettingsTitle">设置</h3></div>
+        <div class="shelf-shortcuts">
+          <button type="button" id="openConnectionsBtn"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="m14 6 3-3a4 4 0 0 1 5 5l-5 5a4 4 0 0 1-6 0m-1 5-3 3a4 4 0 0 1-5-5l5-5a4 4 0 0 1 6 0"/></svg>连接设置</button>
+          <button type="button" id="musicBtn"><svg aria-hidden="true" class="glyph" viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0Zm12-3a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0Z"/></svg>本地音乐</button>
+        </div>
+      </section>
+      <section class="live-panel" id="livePanel" aria-label="声音">
+        <h3>声音</h3>
         <div id="errorBox" class="error-box" role="alert" hidden></div>
+      </section>
+      <div class="meter-block">
+        <label for="volumeSlider">音量</label>
+        <input id="volumeSlider" type="range" min="0" max="100" step="1" value="100">
+        <output id="volumeText" for="volumeSlider">100%</output>
+        <div class="meter" aria-hidden="true" hidden><span id="meterFill"></span></div>
       </div>
-
-      <div id="generationStatus" class="generation-status" role="status" aria-live="polite">等待语音事件 · 首次使用请启动直播播放</div>
-
+      <div id="generationStatus" class="generation-status" role="status" aria-live="polite"></div>
       <div class="controls">
-        <button id="unlockBtn" type="button" class="primary-btn live-btn">启动直播播放</button>
-        <button id="playBtn" type="button" class="ghost-btn">测试／重播音频</button>
-        <button id="pauseBtn" type="button" class="ghost-btn">暂停</button>
-        <button id="stopBtn" type="button" class="ghost-btn">停止并清空待播</button>
+        <button id="unlockBtn" type="button" class="primary-btn live-btn" hidden>点击播放</button>
+        <button id="playBtn" title="重播当前音频" type="button" class="ghost-btn" hidden>重播</button>
+        <button id="pauseBtn" type="button" class="ghost-btn" hidden>暂停</button>
+        <button id="stopBtn" title="停止并清空待播" type="button" class="ghost-btn" hidden>停止</button>
       </div>
 
-      <div class="sample-controls">
-        <label for="sampleSelect">测试音频</label>
-        <select id="sampleSelect" aria-describedby="sampleStatus" disabled><option>正在加载样音…</option></select>
-        <button id="samplePlayBtn" type="button" class="ghost-btn" disabled>试听</button>
-        <small id="sampleStatus" role="status">本地样音，不调用 TTS 服务。</small>
+      <div class="shelf-shortcuts history-shortcut">
+        <button type="button" id="chatHistoryBtn" aria-haspopup="dialog" aria-controls="chatHistoryDialog"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 17H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5l-5 4zM8 9h8m-8 4h5"/></svg>聊天记录</button>
       </div>
-
-      <div class="meter-block" aria-label="Audio level meter">
-        <div class="meter-label">
-          <span>音量 RMS</span>
-          <div id="volumeControl" class="volume-control" aria-label="音量控制">
-            <div id="volumePanel" class="volume-panel" role="group" aria-label="音量滑动控制" aria-hidden="true">
-              <span class="volume-track" aria-hidden="true">
-                <span class="volume-track-fill"></span>
-                <span class="volume-thumb"></span>
-              </span>
-              <span id="volumeText" class="volume-text">100%</span>
-              <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" step="1" value="100" aria-label="音量" tabindex="-1" />
-            </div>
-            <button id="volumeBtn" type="button" class="volume-btn" aria-label="打开音量控制，当前音量 100%" aria-expanded="false" aria-controls="volumePanel" title="打开音量控制">
-              <svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path class="volume-speaker" d="M4.5 9.4h3.2l4.1-3.5c.7-.6 1.7-.1 1.7.8v10.6c0 .9-1 1.4-1.7.8l-4.1-3.5H4.5a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z" />
-                <path class="volume-wave volume-wave-1" d="M16.2 9.2c.8.8 1.2 1.7 1.2 2.8s-.4 2-1.2 2.8" />
-                <path class="volume-wave volume-wave-2" d="M18.5 6.8A7.2 7.2 0 0 1 20.7 12a7.2 7.2 0 0 1-2.2 5.2" />
-                <path class="volume-muted-mark" d="M17.1 9.1 21 13m0-3.9L17.1 13" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="meter"><span id="meterFill"></span></div>
-        <div class="thresholds" aria-hidden="true">
-          <span>闭</span><span>半开</span><span>全开</span>
-        </div>
-      </div>
-
       <section class="recent-block" aria-label="最近事件">
         <div class="recent-heading">
           <h2>最近事件</h2>
@@ -373,14 +383,9 @@
 
       <details id="publicDebug">
         <summary>调试信息</summary>
-        <button id="localAuditionOpen" type="button" class="ghost-btn">本地音乐试听</button>
-        <details id="publicOnboarding" hidden>
-          <summary>入门与测试音频</summary>
-        </details>
+        <button id="automaticLyrics" type="button" class="ghost-btn">恢复自动选择歌词效果</button>
         <dl class="debug-grid">
-          <div><dt>Audio</dt><dd id="audioPath">./audio/demo-tone.wav</dd></div>
-          <div><dt>Samples</dt><dd>内置提示音与三条测试语音；第三条为用户提供的音频，来源类型未注明。本地播放，不调用 TTS。</dd></div>
-          <div><dt>Renderer</dt><dd>5×5 transparent PNG direction frames + CSS mouth overlay</dd></div>
+          <div><dt>Renderer</dt><dd>Milky Green · 立绘 0.7.91，动效 0.7.92，元音说话与歌词跟唱 0.7.95</dd></div>
         </dl>
       </details>
 
@@ -461,10 +466,11 @@
 
   <div id="heartBurstLayer" class="heart-burst-layer" aria-hidden="true"></div>
 
-  <script src="./assets/moon-art/runtime/host.js?v=moon-drag-paint-v2" type="module"></script>
-  <script src="./app.js?v=release-0.3.0" type="module"></script>
-  <script src="./spotify-lyrics-stage.js?v=background-switch-v1-20260905" type="module"></script>
+  <script src="./assets/moon-art/runtime/host.js?v=anchored-rotation-v1" type="module"></script>
+  <script src="./app.js?v=web-speech-94" type="module"></script>
+  <script src="./spotify-lyrics-stage.js?v=desktop-follow-1" type="module"></script>
   <script src="./assets/aqua-cat/night-aqua-cat.js?v=opening20-v2"></script>
   <script type="module" src="./assets/shortcut-families/families.js?v=accepted-v1"></script>
+  <script type="module" src="./assets/atelier/panel.mjs"></script>
 </body>
 </html>

@@ -1,55 +1,132 @@
-// Isolated fixture proof: reused sample audio + synthetic agent event, NOT a real agent/TTS call.
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const ROOT=path.resolve(__dirname,'../..'), BASE=process.env.MIDORI_BASE_URL||'http://127.0.0.1:5181';
-const OUT=process.env.MIDORI_TEST_OUTPUT||path.resolve(ROOT,'test-results/onboarding');fs.mkdirSync(OUT,{recursive:true});
-const KEY='midori.public.agent-speech-played.v1';
-const token=fs.readFileSync(path.join(ROOT,'.local/api-token'),'utf8').trim();
-const report={url:BASE,fixture:'Synthetic agent event with existing sample bytes; no agent, TTS or account calls',checks:[],errors:[]};
-async function post(route,body={}) { const r=await fetch(BASE+route,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({...body,request_id:crypto.randomUUID()})});const d=await r.json();assert(r.ok,JSON.stringify(d));return d; }
-(async()=>{
- assert((await fetch(BASE+'/health')).ok);
- const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||chromium.executablePath(),args:['--no-sandbox','--enable-unsafe-swiftshader']});
- try {
-  const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();p.setDefaultTimeout(15000);
-  p.on('pageerror',e=>report.errors.push(e.message));
-  const completed=()=>p.evaluate(k=>localStorage.getItem(k),KEY);
-  await p.goto(BASE);await p.waitForFunction(()=>!document.querySelector('#sampleSelect').disabled&&document.querySelector('#bridgeStatus').textContent.includes('online'));
-  assert.equal(await p.title(),`Midori Companion Avatar ${require('../../package.json').version}`);assert.equal(await completed(),null);
-  await p.screenshot({path:path.join(OUT,'before.png')});
-  const controls=await p.locator('.controls button').allTextContents();
-  await p.click('#unlockBtn');await p.click('#playBtn');await p.waitForFunction(()=>document.querySelector('#audio').currentTime>0.15);assert.equal(await completed(),null);await p.click('#stopBtn');
-  const labels=await p.locator('#sampleSelect option').allTextContents();assert.equal(labels.length,4);
-  for(const id of ['human-01','human-02','human-03']) {
-   await p.selectOption('#sampleSelect',id);await p.click('#samplePlayBtn');await p.waitForFunction(()=>!document.querySelector('#audio').paused&&document.querySelector('#audio').currentTime>0.15);
-   assert.equal(await completed(),null);if(id==='human-03'){assert.match(await p.locator('#sampleStatus').textContent(),/来源类型未注明/);report.mp3Duration=await p.locator('#audio').evaluate(e=>e.duration);}await p.click('#stopBtn');
+// Only successful, newly delivered speech can set the origin-local playback flag.
+// These are test uploads to a fresh runtime, with no agent, TTS or account calls.
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { withAudioServer } = require('./audio-fixtures.cjs');
+const ROOT = path.resolve(__dirname, '../..');
+const OUT = process.env.MIDORI_TEST_OUTPUT || path.resolve(ROOT, 'test-results/onboarding');
+const KEY = 'midori.public.agent-speech-played.v1';
+fs.mkdirSync(OUT, { recursive: true });
+
+withAudioServer(async ({ base, post, playSample }) => {
+  const report = { url: base, fixture: 'Synthetic speech events with bundled audio', checks: [], errors: [] };
+  const browser = await chromium.launch({
+    headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || chromium.executablePath(),
+    args: ['--no-sandbox', '--enable-unsafe-swiftshader'],
+  });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const p = await context.newPage();
+    p.setDefaultTimeout(15000);
+    p.on('pageerror', error => report.errors.push(error.message));
+    const completed = () => p.evaluate(k => localStorage.getItem(k), KEY);
+    const checkPanel = async () => {
+      await p.waitForFunction(() => window.midoriAvatar?.getState().scheduler?.renderCount > 2);
+      // Match-media changes may reinstate the narrow-screen preference one frame later.
+      await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      if (await p.locator('#panelToggleBtn').getAttribute('aria-expanded') !== 'true') await p.click('#panelToggleBtn');
+      await p.waitForFunction(() => {
+        const panel = document.querySelector('#controlCard');
+        const box = panel.getBoundingClientRect();
+        return !panel.inert && getComputedStyle(panel).opacity === '1' && box.left >= 0 && box.right <= innerWidth + 1;
+      });
+      await p.click('#deckNav [data-page=options]');
+      assert(await p.locator('#musicBtn').isVisible());
+      await p.click('#deckNav [data-page=sound]');
+      await p.locator('#livePanel #replyProvider').waitFor();
+      assert.equal(await p.locator('[data-read-toggle]').count(), 1);
+      assert(await p.locator('#livePanel [data-read-toggle]').isVisible());
+      assert(await p.locator('#chatHistoryBtn').isVisible());
+      assert(await p.locator('#volumeSlider').isVisible());
+      assert.equal(await p.locator('#volumeBtn, #sampleSelect, #samplePlayBtn, #publicOnboarding, #localAuditionOpen').count(), 0);
+    };
+    const stop = async () => {
+      const confirmed = p.waitForResponse(r => r.url() === base + '/api/stop' && r.ok());
+      await p.click('#stopBtn');
+      await confirmed;
+      assert(await p.locator('#audio').evaluate(e => e.paused));
+    };
+    await p.goto(base);
+    await p.waitForFunction(() => document.querySelector('#bridgeStatus').textContent.includes('online'));
+    assert.equal(await p.title(), `Midori Companion Avatar ${require('../../package.json').version}`);
+    assert.equal(await completed(), null);
+    await checkPanel();
+    assert.equal(await p.locator('#unlockBtn:visible, #playBtn:visible, #pauseBtn:visible, #stopBtn:visible').count(), 0);
+    assert(await p.locator('#audio').evaluate(e => e.paused && !e.controls && e.currentTime === 0));
+    await p.screenshot({ path: path.join(OUT, 'before.png') });
+    for (const id of ['tone', 'human-01', 'human-02', 'human-03']) {
+      await playSample(p, id);
+      assert.equal(await p.locator('#playBtn:visible, #pauseBtn:visible, #stopBtn:visible').count(), 3);
+      assert.equal(await completed(), null);
+      if (id === 'human-03') report.mp3Duration = await p.locator('#audio').evaluate(e => e.duration);
+      await stop();
+    }
+    report.checks.push('No playback controls at rest. Four test uploads play without setting the speech flag.');
+
+    // Metadata alone cannot count as successful speech, even with a real media URL.
+    const bytes = fs.readFileSync(path.join(ROOT, 'audio/test-voice-human-03.mp3')).toString('base64');
+    const blockSpeech = async () => {
+      await p.evaluate(() => {
+        window.fixtureOriginalPlay = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Fixture rejected playback', 'NotAllowedError'));
+      });
+      const event = await post('/api/audio', {
+        audio_base64: bytes, format: 'mp3', audio_kind: 'speech', text: 'FIXTURE rejected playback',
+      });
+      await p.locator('#unlockBtn').waitFor();
+      assert.match(await p.locator('#generationStatus').textContent(), /暂停|阻止|待播/);
+      assert.equal(await completed(), null);
+      await p.evaluate(() => { HTMLMediaElement.prototype.play = window.fixtureOriginalPlay; });
+      return event.audio_url;
+    };
+    const playing = url => p.waitForFunction(expected => {
+      const audio = document.querySelector('#audio');
+      return !audio.paused && audio.currentTime > .15 && new URL(audio.currentSrc).pathname === expected;
+    }, url);
+    const refused = await blockSpeech();
+    await stop();
+    assert(await p.locator('#unlockBtn').isHidden());
+    await p.locator('.recent-play').first().click();
+    await playing(refused);
+    assert.equal(await completed(), null);
+    await stop();
+    report.checks.push('Permission rejection, cancellation and a replay from history do not count as live speech.');
+
+    for (const kind of ['unknown', 'test', 'music']) {
+      await playSample(p, 'human-03', kind);
+      assert.equal(await completed(), null);
+      await stop();
+    }
+    report.checks.push('Non-speech bridge events play without setting the speech flag.');
+
+    const pending = await blockSpeech();
+    await p.click('#unlockBtn');
+    await playing(pending);
+    assert(await p.locator('#unlockBtn').isHidden());
+    await p.waitForFunction(k => localStorage.getItem(k) === '1', KEY);
+    await checkPanel();
+    await p.screenshot({ path: path.join(OUT, 'speech.png') });
+    await p.reload();
+    await checkPanel();
+    assert.equal(await completed(), '1');
+    await p.setViewportSize({ width: 390, height: 844 });
+    await checkPanel();
+    await p.locator('#volumeSlider').scrollIntoViewIfNeeded();
+    await p.screenshot({ path: path.join(OUT, 'narrow.png') });
+    const other = await context.newPage();
+    const alternateOrigin = new URL(base);
+    alternateOrigin.hostname = 'localhost';
+    await other.goto(alternateOrigin.href);
+    assert.equal(await other.evaluate(k => localStorage.getItem(k), KEY), null);
+    await other.close();
+    report.checks.push('Unlock resumes the exact pending clip and successful speech persists per origin. The same voice settings remain available on desktop and mobile.');
+    assert.deepEqual(report.errors, []);
+    report.ok = true;
+  } finally {
+    await browser.close();
+    fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
   }
-  report.checks.push('initial onboarding, demo tone and all three samples play without completion');
-  const bytes=fs.readFileSync(path.join(ROOT,'audio/test-voice-human-03.mp3')).toString('base64');
-  // Metadata alone, including real source names, cannot complete onboarding.
-  await p.evaluate(()=>{window.fixtureOriginalPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return Promise.reject(new DOMException('Fixture rejected playback','NotAllowedError'));};});
-  await post('/api/audio',{audio_base64:bytes,format:'mp3',audio_kind:'speech',text:'FIXTURE: rejected playback, not a real agent reply'});
-  await p.waitForFunction(()=>document.querySelector('#generationStatus').textContent.includes('队列已暂停'));assert.equal(await completed(),null);
-  await p.click('#stopBtn');await p.evaluate(()=>{HTMLMediaElement.prototype.play=window.fixtureOriginalPlay;});
-  await p.locator('.recent-play').first().click();await p.waitForFunction(()=>document.querySelector('#audio').currentTime>0.15);assert.equal(await completed(),null);await p.click('#stopBtn');
-  report.checks.push('rejected agent playback and recent-history replay cannot complete onboarding');
-  for(const kind of ['unknown','test','music']) {
-   await post('/api/audio',{audio_base64:bytes,format:'mp3',audio_kind:kind,text:'FIXTURE: non-speech upload'});
-   await p.waitForFunction(()=>!document.querySelector('#audio').paused&&document.querySelector('#audio').currentTime>0.15);assert.equal(await completed(),null);await p.click('#stopBtn');
-  }
-  report.checks.push('unknown/test/music bridge events play but never complete onboarding');
-  await post('/api/audio',{audio_base64:bytes,format:'mp3',audio_kind:'speech',text:'FIXTURE: simulated agent-origin speech, not an actual agent call'});
-  await p.waitForFunction(k=>localStorage.getItem(k)==='1',KEY);await p.waitForFunction(()=>document.querySelector('#audio').currentTime>0.15);
-  assert.equal(await p.locator('#publicIntro').isVisible(),false);assert.equal(await p.locator('#publicOnboarding').evaluate(e=>e.open),false);
-  assert.equal(await p.locator('#publicOnboarding .sample-controls').count(),1);
-  assert.deepEqual((await p.locator('.controls button').allTextContents()).slice(1),controls.slice(1));
-  await p.screenshot({path:path.join(OUT,'collapsed.png')});
-  await p.click('#publicDebug > summary');await p.click('#publicOnboarding > summary');assert(await p.locator('#sampleSelect').isVisible());assert(await p.locator('#publicIntro a').isVisible());
-  await p.reload();await p.waitForFunction(()=>!document.querySelector('#sampleSelect').disabled);assert.equal(await completed(),'1');assert.equal(await p.locator('#publicIntro').isVisible(),false);
-  await p.setViewportSize({width:390,height:844});await p.screenshot({path:path.join(OUT,'narrow.png')});
-  const other=await context.newPage();const alternateOrigin=new URL(BASE);alternateOrigin.hostname=alternateOrigin.hostname==='localhost'?'127.0.0.1':'localhost';await other.goto(alternateOrigin.href);assert.equal(await other.evaluate(k=>localStorage.getItem(k),KEY),null);await other.close();
-  report.checks.push('successful fixture speech collapses; native reopen, reload persistence and origin isolation verified; desktop/narrow screenshots');
-  assert.deepEqual(report.errors,[]);report.labels=labels;report.ok=true;
- } finally {await browser.close();fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));}
- console.log(JSON.stringify(report,null,2));
-})().catch(e=>{console.error(e);process.exitCode=1;});
+  console.log(JSON.stringify(report, null, 2));
+}).catch(error => { console.error(error); process.exitCode = 1; });

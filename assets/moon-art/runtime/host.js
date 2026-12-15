@@ -1,5 +1,5 @@
 function rt({ mount: o, scene: s, isVisible: w }) {
-  const a = o.ownerDocument, c = a.defaultView, W = a.documentElement, g = /* @__PURE__ */ new Map(), V = [], G = "#avatar img";
+  const a = o.ownerDocument, c = a.defaultView, W = a.documentElement, V = [];
   let r = null, x = 0, k = null, b = null, _ = !1;
   function d(t, i, e, n) {
     t.addEventListener(i, e, n), V.push(() => t.removeEventListener(i, e, n));
@@ -10,55 +10,17 @@ function rt({ mount: o, scene: s, isVisible: w }) {
   function q() {
     return !_ && w() && s.getState().ready;
   }
-  function J(t) {
-    for (let i = t; i && i !== a.body; i = i.parentElement) {
-      const e = c.getComputedStyle(i);
-      if (e.display === "none" || e.visibility === "hidden" || Number(e.opacity) < 0.03) return !1;
-    }
-    return !0;
-  }
-  function Q(t) {
-    const i = t.currentSrc || t.src;
-    if (g.has(i)) return g.get(i);
-    if (!t.complete || !t.naturalWidth) return null;
-    const e = a.createElement("canvas"), n = 256 / Math.max(t.naturalWidth, t.naturalHeight);
-    e.width = Math.max(1, Math.round(t.naturalWidth * n)), e.height = Math.max(1, Math.round(t.naturalHeight * n));
-    const l = e.getContext("2d", { willReadFrequently: !0 });
-    try {
-      l.drawImage(t, 0, 0, e.width, e.height);
-      const R = l.getImageData(0, 0, e.width, e.height).data, S = new Uint8Array(e.width * e.height);
-      for (let p = 0; p < S.length; p += 1) S[p] = R[p * 4 + 3];
-      const E = { alpha: S, width: e.width, height: e.height };
-      return g.size >= 16 && g.delete(g.keys().next().value), g.set(i, E), E;
-    } catch {
-      return g.set(i, null), null;
-    }
-  }
-  function Z(t, i) {
-    for (const e of a.querySelectorAll(G)) {
-      const n = e.getBoundingClientRect();
-      if (t < n.left || t > n.right || i < n.top || i > n.bottom || !J(e)) continue;
-      if (!e.naturalWidth || !e.naturalHeight) return !0;
-      const l = c.getComputedStyle(e), R = Math.min(n.width / e.naturalWidth, n.height / e.naturalHeight);
-      if (!["contain", "fill"].includes(l.objectFit)) return !0;
-      const S = l.objectFit === "fill" ? n.width : e.naturalWidth * R, E = l.objectFit === "fill" ? n.height : e.naturalHeight * R, p = (t - n.left - (n.width - S) / 2) / S, B = (i - n.top - (n.height - E) / 2) / E;
-      if (p < 0 || p > 1 || B < 0 || B > 1) continue;
-      const f = Q(e);
-      if (!f) return !0;
-      const it = Math.min(f.width - 1, Math.floor(p * f.width)), nt = Math.min(f.height - 1, Math.floor(B * f.height));
-      for (let j = -1; j <= 1; j += 1) for (let T = -1; T <= 1; T += 1) {
-        const U = it + T, z = nt + j;
-        if (U >= 0 && z >= 0 && U < f.width && z < f.height && f.alpha[z * f.width + U] > 12) return !0;
-      }
-    }
-    return !1;
-  }
-  function v(t, i) {
-    if (!q()) return !1;
-    const e = o.getBoundingClientRect(), n = Math.min(e.width, e.height) / 2.6 * 0.992;
-    if (n <= 0 || Math.hypot(t - e.left - e.width / 2, i - e.top - e.height / 2) >= n) return !1;
-    const l = a.elementFromPoint(t, i);
-    return !l || !(l === a.body || l === W || l.matches(".stage, .avatar-shell, #avatar") || o.contains(l)) ? !1 : !Z(t, i);
+  // The portrait owns its live alpha mask. A transparent part of its canvas
+  // may still reveal the moon, while the controls always own their clicks.
+  function canDragMoon(x, y, hoverOnly = false) {
+    if (!q()) return false;
+    const box = o.getBoundingClientRect();
+    const radius = Math.min(box.width, box.height) / 2.6 * .992;
+    if (Math.hypot(x - box.left - box.width/2, y - box.top - box.height/2) >= radius) return false;
+    const target = a.elementFromPoint(x, y);
+    if (!target) return false;
+    if (target.id === 'avatar' || target.matches('.n-actor > canvas')) return !c.midoriAvatar?.hitTest(x, y, hoverOnly);
+    return target === a.body || target === W || target.matches('.stage, .avatar-shell') || o.contains(target);
   }
   function F(t) {
     t.cancelable && t.preventDefault(), t.stopImmediatePropagation();
@@ -71,7 +33,7 @@ function rt({ mount: o, scene: s, isVisible: w }) {
     L(null);
   }
   function $(t) {
-    if (!(r || t.button !== 0 || !t.isPrimary || !["mouse", "pen"].includes(t.pointerType) || t.altKey || t.ctrlKey || t.metaKey || t.shiftKey || !v(t.clientX, t.clientY)) && s.beginDrag()) {
+    if (!(r || t.button !== 0 || !t.isPrimary || !["mouse", "pen"].includes(t.pointerType) || t.altKey || t.ctrlKey || t.metaKey || t.shiftKey || !canDragMoon(t.clientX, t.clientY)) && s.beginDrag()) {
       r = { id: t.pointerId, x: t.clientX, y: t.clientY, time: t.timeStamp };
       try {
         o.setPointerCapture(t.pointerId);
@@ -102,7 +64,7 @@ function rt({ mount: o, scene: s, isVisible: w }) {
       y: t.clientY,
       modified: t.altKey || t.ctrlKey || t.metaKey || t.shiftKey || t.buttons !== 0
     }, x || (x = c.requestAnimationFrame(() => {
-      x = 0, !r && k && L(!k.modified && v(k.x, k.y) ? "hover" : null);
+      x = 0, !r && k && L(!k.modified && canDragMoon(k.x, k.y, true) ? "hover" : null);
     })));
   }
   function et(t) {
@@ -127,7 +89,6 @@ function rt({ mount: o, scene: s, isVisible: w }) {
     dispose() {
       h(!0), _ = !0, x && c.cancelAnimationFrame(x);
       for (const t of V) t();
-      g.clear();
     }
   };
 }

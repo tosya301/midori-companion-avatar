@@ -13,10 +13,10 @@
   },
   "nativeGaze": {
     "rangePixels": [
-      4,
-      2.5
+      14,
+      4
     ],
-    "rangeDownPixels": 2.5,
+    "rangeDownPixels": 5,
     "alphaMode": "straight",
     "windowChannel": "r",
     "eyes": [

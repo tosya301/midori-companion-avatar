@@ -1,0 +1,62 @@
+/* Keep placeholder colors and all opacity states on the shared form. */
+#midoriInputDock.is-winter {
+  --input-dock-bg: #fff;
+  --input-dock-text: #363a43;
+  --input-dock-enter-idle: #757a86;
+  --input-dock-enter-active: #285f99;
+  --input-dock-enter-hover: #e3effc;
+  --input-dock-line-focus: #719ed2;
+  --input-dock-scroll: #aac7e6;
+  --send-tint: rgb(118 133 155 / .11);
+  --winter-shade: rgb(56 85 110 / .075);
+  border-radius: 16px;
+  box-shadow: 0 3px 14px var(--winter-shade);
+}
+#midoriInputDock.is-winter::before { content: none }
+#midoriInputDock.is-winter:focus-within {
+  box-shadow: 0 4px 18px rgb(83 142 211 / .16);
+}
+html[data-theme="night"] #midoriInputDock.is-winter {
+  --input-dock-bg: rgb(16 29 53 / .95);
+  --input-dock-text: #f2f7fc;
+  --input-dock-enter-idle: #cbdcf3;
+  --input-dock-enter-active: #e9f5ff;
+  --input-dock-enter-hover: #36567c;
+  --input-dock-scroll: #547293;
+  --send-tint: rgb(168 206 250 / .14);
+  --winter-shade: rgb(0 12 30 / .13);
+}
+#midoriInputDock.is-winter .midori-input-enter {
+  background-color: var(--send-tint);
+  border-radius: 50%;
+}
+#midoriInputDock.is-winter[data-filled=true] .midori-input-enter,
+#midoriInputDock.is-winter .midori-input-enter:is(:hover,:focus-visible) {
+  background-color: var(--input-dock-enter-hover);
+}
+#midoriInputDock.is-winter .midori-input-enter-icon { width: 14px; height: 14px }
+#midoriInputDock .ice-pattern, #midoriInputDock .snow-drift {
+  position: absolute;
+  z-index: -1;
+  display: none;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+#midoriInputDock.is-winter :is(.ice-pattern, .snow-drift) { display: block }
+#midoriInputDock .ice-pattern {
+  top: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: opacity .32s ease;
+}
+#midoriInputDock[data-filled=true] .ice-pattern { opacity: .43 }
+#midoriInputDock .snow-drift {
+  height: clamp(78px, 12dvh, 116px);
+  bottom: calc(100% - 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  #midoriInputDock .ice-pattern { transition: none }
+}
+

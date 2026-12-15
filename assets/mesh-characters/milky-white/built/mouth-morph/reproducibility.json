@@ -1,0 +1,20 @@
+{
+  "coldRebuildAssets": {
+    "data.json": true,
+    "native.png": true,
+    "clean.png": true,
+    "verification.json": true
+  },
+  "unchangedFrozenFiles": 427,
+  "mouthFramesAndManifest": 217,
+  "sourceRigCharacterUnchanged": true,
+  "metadataOnlyAddedSemanticMouthMorph": true,
+  "outputSha256": {
+    "data.json": "93130f7a9d8b9ba38fdd1dd73a56f650767d5000f3cd042960f1a185635984fc",
+    "native.png": "7b907707f6ffaba83d1184e5bfb9779f604da78aa5722fad1e0025c5a031eb11",
+    "clean.png": "d551b73227fe7f6efdcc5967b32dcf357e686d58beb2780a183172521a7baa4d",
+    "verification.json": "280e820203d1f5cc709266e6b2e77ee0749bea934c7063302bb1448a2e2e636d"
+  },
+  "builderSha256": "b541a6674bba67ecc0fa15fd83899042470f40c0ca58ad144d2efce1df39c91b",
+  "coldBuildUsesProjectRelativeInputs": true
+}

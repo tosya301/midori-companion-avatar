@@ -1,11 +1,11 @@
 import { resolveLyricPresentation, hasPlaybackTrack } from './lyric-presentation.mjs';
 import { planLyricRows } from './lyric-layout.mjs';
+import { playbackPosition } from '../clock.mjs';
 
 const TEMPLATES = [
   { id: 'luminous', mood: 'ATMOSPHERIC / TIDAL', a: '#72d8ff', b: '#245bff' },
   { id: 'blueprint', mood: 'GEOMETRIC / IMPACT', a: '#8ac8ff', b: '#0b3d91' },
   { id: 'cinema', mood: 'ANALOG / MELANCHOLY', a: '#e4b38b', b: '#6d233b' },
-  { id: 'pixel', mood: 'KAWAII / DIGITAL', a: '#ff9fd6', b: '#7a55ff' },
   { id: 'cloud', mood: 'AIR / DIAGONAL', a: '#b5e7f2', b: '#356877' },
   { id: 'mindscape', mood: 'POSTER / INNER WORLD', a: '#f3d264', b: '#a84427' },
 ];
@@ -30,11 +30,15 @@ const elements = {
   timeDuration: document.querySelector('#timeDuration'),
 };
 
+// The embedded templates hide these standalone controls in every mode.
+const transportVisible = getComputedStyle(document.querySelector('.transport')).display !== 'none';
+const artworkVisible = getComputedStyle(elements.artworkField).display !== 'none';
+const indexVisible = getComputedStyle(document.querySelector('.stage-index')).display !== 'none';
+
 let sourceState = IDLE_STATE;
 let sourceReceivedAt = performance.now();
-let sourceSampleAgeMs = 0;
+let sourcePositionMs = 0;
 let activeLineIndex = -99;
-let currentTrackKey = '';
 let templateIndex = 0;
 let currentTemplateId = '';
 let canvasWidth = 0;
@@ -61,7 +65,7 @@ function setTemplate(templateId) {
   elements.body.dataset.template = entry.id;
   elements.body.style.setProperty('--accent', entry.a);
   elements.body.style.setProperty('--accent-2', entry.b);
-  elements.templateMood.textContent = entry.mood;
+  if (indexVisible) elements.templateMood.textContent = entry.mood;
   activeLineIndex = -99;
   elements.body.classList.remove('template-flash');
   requestAnimationFrame(() => elements.body.classList.add('template-flash'));
@@ -69,17 +73,9 @@ function setTemplate(templateId) {
 
 function setHostTheme(theme) {
   const hostTheme = theme === 'light' ? 'light' : 'night';
+  if (document.documentElement.dataset.hostTheme === hostTheme && elements.body.dataset.hostTheme === hostTheme) return;
   elements.body.dataset.hostTheme = hostTheme;
   document.documentElement.dataset.hostTheme = hostTheme;
-}
-
-function playbackPosition(state) {
-  const base = Number(state.playback?.positionMs) || 0;
-  if (!state.playback?.isPlaying) return base;
-  return Math.min(
-    Number(state.track?.durationMs) || Infinity,
-    base + sourceSampleAgeMs + (performance.now() - sourceReceivedAt),
-  );
 }
 
 function findLineIndex(lines, positionMs) {
@@ -154,7 +150,7 @@ function renderLyrics(lines, index) {
     fragments.push(buildLyricLine(String(line.text || ''), offset));
   }
   elements.lyricStack.replaceChildren(...fragments, ensureLyricMeasurer());
-  elements.lineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(lines.length).padStart(2, '0')}`;
+  if (indexVisible) elements.lineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(lines.length).padStart(2, '0')}`;
 }
 
 function renderTrackIntro(title, artist) {
@@ -172,7 +168,7 @@ function renderTrackIntro(title, artist) {
   artistLine.textContent = artist;
   intro.append(titleLine, artistLine);
   elements.lyricStack.replaceChildren(intro);
-  elements.lineCounter.textContent = 'NOW PLAYING';
+  if (indexVisible) elements.lineCounter.textContent = 'NOW PLAYING';
 }
 
 function formatTime(milliseconds) {
@@ -191,35 +187,29 @@ function setArtwork(url) {
   }
 }
 
-function renderMetadata(state) {
-  const track = state.track || {};
-  const trackKey = `${track.id || ''}:${track.title || ''}:${track.artist || ''}`;
-  if (trackKey !== currentTrackKey) {
-    currentTrackKey = trackKey;
-    activeLineIndex = -99;
-    setArtwork(track.artworkUrl || '');
-  }
-  elements.transportState.textContent = state.playback?.isPlaying ? 'PLAY' : 'PAUSE';
-  elements.timeDuration.textContent = formatTime(track.durationMs || 0);
-}
-
 function tick() {
   const state = hasPlaybackTrack(sourceState) ? sourceState : IDLE_STATE;
   const presentation = resolveLyricPresentation(state);
   const duration = Number(state.track?.durationMs) || 0;
-  const position = playbackPosition(state);
-  renderMetadata(state);
+  const elapsed = state.playback?.isPlaying ? performance.now() - sourceReceivedAt : 0;
+  const position = state.track ? Math.min(duration || Infinity, sourcePositionMs + elapsed) : 0;
   if (presentation.kind === 'lyrics') {
     renderLyrics(presentation.lines, findLineIndex(presentation.lines, position));
   } else {
     renderTrackIntro(presentation.title, presentation.artist);
   }
-  elements.progressFill.style.width = `${duration > 0 ? Math.min(100, (position / duration) * 100) : 0}%`;
-  elements.timeCurrent.textContent = formatTime(position);
-  tickFrame = requestAnimationFrame(tick);
+  if (transportVisible) {
+    elements.progressFill.style.width = `${duration > 0 ? Math.min(100, (position / duration) * 100) : 0}%`;
+    elements.timeCurrent.textContent = formatTime(position);
+  }
+  tickFrame = state.playback?.isPlaying && (!duration || position < duration) ? requestAnimationFrame(tick) : 0;
 }
 
+// The embed stylesheet hides the effect canvas (display: none); do not size or paint a surface nobody sees.
+const effectsVisible = getComputedStyle(elements.canvas).display !== 'none';
+
 function resizeCanvas() {
+  if (!effectsVisible) return;
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   canvasWidth = window.innerWidth;
   canvasHeight = window.innerHeight;
@@ -231,7 +221,7 @@ function resizeCanvas() {
 }
 
 function drawEffects(time) {
-  if (!documentVisible) {
+  if (!documentVisible || !effectsVisible) {
     effectFrame = 0;
     return;
   }
@@ -278,14 +268,6 @@ function drawEffects(time) {
     for (let index = 0; index < 180; index += 1) {
       context.fillRect(Math.random() * canvasWidth, Math.random() * canvasHeight, 1, 1);
     }
-  } else if (template.id === 'pixel') {
-    for (let index = 0; index < 24; index += 1) {
-      const size = 8 + (index % 4) * 8;
-      const x = (hashText(`px${index}`) % canvasWidth + Math.floor(time / 180) * (index % 2 ? 8 : -8)) % canvasWidth;
-      const y = hashText(`py${index}`) % canvasHeight;
-      context.fillStyle = index % 2 ? `${template.a}32` : `${template.b}38`;
-      context.fillRect(x, y, size, size);
-    }
   } else {
     context.strokeStyle = `${template.a}30`;
     context.lineWidth = 1;
@@ -306,36 +288,51 @@ function acceptParentState(event) {
   const nextState = event.data.state;
   const playback = nextState.playback;
   const previousPlayback = sourceState.playback;
-  const samePlaybackSample = nextState.track?.id === sourceState.track?.id
+  const sameTrack = nextState.track?.id === sourceState.track?.id
     && nextState.track?.title === sourceState.track?.title
-    && nextState.track?.artist === sourceState.track?.artist
+    && nextState.track?.artist === sourceState.track?.artist;
+  if (!sameTrack) activeLineIndex = -99;
+  if (artworkVisible && (!sameTrack || nextState.track?.artworkUrl !== sourceState.track?.artworkUrl)) {
+    setArtwork(nextState.track?.artworkUrl || '');
+  }
+  const samePlaybackSample = sameTrack
+    && nextState.track?.durationMs === sourceState.track?.durationMs
     && playback?.sampledAtMs === previousPlayback?.sampledAtMs
     && playback?.positionMs === previousPlayback?.positionMs
     && Boolean(playback?.isPlaying) === Boolean(previousPlayback?.isPlaying);
   // Theme/ready reposts may carry the same snapshot: keep its running clock.
   if (!samePlaybackSample) {
     sourceReceivedAt = performance.now();
-    const sampledAtMs = Number(playback?.sampledAtMs);
-    const sampleAgeMs = Date.now() - sampledAtMs;
-    const durationMs = Number(nextState.track?.durationMs);
-    // Add snapshot age once, then advance with the monotonic clock above.
-    // Missing, future, or older-than-a-song timestamps use receipt time instead.
-    sourceSampleAgeMs = playback?.isPlaying
-      && Number.isFinite(sampledAtMs) && sampledAtMs > 0
-      && Number.isFinite(durationMs) && durationMs > 0
-      && sampleAgeMs >= 0 && sampleAgeMs <= durationMs
-      ? sampleAgeMs : 0;
+    // Align with the other stages once, then advance on the monotonic clock.
+    sourcePositionMs = playbackPosition(nextState);
+    if (transportVisible) {
+      elements.transportState.textContent = playback?.isPlaying ? 'PLAY' : 'PAUSE';
+      elements.timeDuration.textContent = formatTime(nextState.track?.durationMs || 0);
+    }
+  }
+  // A provider can correct a line without changing the track or clock.
+  if (typeof activeLineIndex === 'number' && activeLineIndex >= 0) {
+    for (let i = activeLineIndex - 2; i <= activeLineIndex + 2; i++) {
+      if (sourceState.lyrics?.lines?.[i]?.text !== nextState.lyrics?.lines?.[i]?.text) {
+        activeLineIndex = -99;
+        break;
+      }
+    }
   }
   sourceState = nextState;
   if (typeof event.data.mode === 'string') setTemplate(event.data.mode);
   setHostTheme(event.data.theme);
+  if (!tickFrame) tickFrame = requestAnimationFrame(tick);
 }
 
 window.addEventListener('message', acceptParentState);
 window.addEventListener('resize', () => {
   resizeCanvas();
   window.clearTimeout(window.__midoriLyricRefitTimer);
-  window.__midoriLyricRefitTimer = window.setTimeout(() => { activeLineIndex = -99; }, 160);
+  window.__midoriLyricRefitTimer = window.setTimeout(() => {
+    activeLineIndex = -99;
+    if (!tickFrame) tickFrame = requestAnimationFrame(tick);
+  }, 160);
 }, { passive: true });
 document.addEventListener('visibilitychange', () => {
   documentVisible = !document.hidden;

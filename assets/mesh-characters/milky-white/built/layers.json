@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "build": "milky-white-original-png-r3-v4-mouth216",
+  "build": "milky-white-motion-v2",
   "size": [
     1914,
     1989
@@ -196,7 +196,7 @@
     "layers": [
       {
         "name": "continuous-art",
-        "file": "semantic/continuous.png",
+        "file": "semantic/continuous-cloth.png",
         "rect": [
           336,
           179,
@@ -232,6 +232,28 @@
           "damping": 0.76,
           "airDrag": 0.45
         }
+      },
+      {
+        "name": "cloth_ivory_ribbon",
+        "owner": "body",
+        "file": "semantic/cloth_ivory_ribbon.png",
+        "rect": [
+          1331,
+          927,
+          223,
+          706
+        ]
+      },
+      {
+        "name": "cloth_mint_fold",
+        "owner": "body",
+        "file": "semantic/cloth_mint_fold.png",
+        "rect": [
+          1223,
+          890,
+          43,
+          316
+        ]
       }
     ],
     "eyes": "eye-frames/frames.json",

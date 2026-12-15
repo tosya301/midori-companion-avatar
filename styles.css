@@ -49,8 +49,6 @@
     radial-gradient(ellipse at 42% 64%, rgba(70, 42, 126, 0.055), transparent 36rem),
     linear-gradient(150deg, #02040d 0%, #061027 51%, #0b1733 100%);
   --shadow: 0 30px 80px rgba(31, 73, 47, 0.18);
-  --mouth-h: 7px;
-  --mouth-w: 42px;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
 }
 
@@ -118,6 +116,7 @@ html[data-bg="chromakey"] body::before { display: none; }
 
 .avatar-shell {
   --avatar-shell-lift: -5%;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   display: grid;
   place-items: center;
@@ -257,11 +256,7 @@ html[data-bg="chromakey"] body::before { display: none; }
   aspect-ratio: 1914 / 1989;
   display: grid;
   place-items: center;
-  transform: translate3d(
-    calc(var(--look-x, 0) * 6px - 4.6px),
-    calc(var(--look-y, 0) * 5px),
-    0
-  );
+  transform: translateZ(0);
   transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
   filter: drop-shadow(0 26px 34px rgba(18, 48, 32, 0.22));
   will-change: transform, filter;
@@ -279,8 +274,6 @@ html[data-bg="chromakey"] body::before { display: none; }
   --input-dock-enter-hover: rgba(30, 45, 36, 0.08);
   --input-dock-scroll: rgba(60, 127, 87, 0.32);
   --midori-reply-text: rgba(35, 62, 46, 0.88);
-  --midori-reply-bg: rgba(244, 250, 247, 0.94);
-  --midori-reply-line: rgba(57, 104, 72, 0.13);
   position: absolute;
   top: 100%;
   left: 50%;
@@ -472,23 +465,60 @@ html[data-bg="chromakey"] body::before { display: none; }
   opacity: 0.45;
 }
 
-.midori-reply {
+/* Placement and motion live outside the original scrolling text. */
+.midori-reply-float {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
+  top: calc(-1 * var(--reply-lift));
+  right: calc(50% + var(--portrait-inset));
   width: 100%;
-  max-height: 66px;
-  padding: 8px 12px;
+  max-width: min(24rem, var(--side-room));
+  max-height: var(--reply-limit);
+  overflow: clip;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 5px;
+  transition: opacity 500ms ease-in-out, translate 500ms ease-in-out, visibility 0s linear 500ms;
+}
+.midori-reply-float:has(> .is-visible) {
+  visibility: inherit;
+  opacity: 1;
+  translate: none;
+  transition: opacity 360ms cubic-bezier(.22,.61,.36,1), translate 440ms cubic-bezier(.22,1,.36,1);
+}
+.midori-reply-float:has(> .is-fading) {
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity 500ms ease-in-out, translate 500ms ease-in-out;
+}
+.midori-reply-float[data-placement="above"] {
+  left: 0;
+  right: auto;
+  max-width: min(100%, 24rem);
+}
+.stage:not(.is-control-panel-collapsed) .midori-reply-float[data-placement="above"] {
+  max-width: min(100%, 24rem, calc(100vw - 180px));
+}
+
+.midori-reply {
+  position: relative;
+  width: 100%;
+  /* Allow for inline font descent without scrolling a few pixels on each
+     paragraph break. The outer box clips the extra room to whole rows. */
+  --reply-descent: 3px;
+  max-height: calc(var(--reply-limit) + var(--reply-descent));
+  padding: 0 12px var(--reply-descent);
   border: 0;
   border-radius: 0;
   color: var(--midori-reply-text);
   background: transparent;
   box-shadow: none;
-  font-size: 12.5px;
+  font-size: 15.3px;
   font-weight: 500;
-  line-height: 17px;
+  line-height: 18.7px;
   letter-spacing: 0.005em;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -497,28 +527,44 @@ html[data-bg="chromakey"] body::before { display: none; }
   cursor: text;
   user-select: text;
   -webkit-user-select: text;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 500ms ease, visibility 0s linear 500ms;
   pointer-events: none;
 }
+.midori-reply-float[data-placement="compact"] .midori-reply {
+  font-size: 14px;
+}
+.midori-reply.is-visible:not(.is-fading) { pointer-events: auto; }
+
+/* The voice action is separate from the selectable, scrolling reply text. */
+.midori-reply-float:has(> .midori-readout:not([hidden])) {
+  max-height: calc(var(--reply-limit) + 32px);
+}
+.midori-readout:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  max-width: calc(100% - 14px);
+  min-height: 28px;
+  margin: 1px 0 0 10px;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--midori-reply-text);
+  background: none;
+  pointer-events: auto;
+  border-radius: 4px;
+}
+.midori-readout svg { flex: none; }
+.midori-readout:disabled { pointer-events: none; opacity: .79; }
+.midori-readout:enabled:is(:hover,:focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
+.midori-reply-float:has(> .is-fading) .midori-readout { pointer-events: none; }
 
 .midori-reply::-webkit-scrollbar {
   width: 0;
   height: 0;
-}
-
-.midori-reply.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
-  pointer-events: auto;
-}
-
-.midori-reply.is-visible.is-fading {
-  opacity: 0;
-  visibility: visible;
-  pointer-events: none;
 }
 
 .midori-reply-grapheme {
@@ -536,8 +582,9 @@ html[data-bg="chromakey"] body::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .midori-reply {
-    transition-duration: 0.01ms;
+  .midori-reply-float {
+    transition: none !important;
+    translate: none !important;
   }
   .midori-reply-grapheme {
     color: var(--midori-reply-text);
@@ -554,7 +601,8 @@ html[data-bg="chromakey"] .midori-input-dock {
 
 .avatar-glow {
   position: absolute;
-  inset: 6% -3% 0%;
+  inset: 3% -3% auto;
+  height: 94%;
   border-radius: 50%;
   pointer-events: none;
   transform: scale(calc(0.98 + var(--voice-level, 0) * 0.05));
@@ -565,7 +613,7 @@ html[data-bg="chromakey"] .midori-input-dock {
 .avatar-glow::before {
   content: "";
   position: absolute;
-  inset: 8% 11% 6%;
+  inset: 7% 11%;
   border-radius: 46% 46% 38% 38%;
   background: radial-gradient(circle at 50% 32%, rgba(199, 240, 210, 0.34), rgba(119, 185, 137, 0.08) 52%, transparent 72%);
   opacity: calc(0.9 - var(--voice-level, 0) * 0.24);
@@ -590,7 +638,7 @@ html[data-theme="night"] .night-moon-layer[data-positioned="true"] {
 }
 .night-moon-fallback {
   position: absolute;
-  inset: 8% 11% 6%;
+  inset: 7% 11%;
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
@@ -598,12 +646,12 @@ html[data-theme="night"] .night-moon-layer[data-positioned="true"] {
 .night-moon-canvas {
   position: absolute;
   left: 11%;
-  top: 8%;
+  top: 7%;
   width: 78%;
   height: 86%;
   display: block;
   border-radius: 50%;
-  transform: scale(1.189) translate3d(0.40%, 0, 0);
+  transform: scale(1.189);
   transform-origin: 50% 50%;
   opacity: 0;
   pointer-events: none;
@@ -612,10 +660,10 @@ html[data-theme="night"] .night-moon-layer[data-positioned="true"] {
 .night-moon-art-host {
   position: absolute;
   left: 11%;
-  top: 8%;
+  top: 7%;
   width: 78%;
   height: 86%;
-  transform: scale(1.189) translate3d(0.40%, 0, 0);
+  transform: scale(1.189);
   transform-origin: 50% 50%;
   overflow: visible;
   opacity: 0;
@@ -717,23 +765,6 @@ html.moon-art-ready[data-theme="night"] .night-moon-fallback {
   border-radius: 25.5%;
   outline: none;
 }
-.site-icon-target.site-icon-launch {
-  appearance: none;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  transform: none;
-}
-.site-icon-target.site-icon-launch:disabled,
-.site-icon-launch-label:disabled {
-  opacity: 1;
-}
-.site-icon-launch-label:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
-}
 .site-icon-link.is-respawning {
   opacity: 0;
   filter: blur(7px) saturate(0.78);
@@ -806,47 +837,6 @@ html.moon-art-ready[data-theme="night"] .night-moon-fallback {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-}
-.site-icon-badge {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  z-index: 4;
-  display: inline-grid;
-  place-items: center;
-  min-width: 23px;
-  height: 23px;
-  padding: 0 6px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  background: linear-gradient(180deg, #ff5a52 0%, #ff3028 58%, #e0161f 100%);
-  color: #fff;
-  box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.88),
-    0 7px 16px rgba(194, 20, 28, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  font-size: 12px;
-  font-weight: 950;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-align: center;
-  pointer-events: none;
-  transform-origin: 100% 0;
-}
-.site-icon-badge[hidden] {
-  display: none;
-}
-.site-icon-link[data-site="gmail"] .site-icon-badge {
-  top: 2px;
-  right: 2px;
-}
-.site-icon-link.has-unread .site-icon-badge {
-  animation: site-icon-badge-pop 340ms cubic-bezier(.2, 1.45, .35, 1) both;
-}
-@keyframes site-icon-badge-pop {
-  0% { transform: scale(0.58); opacity: 0; }
-  72% { transform: scale(1.11); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
 }
 .site-icon-label {
   appearance: none;
@@ -926,89 +916,19 @@ html.moon-art-ready[data-theme="night"] .night-moon-fallback {
 .avatar.is-speaking .voice-ring-wash {
   animation: voice-wave-bloom 2.8s ease-in-out infinite;
 }
-.pragmata-drift {
-  position: absolute;
-  left: 50%;
-  top: var(--pragmata-entry-top, 0px);
-  z-index: 2;
-  width: clamp(99px, 10.116vw, 164.7px);
-  max-width: none;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  transform-origin: 50% 50%;
-  translate: calc(var(--look-x, 0) * -6px) calc(var(--look-y, 0) * -5px);
-  transition: translate 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, translate, opacity;
-}
-.pragmata-drift-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  --pragmata-phase: 0deg;
-  --pragmata-tilt-amplitude: 1deg;
-  --pragmata-y-amplitude: 11px;
-  --pragmata-y-cue: 0;
-  filter: drop-shadow(0 0 3px rgba(202, 226, 255, 0.22));
-  will-change: transform;
-}
-@property --pragmata-phase {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@property --pragmata-y-cue {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-html[data-theme="night"] .pragmata-drift {
-  opacity: 1;
-  animation: pragmata-zero-g-crossing 90s linear infinite;
-}
-html[data-theme="night"] .pragmata-drift-art {
-  transform: translate3d(0, calc(-1 * var(--pragmata-y-amplitude) * cos(var(--pragmata-phase))), 0)
-    rotate(calc(var(--pragmata-tilt-amplitude) * sin(var(--pragmata-phase))));
-  animation:
-    pragmata-zero-g-phase 4s linear infinite,
-    pragmata-zero-g-y-amplitude-cue 4s linear -3s infinite;
-}
-body.transparent .pragmata-drift,
-body.chromakey .pragmata-drift,
-html[data-bg="transparent"] .pragmata-drift,
-html[data-bg="chromakey"] .pragmata-drift {
-  display: none;
-}
-@keyframes pragmata-zero-g-crossing {
-  0% { transform: translate3d(calc(56vw + 65%), 0, 0); }
-  52.233333333056% { transform: translate3d(calc(-58vw - 165%), 0, 0); }
-  100% { transform: translate3d(calc(-58vw - 165%), 0, 0); }
-}
-@keyframes pragmata-zero-g-phase {
-  from { --pragmata-phase: 0deg; }
-  to { --pragmata-phase: 360deg; }
-}
-@keyframes pragmata-zero-g-y-amplitude-cue {
-  from { --pragmata-y-cue: 0; }
-  to { --pragmata-y-cue: 1; }
-}
-
+/* Use the viewport so panel transitions and the portrait crop cannot move the flight. */
 .night-spaceship {
-  position: absolute;
-  left: 50%;
-  top: 50%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
   z-index: 1;
   width: clamp(41.4px, 4.221vw, 67.95px);
   max-width: none;
   pointer-events: none;
   user-select: none;
   opacity: 0;
-  transform-origin: 50% 50%;
-  translate: calc(var(--look-x, 0) * -6px) calc(var(--look-y, 0) * -5px);
-  transition: translate 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, translate, opacity;
+  transform-origin: center;
 }
 .night-spaceship-wobble {
   position: relative;
@@ -1145,9 +1065,6 @@ html[data-bg="chromakey"] .night-spaceship {
   clip-path: inset(0 0 var(--frame-clip-bottom, 0%) 0);
   opacity: 0;
   z-index: 1;
-  /* Do not animate per-frame calibration transforms: r0 frames use a larger
-     rendered scale, and tweening that scale during direction swaps creates a
-     visible "zoom flash". The avatar wrapper still owns gaze movement. */
   transition: opacity 0ms linear, filter 120ms ease;
   user-select: none;
   -webkit-user-drag: none;
@@ -1155,50 +1072,11 @@ html[data-bg="chromakey"] .night-spaceship {
   will-change: opacity, filter;
   pointer-events: none;
 }
-@keyframes special-visual-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.avatar-frame.is-active { opacity: 1; z-index: 2; }
-.avatar-blink-frame {
-  --frame-x: 0.333%;
-  z-index: 3;
-  opacity: 0;
-}
-.avatar-special-frame {
-  z-index: 4;
-  opacity: 0;
-}
-.avatar.blink-frame-active .avatar-blink-frame.is-active {
-  opacity: 1;
-  z-index: 3;
-}
-.avatar.special-visual-active .avatar-frame:not(.avatar-special-frame) { opacity: 0; }
-.avatar.special-visual-active .avatar-special-frame.is-active {
-  opacity: 1;
-  z-index: 4;
-  animation: special-visual-fade-in 200ms ease-out both;
-}
-.avatar.frozen-cycle-special-active .avatar-special-frame.is-active {
-  animation: none;
-}
-.avatar-frame.is-active.special-visual-return-fade-in {
-  animation: special-visual-fade-in 200ms ease-out both;
-}
-
-/* SVG owns its intrinsic SMIL motion. The unchanged .avatar wrapper owns gaze.
-   Keep both coordinate systems independent; no new pointer/rAF loop is needed. */
-/* A fixed crop at the input-Dock top, independent of pointer displacement.
-   Clip and transform must use the same duration/easing so interrupted gaze
-   transitions also keep the visible baseline stationary. */
+/* The shell ends at the composer. Crop the moving clothing at that edge. */
 .avatar.sway-mode-active {
-  clip-path: inset(-100vmax -100vmax calc(var(--look-y, 0) * 5px) -100vmax);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
 }
 .avatar-sway-frame {
-  --frame-y: 20px;
   visibility: hidden;
   transform-origin: 50% 100%;
 }
@@ -1207,58 +1085,45 @@ html[data-bg="chromakey"] .night-spaceship {
   width: 100%;
   height: 100%;
 }
-/* Classic V1.1 retains authored canvas/SMIL; overscan reaches both existing crops. */
-.avatar[data-sway-mode="classic"] .avatar-sway-frame {
-  --frame-scale: 1.07;
-  --frame-x: 0%;
-  --frame-y: 40px;
-}
-/* New art keeps source aspect ratios; only its own Dock overscan is calibrated. */
-.avatar[data-sway-mode="swim"] .avatar-sway-frame {
-  --frame-scale: 1.01325;
-  --frame-x: -2.1%;
-  --frame-y: 40px;
-}
-/* Swim normal only: previous size x1.05, then another 15px up; Gachi unchanged. */
-body:not(.gachikoi-active):not(.gachikoi-transitioning) .avatar[data-sway-mode="swim"] .avatar-sway-frame {
-  --frame-scale: 1.0639125;
-  --frame-y: 5px;
-}
-.avatar[data-sway-mode="lil"] .avatar-sway-frame {
-  --frame-scale: 1.03;
-  --frame-x: -2.3%;
-  --frame-y: 40px;
-}
-/* Lil normal only: previous size x0.95 and 15px up; keep Gachi unchanged. */
-body:not(.gachikoi-active):not(.gachikoi-transitioning) .avatar[data-sway-mode="lil"] .avatar-sway-frame {
-  --frame-scale: 0.9785;
-  --frame-y: 25px;
-}
+/* Horizontal offsets use the neutral face and torso, excluding loose accessories.
+   Percentages follow the portrait dimensions, including on narrow screens. */
 .avatar[data-sway-mode="green"] .avatar-sway-frame {
-  --frame-y: 10px;
+  --frame-x: -2.85%;
+  --frame-y: 1.6%;
   --frame-scale: 1.01325;
-  --frame-x: 0.022153%;
+}
+/* Long hair reaches both dock corners, where clipping cuts the shadow flat. */
+.avatar[data-sway-mode="black"] {
+  filter: none;
 }
 .avatar[data-sway-mode="white"] .avatar-sway-frame,
 .avatar[data-sway-mode="black"] .avatar-sway-frame {
   --frame-scale: 1.0925;
-  --frame-x: 0.154650%;
+  --frame-y: 6.4%;
 }
-/* White-only screen alignment; the close-distance layer compensates its zoom. */
-.avatar[data-sway-mode="white"] .avatar-sway-frame {
-  translate: -15px 0;
+.avatar[data-sway-mode="swim"] .avatar-sway-frame {
+  --frame-scale: 1.0639125;
+  --frame-x: -.65%;
+  --frame-y: 1%;
 }
-/* Keep the revised white/black SVG clothing below the normal Dock crop.
-   Close-distance calibration (including transitions) remains unchanged. */
-body:not(.gachikoi-active):not(.gachikoi-transitioning) .avatar[data-sway-mode="white"] .avatar-sway-frame,
-body:not(.gachikoi-active):not(.gachikoi-transitioning) .avatar[data-sway-mode="black"] .avatar-sway-frame {
-  --frame-y: 40px;
+/* Match the neutral silhouette from the top of the art to the dock.
+   Casual has transparent sky above the hat. Preserve each costume's crop. */
+.avatar[data-sway-mode^="lil"] .avatar-sway-frame {
+  --lil-fill: 1;
+  --lil-crop: .04;
+  --lil-size: 1;
+  --lil-normal: calc(.70 * var(--lil-size));
+  --frame-scale: calc((.9785 - .04 + var(--lil-crop)) * var(--lil-normal) / var(--lil-fill));
+  --frame-y: calc(100% * var(--lil-crop) * var(--lil-normal));
 }
-.avatar.sway-mode-active .avatar-frame:not(.avatar-sway-frame),
-.avatar.sway-mode-active .mouth {
-  visibility: hidden;
-  opacity: 0;
+.avatar[data-sway-mode="lil-casual"] .avatar-sway-frame {
+  --lil-fill: .831;
+  --lil-size: .95;
+  --lil-crop: .015;
+  --frame-x: calc(-.535% * var(--lil-size));
 }
+.avatar[data-sway-mode="lil-maid"] .avatar-sway-frame { --frame-x: .385%; }
+
 .avatar.sway-mode-active .avatar-sway-frame.is-active {
   visibility: visible;
   opacity: 1;
@@ -1446,25 +1311,6 @@ body:not(.gachikoi-active):not(.gachikoi-transitioning) .avatar[data-sway-mode="
 .avatar-tool-btn:last-child[data-tooltip]:focus-visible::before {
   transform: translateY(0);
 }
-
-.mouth {
-  display: none;
-  position: absolute;
-  left: calc(50% + var(--look-x, 0) * 1.15%);
-  top: calc(36.8% + var(--look-y, 0) * 0.8%);
-  width: clamp(9px, var(--mouth-w), 22px); height: clamp(3px, var(--mouth-h), 20px);
-  transform: translateX(-50%);
-  border-radius: 0 0 999px 999px;
-  background: rgba(122, 51, 56, 0.92);
-  border: 1px solid rgba(54, 28, 31, 0.5);
-  box-shadow: 0 1px 3px rgba(54, 28, 31, 0.22);
-  opacity: 0.78;
-  z-index: 3;
-  transition: left 100ms linear, top 100ms linear, width 70ms ease, height 70ms ease, border-radius 70ms ease, opacity 70ms ease;
-}
-body.mouth-overlay .mouth { display: block; }
-.mouth-half { --mouth-h: 11px; --mouth-w: 18px; border-radius: 48%; opacity: 0.82; }
-.mouth-open { --mouth-h: 18px; --mouth-w: 19px; border-radius: 48%; opacity: 0.9; background: radial-gradient(circle at 50% 70%, #e7a0a8 0 28%, #7a3338 30% 100%); }
 
 /* Temporarily disable the old blue voice ring while testing the capsule visualizer. */
 .voice-ring {
@@ -1655,10 +1501,6 @@ p { margin: 0; color: var(--muted); line-height: 1.72; }
   opacity: 0.76;
 }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; }
-.sample-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); }
-.sample-controls select { min-width: 0; flex: 1 1 150px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-strong); color: var(--green-deep); font: inherit; }
-.sample-controls select:focus-visible { outline: 3px solid rgba(60, 127, 87, 0.32); outline-offset: 2px; }
-.sample-controls small { flex-basis: 100%; line-height: 1.5; }
 button {
   border: 0;
   min-height: 42px;
@@ -1694,184 +1536,6 @@ button:disabled {
 }
 button:focus-visible { outline: 3px solid rgba(60, 127, 87, 0.32); outline-offset: 3px; }
 
-.meter-block { display: grid; gap: 8px; }
-.meter-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 13px;
-}
-.volume-control {
-  --volume-level: 1;
-  position: relative;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  justify-self: end;
-  z-index: 5;
-}
-.volume-btn {
-  position: relative;
-  z-index: 2;
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  min-height: 36px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(57, 104, 72, 0.16);
-  border-radius: 50%;
-  color: var(--green-deep);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(238, 250, 241, 0.76));
-  box-shadow: 0 8px 18px rgba(31, 73, 47, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.84);
-  cursor: pointer;
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
-}
-.volume-btn:hover,
-.volume-control.is-expanded .volume-btn {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(31, 73, 47, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-.volume-btn:focus-visible {
-  outline: 3px solid rgba(60, 127, 87, 0.32);
-  outline-offset: 3px;
-}
-.volume-control.is-muted .volume-btn {
-  color: #8c6a2e;
-  background: linear-gradient(135deg, rgba(255, 250, 233, 0.92), rgba(255, 241, 205, 0.76));
-  border-color: rgba(180, 139, 55, 0.26);
-}
-.volume-icon {
-  width: 18px;
-  height: 18px;
-  display: block;
-  fill: currentColor;
-  overflow: visible;
-  pointer-events: none;
-}
-.volume-wave,
-.volume-muted-mark {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.volume-panel {
-  --volume-button-safe: 40px;
-  --volume-text-width: 34px;
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 168px;
-  height: 36px;
-  display: grid;
-  grid-template-columns: minmax(68px, 1fr) var(--volume-text-width);
-  align-items: center;
-  gap: 8px;
-  padding: 0 var(--volume-button-safe) 0 12px;
-  border: 1px solid rgba(57, 104, 72, 0.16);
-  border-radius: 999px;
-  color: var(--green-deep);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(238, 250, 241, 0.76));
-  box-shadow: 0 12px 26px rgba(31, 73, 47, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.84);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-50%) scale(0.98);
-  transform-origin: right center;
-  clip-path: inset(0 0 0 calc(100% - 36px) round 999px);
-  transition: clip-path 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 170ms ease, transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 170ms ease;
-}
-.volume-control.is-expanded .volume-panel {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(-50%) scale(1);
-  clip-path: inset(0 0 0 0 round 999px);
-}
-.volume-control.is-muted .volume-panel {
-  color: #8c6a2e;
-  background: linear-gradient(135deg, rgba(255, 250, 233, 0.92), rgba(255, 241, 205, 0.76));
-  border-color: rgba(180, 139, 55, 0.26);
-}
-.volume-track {
-  position: relative;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(60, 127, 87, 0.13);
-  box-shadow: inset 0 1px 2px rgba(31, 73, 47, 0.12);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(7px) scaleX(0.88);
-  transform-origin: right center;
-  transition: opacity 150ms ease 70ms, transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
-}
-.volume-control.is-expanded .volume-track {
-  opacity: 1;
-  transform: translateX(0) scaleX(1);
-}
-.volume-track-fill {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  transform: scaleX(var(--volume-level));
-  transform-origin: left center;
-  background: linear-gradient(90deg, rgba(98, 169, 113, 0.9), rgba(169, 220, 121, 0.88));
-  box-shadow: 0 0 10px rgba(116, 196, 136, 0.24);
-}
-.volume-thumb {
-  position: absolute;
-  left: calc(var(--volume-level) * 100%);
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(57, 104, 72, 0.18);
-  box-shadow: 0 4px 9px rgba(31, 73, 47, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-.volume-muted-mark { display: none; }
-.volume-control.is-low .volume-wave-2 { opacity: 0.22; }
-.volume-control.is-muted .volume-wave { display: none; }
-.volume-control.is-muted .volume-muted-mark { display: block; }
-.volume-control.is-muted .volume-track-fill { background: linear-gradient(90deg, rgba(180, 139, 55, 0.55), rgba(221, 182, 92, 0.45)); box-shadow: none; }
-.volume-text {
-  width: var(--volume-text-width);
-  min-width: 0;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(5px);
-  transition: opacity 130ms ease 80ms, transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
-}
-.volume-control.is-expanded .volume-text {
-  opacity: 1;
-  transform: translateX(0);
-}
-.volume-slider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 12px;
-  right: calc(var(--volume-button-safe) + var(--volume-text-width) + 8px);
-  width: auto;
-  height: 100%;
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  opacity: 0;
-  cursor: ew-resize;
-  pointer-events: none;
-  touch-action: pan-y;
-}
-.volume-control.is-expanded .volume-slider { pointer-events: auto; }
 .meter {
   position: relative;
   height: 13px;
@@ -1894,7 +1558,6 @@ button:focus-visible { outline: 3px solid rgba(60, 127, 87, 0.32); outline-offse
   background: linear-gradient(90deg, #85bd88, #d8be63, #df786f);
   transition: width 65ms linear;
 }
-.thresholds { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
 
 .recent-block {
   display: grid;
@@ -2130,10 +1793,21 @@ html[data-bg="chromakey"] body { background: #00ff00 !important; }
   background-color: transparent;
   pointer-events: none;
 }
+/* Keep Aurora's single active line below the avatar and input dock. */
+.spotify-lyrics-layer[data-engine="folium"] {
+  top: auto;
+  z-index: 3;
+  height: clamp(76px, 12dvh, 180px);
+}
+@media (min-width: 821px) {
+  body:has(.stage:not(.is-control-panel-collapsed)) .spotify-lyrics-layer[data-engine="folium"] {
+    right: calc(clamp(300px, 22vw, 420px) + clamp(18px, 4vw, 54px));
+  }
+}
 /* Chromium gives a transparent iframe an opaque default canvas when the
    iframe itself inherits the host's dark color scheme. Keep this override
-   night + FOLIA-only so the tuned original engine remains untouched. */
-html[data-theme="night"] .spotify-lyrics-layer[data-engine="folia"] .spotify-lyrics-frame {
+   for Folia and Folium at night so the tuned original engine remains untouched. */
+html[data-theme="night"] .spotify-lyrics-layer:is([data-engine="folia"], [data-engine="folium"]) .spotify-lyrics-frame {
   color-scheme: normal;
 }
 html[data-theme="light"] .spotify-lyrics-layer[data-engine="original"] .spotify-lyrics-frame {
@@ -2215,6 +1889,8 @@ html[data-theme="light"] .spotify-lyrics-layer[data-engine="original"] .spotify-
   white-space: nowrap;
 }
 .spotify-lyrics-menu-panel {
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
   margin-top: 7px;
   padding: 10px;
   border: 1px solid rgba(223, 244, 232, 0.16);
@@ -2282,113 +1958,59 @@ html[data-theme="night"] .night-starfield { opacity: 1; }
 html[data-bg="transparent"] .night-starfield,
 html[data-bg="chromakey"] .night-starfield { opacity: 0 !important; }
 
-.night-star {
+.night-stars, .night-stars canvas {
   position: absolute;
-  left: var(--star-x);
-  top: var(--star-y);
-  /* Keep the original core size, with a one-pixel radial AA fringe on every side. */
-  width: calc(var(--star-size) + 2px);
-  height: calc(var(--star-size) + 2px);
-  transform: translate(-1px, -1px);
-  border-radius: 50%;
-  color: #edf5f3;
-  background: radial-gradient(circle at center, currentColor 0 calc(var(--star-size) * 0.5), transparent calc(var(--star-size) * 0.5 + 1px));
-  opacity: var(--star-opacity);
-  box-shadow: 0 0 calc(var(--star-size) * 3) currentColor;
-}
-.night-star.is-warm { color: #f5e5b2; }
-.night-star.is-mint { color: #a4d4cc; }
-.night-star.is-blue { color: #7fa9d2; }
-.night-star.is-focus { box-shadow: 0 0 calc(var(--star-size) * 5) currentColor; }
-.night-star.is-twinkling {
-  animation: night-star-twinkle var(--star-duration) ease-in-out var(--star-delay) infinite alternate;
-  animation-play-state: paused;
-}
-html[data-theme="night"]:not([data-bg]) .night-star.is-twinkling { animation-play-state: running; }
-@keyframes night-star-twinkle {
-  from { opacity: calc(var(--star-opacity) * 0.46); }
-  to { opacity: var(--star-opacity); }
-}
-
-.shooting-star {
-  position: absolute;
-  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+}
+.night-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: starlight ease-in-out infinite paused;
+}
+html[data-theme="night"]:not([data-bg]) .night-star { animation-play-state: running; }
+@keyframes starlight {
+  0%, 100% { opacity: .48; }
+  38% { opacity: 1; }
+  70% { opacity: .64; }
+}
+.night-star.is-focus {
+  background: white;
+  box-shadow: 0 0 3px currentColor;
+}
+.night-star.is-focus::before, .night-star.is-focus::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+  background: linear-gradient(transparent, currentColor, transparent);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.night-star.is-focus::after { transform: rotate(90deg) scaleY(.72); }
+
+/* Draw the original fine arc from right to left, then erase it from
+   the same end. Move only the feathered mask, never resample the line. */
+.shooting-star {
+  position: absolute;
+  z-index: 2;
   pointer-events: none;
-  color: #edf5f3;
-  background: none;
-  box-shadow: none;
+  mask-image: linear-gradient(to right,
+    transparent calc(100% / 3 - 3px), black calc(100% / 3 + 3px),
+    black calc(200% / 3 - 3px), transparent calc(200% / 3 + 3px));
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation: meteor-flight var(--flight) linear both;
 }
-.shooting-star.is-warm { color: #f5e5b2; }
-.shooting-star.is-mint { color: #a4d4cc; }
-.shooting-star path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.52px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: var(--meteor-path-length) var(--meteor-path-length);
-  stroke-dashoffset: var(--meteor-path-length);
-  vector-effect: non-scaling-stroke;
-  shape-rendering: geometricPrecision;
-  opacity: 0;
-  will-change: stroke-dashoffset, opacity;
-  animation:
-    shooting-star-draw var(--meteor-draw-duration) linear forwards,
-    shooting-star-erase var(--meteor-erase-duration) linear var(--meteor-draw-duration) forwards;
-}
-.shooting-star .shooting-star-soft {
-  --meteor-opacity-start: 0.17;
-  --meteor-opacity-end: 0.14;
-  stroke-width: 2.8px;
-  filter: blur(0.72px);
-}
-.shooting-star .shooting-star-core {
-  --meteor-opacity-start: 0.70;
-  --meteor-opacity-end: 0.65;
-  /* Preserve the thin core, but soften fractional-pixel diagonal stair steps. */
-  filter: blur(0.35px);
-}
-.shooting-star-origin {
-  fill: currentColor;
-  shape-rendering: geometricPrecision;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation:
-    shooting-star-origin-appear var(--meteor-draw-duration) linear forwards,
-    shooting-star-origin-erase var(--meteor-erase-duration) linear var(--meteor-draw-duration) forwards;
-}
-@keyframes shooting-star-draw {
-  0%, 6% {
-    opacity: var(--meteor-opacity-start, 0.76);
-    stroke-dashoffset: var(--meteor-path-length);
-  }
-  100% {
-    opacity: var(--meteor-opacity-end, 0.70);
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes shooting-star-erase {
-  from {
-    opacity: var(--meteor-opacity-end, 0.70);
-    stroke-dashoffset: 0;
-  }
-  to {
-    opacity: var(--meteor-opacity-end, 0.70);
-    stroke-dashoffset: var(--meteor-path-exit);
-  }
-}
-@keyframes shooting-star-origin-appear {
-  0% { opacity: 0; transform: scale(0.72); }
-  6% { opacity: 0.52; transform: scale(1); }
-  100% { opacity: 0.44; transform: scale(1); }
-}
-@keyframes shooting-star-origin-erase {
-  0% { opacity: 0.44; transform: scale(1); }
-  18%, 100% { opacity: 0; transform: scale(0.82); }
+@keyframes meteor-flight {
+  0% { mask-position: 0% 0; opacity: 0; }
+  4% { mask-position: 0% 0; opacity: 1; }
+  /* Original draw-to-erase duration ratio of 1 : 0.55. */
+  64.52% { mask-position: 50% 0; opacity: .94; }
+  96% { opacity: .9; }
+  100% { mask-position: 100% 0; opacity: 0; }
 }
 
 @property --bx { syntax: '<length>'; inherits: false; initial-value: -26px; }
@@ -3038,7 +2660,16 @@ html[data-theme="night"] .night-moon-fallback {
     drop-shadow(0 0 3px rgba(173, 209, 222, 0.19));
   opacity: 0.94;
   box-shadow: none;
-  animation: night-moon-libration 110s ease-in-out infinite alternate;
+  transform: scale(1.189);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="night"]:not(.moon-art-ready):not(.moon-2p5d-ready) .night-moon-fallback {
+    animation: night-moon-libration 110s ease-in-out infinite alternate;
+  }
+}
+@keyframes night-moon-libration {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
 }
 html[data-theme="night"] .night-moon-canvas {
   filter:
@@ -3052,10 +2683,6 @@ html.moon-2p5d-ready[data-theme="night"] .night-moon-fallback {
   opacity: 0;
   animation: none;
 }
-@keyframes night-moon-libration {
-  from { transform: translate3d(0.04%, 0.24%, 0) rotate(-2deg) scale(1.187); }
-  to { transform: translate3d(0.76%, -0.24%, 0) rotate(2deg) scale(1.191); }
-}
 
 html[data-theme="night"] .midori-input-dock {
   --input-dock-bg: rgba(4, 17, 22, 0.34);
@@ -3068,8 +2695,11 @@ html[data-theme="night"] .midori-input-dock {
   --input-dock-enter-hover: rgba(238, 247, 245, 0.10);
   --input-dock-scroll: rgba(220, 235, 233, 0.32);
   --midori-reply-text: rgba(232, 241, 248, 0.90);
-  --midori-reply-bg: rgba(5, 16, 33, 0.96);
-  --midori-reply-line: rgba(194, 225, 228, 0.13);
+}
+
+/* Keep pale glyphs legible where a line crosses the moon's bright edge. */
+html[data-theme="night"] .midori-reply-float:not([data-placement="above"]) {
+  filter: drop-shadow(0 0 .8px #06132d) drop-shadow(0 0 1.6px #06132ddd);
 }
 
 html[data-theme="night"] .midori-input-context-token {
@@ -3191,24 +2821,6 @@ html[data-theme="night"] .error-box {
   background: rgba(91, 38, 38, 0.34);
 }
 
-html[data-theme="night"] .volume-btn,
-html[data-theme="night"] .volume-panel {
-  color: #9fd1cd;
-  border-color: rgba(191, 223, 225, 0.085);
-  background: linear-gradient(135deg, rgba(14, 40, 48, 0.34), rgba(8, 27, 34, 0.29));
-  box-shadow: 0 12px 28px rgba(0, 4, 10, 0.192), inset 0 1px 0 rgba(232, 244, 241, 0.034);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-}
-html[data-theme="night"] .volume-track,
-html[data-theme="night"] .meter { background: rgba(224, 239, 239, 0.10); }
-html[data-theme="night"] .volume-track { box-shadow: inset 0 1px 2px rgba(0, 4, 10, 0.34); }
-html[data-theme="night"] .volume-track-fill { background: linear-gradient(90deg, #4f8d8b, #8bc7c3); box-shadow: 0 0 10px rgba(130, 197, 191, 0.14); }
-html[data-theme="night"] .volume-thumb {
-  background: #f1e7c7;
-  border-color: rgba(216, 202, 164, 0.28);
-  box-shadow: 0 4px 11px rgba(0, 4, 10, 0.40), inset 0 1px 0 rgba(255,255,255,0.68);
-}
 html[data-theme="night"] .meter::before,
 html[data-theme="night"] .meter::after { background: rgba(211, 228, 227, 0.22); }
 html[data-theme="night"] #meterFill { background: linear-gradient(90deg, #4f8186, #78bcb9 62%, #d8bd83); }
@@ -3229,10 +2841,8 @@ html[data-theme="night"] .recent-block { border-color: var(--line); }
 html[data-theme="night"] .recent-list { scrollbar-color: rgba(130, 197, 191, 0.28) transparent; }
 
 @media (prefers-reduced-motion: reduce) {
-  .night-star.is-twinkling,
+  .night-star,
   html[data-theme="night"] .avatar-glow::before,
-  html[data-theme="night"] .pragmata-drift,
-  html[data-theme="night"] .pragmata-drift-art,
   html[data-theme="night"] .night-spaceship,
   html[data-theme="night"] .night-spaceship-wobble,
   html[data-theme="night"] .night-spaceship-art,
@@ -3240,11 +2850,21 @@ html[data-theme="night"] .recent-list { scrollbar-color: rgba(130, 197, 191, 0.2
   html[data-theme="night"] .night-spaceship-exhaust-spark {
     animation: none !important;
   }
-  html[data-theme="night"] .pragmata-drift {
-    transform: translate3d(20vw, 0, 0);
-  }
   html[data-theme="night"] .night-spaceship {
     display: none;
   }
   .night-starfield { transition: none !important; }
+}
+
+/* Keep the composer reachable when the settings card is taller than the screen. */
+@media (min-width: 821px) {
+  .stage { padding-block: min(5vw, 3dvh, 64px); }
+  .control-card { max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .midori-input-dock { max-width: calc(100% + var(--stage-gap)); }
+}
+@media (max-width: 820px) {
+  .stage { row-gap: 58px; padding-top: 86px; }
+  .avatar-toolbar { top: 44px; right: 0; }
+  .avatar-shell { gap: 40px; min-width: 0; }
+  .avatar { max-width: 100%; }
 }

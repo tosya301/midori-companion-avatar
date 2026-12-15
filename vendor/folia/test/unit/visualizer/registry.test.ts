@@ -17,8 +17,6 @@ describe('visualizer registry', () => {
             'tempera',
             'partita',
             'fume',
-            'tilt',
-            'claddagh',
             'monet',
             'pendolo',
             'cappella',
@@ -37,6 +35,8 @@ describe('visualizer registry', () => {
         expect(hasVisualizerMode('classic')).toBe(true);
         expect(hasVisualizerMode('fume')).toBe(true);
         expect(hasVisualizerMode('missing-mode')).toBe(false);
+        expect(hasVisualizerMode('tilt')).toBe(false);
+        expect(hasVisualizerMode('claddagh')).toBe(false);
         expect(DEFAULT_VISUALIZER_MODE).toBe('classic');
     });
 

@@ -314,13 +314,26 @@ export const buildSonnetScene = (
         if (sceneFilters.length > 0) {
             // Keep full-scene shaders in viewport space even when visible lyric/decor bounds are smaller.
             container.filterArea = new pixi.Rectangle(0, 0, width, height);
+            // Midori keeps canvas MSAA enabled. Inherit both settings to avoid a one-pixel
+            // intermediate pass on high-density displays, even when a transition joins the chain.
+            for (const filter of sceneFilters) {
+                filter.resolution = 'inherit';
+                filter.antialias = 'inherit';
+            }
             postProcessFilters.push(...sceneFilters);
         }
     }
     const transitionBlurFilter = options.tuning.enableTransitions && !options.staticMode
-        ? new pixi.BlurFilter({ strength: 0, quality: 1, kernelSize: 5, resolution: 0.5 })
+        ? new pixi.BlurFilter({
+            strength: 0,
+            quality: 1,
+            kernelSize: 5,
+            // Pixi draws the full scene at the lowest resolution of its enabled filters.
+            resolution: options.tuning.textureResolution * 0.5,
+        })
         : null;
     if (transitionBlurFilter) {
+        transitionBlurFilter.antialias = 'inherit';
         // BlurFilter's padding is strength * 2, and Pixi pads the chain's shared render frame
         // (already clipped to the viewport) by the sum of all enabled filters' padding. A growing
         // frame rescales the vignette pass's screen coordinates, so ramping the blur brightened the
@@ -337,6 +350,10 @@ export const buildSonnetScene = (
     if (transitionGlitchEffect) {
         container.filters = [...(container.filters ?? []), transitionGlitchEffect.filter];
         postProcessFilters.push(transitionGlitchEffect.filter);
+    }
+    if (transitionBlurFilter || transitionGlitchEffect) {
+        // Staggered graphics change the content bounds. Keep the transition in viewport space.
+        container.filterArea ??= new pixi.Rectangle(0, 0, width, height);
     }
     container.visible = false;
     return {

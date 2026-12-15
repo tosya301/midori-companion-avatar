@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{C as t,D as n}from"./index-BQfc1xmX.js";import{l as r,u as i}from"./NoSubtitles-B2x9AuAj.js";var a=e(n(),1),o=e=>{let n=i(),o=r(),s=n?void 0:e?.scale,c=n?void 0:e?.antialias;return(0,a.useMemo)(()=>t(o,s&&c?{scale:s,antialias:c}:null),[o,s,c])};export{o as t};

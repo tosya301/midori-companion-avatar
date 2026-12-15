@@ -8,61 +8,86 @@
     "selected_backport_release": "v0.7.3",
     "recorded_backport_commit": "04d222779b2bd63fd04436cb7477c7de5dd5f008",
     "license": "AGPL-3.0",
-    "qualification": "Recorded integration provenance, not a fresh upstream Git-object or complete patch audit; this is not a full v0.7.3 upgrade."
+    "qualification": "Recorded integration provenance, not a fresh upstream Git-object or complete patch audit; this is not a full v0.7.3 upgrade.",
+    "selected_display_backports": {
+      "version": "v0.8.4",
+      "commit": "72aba91dc2cb727eead2769a7adc7b8bb4021517",
+      "changes": [
+        795,
+        991,
+        1072,
+        1239,
+        1372
+      ]
+    }
   },
   "source_selection": {
-    "reference": "Accepted local-audition candidate based on the recovered production renderer",
+    "reference": "Existing Midori renderer and a separate Folia 0.8.4 four-effect host",
     "modified_runtime_inputs": [
       "src/hooks/useStagePlaybackController.ts",
       "src/utils/lyrics/autoMatchBestLyric.ts",
-      "src/utils/localAudition.ts"
+      "src/utils/localAudition.ts",
+      "src/components/visualizer/colorMix.ts",
+      "src/components/visualizer/monet/monetLyricsModel.ts",
+      "src/components/visualizer/sonnet/createSonnetPixiRuntime.ts",
+      "src/components/visualizer/sonnet/sonnetGlitchFilter.ts",
+      "src/components/visualizer/sonnet/sonnetSceneBuilder.ts",
+      "src/components/visualizer/sonnet/sonnetTextViewBuilder.ts",
+      "src/utils/lyrics/cjkSemanticLayout.ts",
+      "src/utils/lyrics/estimatedLineTiming.ts",
+      "src/utils/lyrics/parserCore.ts",
+      "src/index.tsx",
+      "src/components/visualizer/registry.tsx",
+      "src/components/command-palette/commandRegistry.ts"
     ],
     "retained_build_configuration": "Deterministic source-distribution metadata",
-    "scope": "Explicit per-document local audition mode; renderer designs preserved; locally integrated, not published"
+    "scope": "Web integration with ten existing Folia modes and four additional manual scenes."
   },
   "artifact_correspondence": {
     "candidate_dist_equals_deployed_exactly": true,
-    "deployed_file_count": 105,
+    "deployed_file_count": 154,
     "claim_boundary": "Hash equality of accepted candidate dist and local deployment; not equivalence to earlier runtime or full animation/performance acceptance"
   },
   "modes": [
     "classic",
     "cadenza",
     "partita",
-    "tilt",
     "fume",
     "monet",
-    "claddagh",
     "pendolo",
     "diorama",
     "sonnet",
     "cappella",
-    "tempera"
+    "tempera",
+    "tune",
+    "nebbia",
+    "lumiere",
+    "metaphor"
   ],
   "build": {
     "observed_environment": {
-      "node": "v24.16.0",
-      "npm": "11.17.0",
-      "platform": "Linux/WSL"
+      "node": "v24.18.0",
+      "npm": "11.16.0",
+      "platform": "macOS"
     },
     "cwd": "vendor/folia",
     "install_command": "npm ci --ignore-scripts",
     "typecheck_command": "npm run typecheck",
     "build_command": "MIDORI_LYRIC_STAGE_BUILD=1 ELECTRON=true node node_modules/vite/bin/vite.js build",
     "test_command": "npm run test:unit -- --maxWorkers=2 --testTimeout=20000 test/unit/visualizer test/unit/lyrics test/unit/hooks/nowPlayingClock.test.ts test/unit/services/nowPlayingProvider.test.ts test/unit/hooks/localAuditionStage.test.ts test/unit/services/localAuditionTransport.test.ts",
-    "existing_evidence_reused_without_rebuild": true,
+    "existing_evidence_reused_without_rebuild": false,
     "typecheck_exit_code": 0,
     "vite_exit_code": 0,
     "vite_version": "8.2.1",
-    "transformed_modules": 3640,
-    "vite_build_seconds": 5.56,
+    "transformed_modules": 3636,
+    "vite_build_seconds": 0.731,
     "latest_unit_result": {
       "exit_code": 0,
-      "passed_tests": 734,
+      "passed_tests": 741,
       "skipped_tests": 1,
-      "passed_test_files": 89,
+      "passed_test_files": 88,
       "skipped_test_files": 1,
-      "duration_seconds": 87.23
+      "duration_seconds": 7.23
     },
     "previous_attempts": [
       {
@@ -83,9 +108,7 @@
       }
     ],
     "warnings": [
-      "Chunks exceed 500 kB",
-      "Vite plugin timing report",
-      "Earlier artifact-comparison tool timeout superseded by completed normalized comparison"
+      "Chunks exceed 500 kB"
     ],
     "not_verified": [
       "Full repository unit suite",
@@ -93,8 +116,7 @@
       "Live Spotify account regression",
       "Electron packaging",
       "Cross-platform byte-identical rebuild"
-    ],
-    "evidence_prefix": "local-audition-"
+    ]
   },
   "licenses": {
     "folia": "vendor/folia/LICENSE",
@@ -104,10 +126,22 @@
     "unique_notice_files": 1011,
     "installed_packages_without_notice_files": 51,
     "uninstalled_optional_platform_packages": 88,
-    "media_rights": "Maintainer confirmed all supplied-media public redistribution permissions on 2026-09-08; not an independent legal audit, endorsement or blanket downstream sublicense",
+    "media_rights": "The maintainer confirmed public distribution of new media with Midori Companion Avatar v0.4.0 on 2026-12-15. See ASSET_RIGHTS.md. No blanket media license is granted.",
     "maintainer_confirmed_media_redistribution": true,
     "legal_clearance": false,
-    "dependency_inventory_is_complete_runtime_corresponding_source_audit": false
+    "dependency_inventory_is_complete_runtime_corresponding_source_audit": false,
+    "additional_scene_notices": "vendor/folia-084/notices/",
+    "historical_scope": "The 2026-09-08 confirmation applies only to the files and distribution covered by that release. The original dependency inventory covers the earlier build. The four additional scenes, font subset, stroke data and sprite have separate notices.",
+    "historical_media_confirmation": {
+      "date": "2026-09-08",
+      "scope": "Original release only",
+      "confirmed_by_maintainer": true
+    },
+    "release_media_confirmation": {
+      "date": "2026-12-15",
+      "scope": "Midori Companion Avatar v0.4.0 only",
+      "confirmed_by_maintainer": true
+    }
   },
   "archive": {
     "path": "source/folia-source.zip",
@@ -144,17 +178,32 @@
     "symlinks_allowed": false,
     "includes_dependency_metadata_and_full_retained_project_source": true
   },
-  "generated_at_utc": "2026-09-08T20:04:58.513285+00:00",
+  "generated_at_utc": "2026-12-15T18:28:16.445160+00:00",
   "source_payload": [
     {
+      "path": "LICENSE",
+      "bytes": 1077,
+      "sha256": "ca6aeaec925dfe77cd52c0036d28e6307998893de69b289adc5eb2815882cb03"
+    },
+    {
       "path": "docs/FOLIA_BUILD.md",
-      "bytes": 12794,
-      "sha256": "1d08cb7b6d25291136e5b89000cff09253d4a5d13c9c9e9e337058d81e0bf371"
+      "bytes": 13781,
+      "sha256": "f378f933dbe6683d67222e20192bae71815d1c7076f77d391a10d5aad7e41bad"
     },
     {
       "path": "lyrics-stage/THIRD_PARTY.md",
-      "bytes": 5282,
-      "sha256": "62a5b6995b3cf37b57bff6848f2f32b1955c46b8855c18f9d730f229234e2158"
+      "bytes": 5468,
+      "sha256": "cb9e62b6e8df1e12330940ff82952942f196612e4ed9b5f9e20f2e2fde51084b"
+    },
+    {
+      "path": "lyrics-stage/aurora/timeline.mjs",
+      "bytes": 1117,
+      "sha256": "72a1070505e77295825df4679953bc979e1fe2627ab986914983aa16a3df2394"
+    },
+    {
+      "path": "lyrics-stage/clock.mjs",
+      "bytes": 861,
+      "sha256": "487984ae516227224f89864840f655920ca85440967b409046c512f110af7928"
     },
     {
       "path": "lyrics-stage/licenses/folia-AGPL-3.0.txt",
@@ -5222,6 +5271,1271 @@
       "sha256": "ca6aeaec925dfe77cd52c0036d28e6307998893de69b289adc5eb2815882cb03"
     },
     {
+      "path": "tests/lyrics-folia-scenes.test.mjs",
+      "bytes": 1641,
+      "sha256": "7567f73191b6573a4e12b67b955b372d9f61aedbac6486344894edfc4ab4bfbd"
+    },
+    {
+      "path": "vendor/folia-084/.npmrc",
+      "bytes": 141,
+      "sha256": "77017175c980c120bd059fbb81a725d43da5e2658e5dcf15699965320fe87161"
+    },
+    {
+      "path": "vendor/folia-084/CONTRIBUTORS.md",
+      "bytes": 31861,
+      "sha256": "05082632fdcd9e283bd83f8486939dabac48ee55bec1c2c3f2bb44a89119c04d"
+    },
+    {
+      "path": "vendor/folia-084/LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "vendor/folia-084/NoSubtitles.jsx",
+      "bytes": 116,
+      "sha256": "14ccc723f7288fc292c1a541ebb1f220145316483e6b62939245c4530fcec5fe"
+    },
+    {
+      "path": "vendor/folia-084/README.md",
+      "bytes": 2089,
+      "sha256": "19058b992174a2ed2cd66f8045f75323ecfdaa7bbe88d2df6e00687f50a36798"
+    },
+    {
+      "path": "vendor/folia-084/Shell.jsx",
+      "bytes": 1080,
+      "sha256": "b12b2eb9cc6ad56de22c7308895a29be892004552eb72637111f72de69696711"
+    },
+    {
+      "path": "vendor/folia-084/build.mjs",
+      "bytes": 1592,
+      "sha256": "42ed34972c6ebc9e9c2cfbc45b81fb964a0442e6c738d73e9b33fea44a2e60dc"
+    },
+    {
+      "path": "vendor/folia-084/clockOnly.mjs",
+      "bytes": 263,
+      "sha256": "fc3fb56eae1a3434841619b7f443d957a3651cfab2ec9f8948ffa9fcf57de9af"
+    },
+    {
+      "path": "vendor/folia-084/dev/nebbia/nebbiaStrokesPlugin.mjs",
+      "bytes": 9901,
+      "sha256": "c21c3c54170b00a39a789fa0809fbd23031a061f9e9397db959bed9f19746af7"
+    },
+    {
+      "path": "vendor/folia-084/icons.mjs",
+      "bytes": 584,
+      "sha256": "0a5dce07f7fd7dda38b5d3c02380b84c118e50e94e13643afcc5fe43e0acd7a5"
+    },
+    {
+      "path": "vendor/folia-084/index.html",
+      "bytes": 303,
+      "sha256": "533f4517fef9559b5c122308c77586f5cc28abbd8ced804b9ffb41560deb44b1"
+    },
+    {
+      "path": "vendor/folia-084/notices/dependencies.json",
+      "bytes": 20621,
+      "sha256": "a5c0d9c7b07bb8eb495a4c2bb98ca31b4747e33418cf7a626c62f8930016b3ac"
+    },
+    {
+      "path": "vendor/folia-084/notices/nebbia-strokes/ARPHICPL.TXT",
+      "bytes": 6901,
+      "sha256": "3a5e90c0957524a89e48203febcd4492ca4393678abaa7e5b4d70f3ff32b386d"
+    },
+    {
+      "path": "vendor/folia-084/notices/nebbia-strokes/COPYING.txt",
+      "bytes": 1495,
+      "sha256": "19baa5148c9709776a95d78bf451a909086d7eb424b548c044c70fc1bf8330f2"
+    },
+    {
+      "path": "vendor/folia-084/notices/nebbia-strokes/NOTICE.txt",
+      "bytes": 1237,
+      "sha256": "0c91a3ee562b445ed13c3acf8b174583a7951de6626b69ac005f06c0cd2eeac6"
+    },
+    {
+      "path": "vendor/folia-084/notices/nebbiaRaindrop.LICENSE.txt",
+      "bytes": 1067,
+      "sha256": "c3f0b9fc0cede5f0c97e13645e19ec0f93998267a0fa1c8ab611edcf0c0ab294"
+    },
+    {
+      "path": "vendor/folia-084/notices/tune/ark-pixel-OFL.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "vendor/folia-084/notices/tune/boutique-bitmap-9x9-OFL.txt",
+      "bytes": 6565,
+      "sha256": "2efa9bb549129e46bcc28e381bb87fb9dbd09688912b5a0857b6de20cd9c7407"
+    },
+    {
+      "path": "vendor/folia-084/notices/tune/fusion-pixel-OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "vendor/folia-084/notices/tune/galmuri-OFL.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "vendor/folia-084/package-lock.json",
+      "bytes": 64082,
+      "sha256": "673b93f807438fbae1d61674f77eb2536e270e561df8282b26bfe8d4e1d8d436"
+    },
+    {
+      "path": "vendor/folia-084/package.json",
+      "bytes": 771,
+      "sha256": "23f7e0b33265186ccbca14d6e42efcadaee6e8fdb93289f44b84d99d38070aae"
+    },
+    {
+      "path": "vendor/folia-084/postcss.config.js",
+      "bytes": 92,
+      "sha256": "fe78f76eb483fdc486e5f0ba4aabe66c85575aeec3c2d3e89f7024fc4632e67f"
+    },
+    {
+      "path": "vendor/folia-084/public/licenses/tune/ark-pixel-OFL.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "vendor/folia-084/public/licenses/tune/boutique-bitmap-9x9-OFL.txt",
+      "bytes": 6565,
+      "sha256": "2efa9bb549129e46bcc28e381bb87fb9dbd09688912b5a0857b6de20cd9c7407"
+    },
+    {
+      "path": "vendor/folia-084/public/licenses/tune/fusion-pixel-OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "vendor/folia-084/public/licenses/tune/galmuri-OFL.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/app/playback/surface/surfaceShowing.ts",
+      "bytes": 1668,
+      "sha256": "282ca9902333c9773b37577fad86dddaab433eb4499c40b7dbb28e42fb33047d"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/definition.ts",
+      "bytes": 13403,
+      "sha256": "730c62f859464b41d94f3018ff97e3def910715c4d708b5bf2fb36e61674aa1c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/harmonyRuntime.ts",
+      "bytes": 4220,
+      "sha256": "13d1896098565cf82761a4d5bd6c0cb6fa60c34559f33197d6ba678a8d2cdcd7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/VisualizerLumiere.tsx",
+      "bytes": 10792,
+      "sha256": "5349f674511aa9b3c592e8583580b18c4a12d042c8d4924c3b287c1a52ca2bf6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/catalog.ts",
+      "bytes": 3263,
+      "sha256": "2db28796e6c78039e7e2d68ed0e393ed2a2c612021e6a686b8faa26a0a56a17c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/color.ts",
+      "bytes": 1512,
+      "sha256": "4b320d429bae01d0844b8afc618ab843815b757c2c3c8f261ce4e4cb0ae049a6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/createLumierePixiRuntime.ts",
+      "bytes": 23403,
+      "sha256": "c62fa61acafe73d1c14b0c5df2b09065b3623c99ad1a86354b7a7f76f665d224"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/credits.ts",
+      "bytes": 10822,
+      "sha256": "c069426eb23705319861bd5a1d64b8dd53f53f4f4533d96b3bcd49b5d3c6ab2e"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/crossBurst.ts",
+      "bytes": 8001,
+      "sha256": "0be1c9eea60e16093a071f90c81f28fc178e35e36d4e64f5e36e5133934468bc"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/lightFieldShader.ts",
+      "bytes": 18705,
+      "sha256": "a13b82f626aa6b1b5c96af662c6b6be413fbb882ed15681be7d4552445bd11d8"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/motes.ts",
+      "bytes": 4584,
+      "sha256": "71bb740c1e31920ab6390f9390e68292fcb8ea7d9016ff7a24ba1a7675ccc011"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/rig.ts",
+      "bytes": 13600,
+      "sha256": "c099f7d1629d755f80c02c8b6c7fc843a6bc3428b8716fea529e15558586991f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/sprites.ts",
+      "bytes": 4887,
+      "sha256": "0bd326214dce0503289b246c72567b020886cf590b83a25ab2fd056bd0f24156"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/light/starfall.ts",
+      "bytes": 7728,
+      "sha256": "2dacf1d91044dca0a73721fea12011c1f9faecc56f02d1a675e1f7bf3a8a0de1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lineart/diagrams.ts",
+      "bytes": 40969,
+      "sha256": "ddc9dd7afbf96d9e02d3e50a44c057399a52d04723e887e16f3c3a65923e9b42"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lineart/iconPaths.ts",
+      "bytes": 14321,
+      "sha256": "2fc321a57dc142c8fd274ab76309db523a03d4caa61ebaf7ef85e87bdba8d3fe"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lineart/lineArt.ts",
+      "bytes": 10753,
+      "sha256": "0e3c60f9ba982d22e99ac8e169dec09aa6d04d27d4220573d8e121a1aab3980a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lineart/recipes.ts",
+      "bytes": 12692,
+      "sha256": "d62bba30df5b56c283ff13135a9861805b4599785fa581a4dcf433ffc6f5438b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lineart/themeIcons.ts",
+      "bytes": 7737,
+      "sha256": "1221095dfc722d16fde72683f05bf1f771ec3a45c289348f95e35c0204551874"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereAudio.ts",
+      "bytes": 3753,
+      "sha256": "757837b44a270448711fcaf78c39da70f8629d5a6a2f3bf19d0e1309246a65c7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereCreditsLayer.ts",
+      "bytes": 4846,
+      "sha256": "0d4a81726d0164b428101ef3e2fc47a14a88dec61574395442505a9961097764"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereDarkField.ts",
+      "bytes": 3129,
+      "sha256": "5da462deba397a844f70811f8876c46f425de52e021683660e39b6608f021f3a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereGroupFilters.ts",
+      "bytes": 2483,
+      "sha256": "4f6570485a65f18595b69d127b181fd75e302d933428bb442b3730f75d9e3fe8"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereKernel.ts",
+      "bytes": 3546,
+      "sha256": "76470d690551d531ab41d0cfd057c0347ed2b6e8a47be571ba541bf89f00a74f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereProgram.ts",
+      "bytes": 10529,
+      "sha256": "f7100a6971625d0d0a8261be2cce203e0b859fe2eca1a7dc478872fea44a2301"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereRandom.ts",
+      "bytes": 1015,
+      "sha256": "33d9991e3483e795fe9b299d78ab4176a2cd709fefea22f62b6b80acdbdb81a8"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereRuntimeTuning.ts",
+      "bytes": 8594,
+      "sha256": "4a2906de168bb5050fec057f76766dcbca70c7dbc6102f4b2736849acfe256d1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereSceneEntry.ts",
+      "bytes": 5250,
+      "sha256": "f20cc63902646cde6ebffcb2e91b40b357e121d047d9cd58587c390e4554ca50"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereSceneFrames.ts",
+      "bytes": 4151,
+      "sha256": "ebbadcfe512fec8ece665c9ec109ce303732718479086c5ccc6c8d58e60f4ec7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereSeamless.ts",
+      "bytes": 1797,
+      "sha256": "955245e8443c1c40493f5f4af389b56a1c8038fb6c50854e5b12cd16e741a454"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereTransitions.ts",
+      "bytes": 4007,
+      "sha256": "165b7568e813592f6cbc8fd823bc1d667fd70705e7edc3f55d7ecc5af5ae7451"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereUnit.ts",
+      "bytes": 4551,
+      "sha256": "98158febd32d665e08b87e8ceec55602b0642b1b60c52c7e4e872667f3d0f53a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/lumiereUnitLayout.ts",
+      "bytes": 5008,
+      "sha256": "3b3e1fe4fc21fb8c05bcba5129c072ed15938e5c8f7e81e61a8e2b955adca7d1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/overlay.ts",
+      "bytes": 2987,
+      "sha256": "43f5402e98d34ea395ef5f4e9d067b29f1f7fa5fd9e392f842dae46263649499"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/program.ts",
+      "bytes": 8817,
+      "sha256": "1f7f38e736382ea938a9c5d1aa5717b4eee785f243ea3d48f5e16a6daa31a2f6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/astral.ts",
+      "bytes": 8850,
+      "sha256": "cf8cf84a1393f2d5bb54c78afc935b17595fb6b33543c446f63bd39927a86546"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/base.ts",
+      "bytes": 4082,
+      "sha256": "fce9f5eb819c7211961b0abb5dc3caa7b6844b57fe3efb565502eccf096eb1a3"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/botany.ts",
+      "bytes": 9516,
+      "sha256": "74f3d52172724ff0ac1bce3a2095287348321c7b3ff0d1e2c012c7db54476137"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/caustic.ts",
+      "bytes": 9132,
+      "sha256": "6bd1d238d94658601af5603c5d08549fa07829d9573febea0294f1da771c0394"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/lattice.ts",
+      "bytes": 9730,
+      "sha256": "f83a357a3706be77addc98d746b332c80e71526b1dd22f28b30185b823b413e2"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/motes.ts",
+      "bytes": 7503,
+      "sha256": "215315550046e8802042e15ca9e67c22e0847f33542d25aad9771f79dd44cfcd"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/optics.ts",
+      "bytes": 12553,
+      "sha256": "f10aee0e148d07e7a8843f5fa5097b6c764e0e3551451f1a13bc996d10f2790a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/prism.ts",
+      "bytes": 9811,
+      "sha256": "075acd7d2427e9b23c43ff4f3bc07077ea8236f921b4330dc65bb660e2b749d3"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/stage.ts",
+      "bytes": 8572,
+      "sha256": "3c50940e18e2538e629f90262adaa1b7c2e92acad9be9037400d8bd65a6ba6c6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/wave.ts",
+      "bytes": 9416,
+      "sha256": "0bd2255059fef4726f0446eb25cfab5f1ab5f5d3ffa10db0593d3cec6419f5c5"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/rigs/zenith.ts",
+      "bytes": 7233,
+      "sha256": "c0d463f6fffd4d195429e8d90e646d2092574c00f3cb7cd56a526a2c325fd28d"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/scene.ts",
+      "bytes": 27842,
+      "sha256": "1f702da031f1d9ef946bf905e882cd2f1c035c68ff8ee27d0f74a70d55aa8f7b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/glyphLine.ts",
+      "bytes": 6787,
+      "sha256": "1a12a6f10d6646af1132914cac9229d397d60c8d050dccc163170110f0f43ec8"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/keywordColors.ts",
+      "bytes": 5036,
+      "sha256": "6d915351272028c3237a150e848a7a935506d132dcf06d81b575c8a31f68333f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/lineClearance.ts",
+      "bytes": 4806,
+      "sha256": "7188b062e7b09f6784d9cd03729812bdc74b6e7f9bca21cc47e07717fdc28dad"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/lineWrap.ts",
+      "bytes": 21041,
+      "sha256": "5cec00d382b442c134cb36f1b4114eed1ee5c77d1ae6cb6a8feb1c9e2561005b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/lyricEcho.ts",
+      "bytes": 12724,
+      "sha256": "07afdfb60ccaa88dcf225fe5f2e369904a5d1230938ea6c3df86c1a22bd0fd95"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/lyricWindow.ts",
+      "bytes": 21841,
+      "sha256": "7c667e0af959f17adcd4eaa9980bbb455b2bc714f0ae96edd4b1c309dc84cd2c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/reveal.ts",
+      "bytes": 1392,
+      "sha256": "dcc9c409960de921213f777c8dbc4023515088ef8f392a19927c424f1a3ac71b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowGeometry.ts",
+      "bytes": 20800,
+      "sha256": "03867a6b4ef638cd3d973c9c72d78d6328b5303e87a30ca99c55b4542a7a0b95"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowLineStore.ts",
+      "bytes": 6856,
+      "sha256": "3dca9fab12f8b8fbdd5409f30cda7c4d4f47474e84d54e7594f25b4fa32d13d1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowLines.ts",
+      "bytes": 13497,
+      "sha256": "216583878909299b8555948920812a1f128457417683499978333b8995753e19"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowProtection.ts",
+      "bytes": 3902,
+      "sha256": "aa4c3531f26c524b474f2d5b0cfdd77ddc451ea6eba0cc8f86189db0ceac3904"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowSlots.ts",
+      "bytes": 4780,
+      "sha256": "6915619401805680bd29eb03350a5bae470fa0c81d34a773b1498cf33b42a917"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/windowTiming.ts",
+      "bytes": 6663,
+      "sha256": "36984e1beb73e601667d7b9a5df93634df3eada64797bcc6c2c94643dfe6b8d5"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/text/wordStyle.ts",
+      "bytes": 4149,
+      "sha256": "30039c93756773c012eca38598666d79233cfc8afbf0349fb6eed10219c07261"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/lumiere/types.ts",
+      "bytes": 6577,
+      "sha256": "6a5e11bac04d05f1b511ee6c33fa7e00c72f098311b98cd56b4fa4794a0a6d93"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/VisualizerMetaphor.tsx",
+      "bytes": 8788,
+      "sha256": "053865e42d5468c7d984c4876b7b296f3805f0f9a6f62d49ff7e5ad32803a08e"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/createMetaphorRuntime.ts",
+      "bytes": 38899,
+      "sha256": "2575d11c9fb2ea7ba9e69157082cd0a4591d0ff06e59aac9e44586ca3633e222"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorBeatFx.ts",
+      "bytes": 5567,
+      "sha256": "ffcd507de8d4af2b23467b3e854b9e63c8f3e6679eebb3f416d1ebf2f3c630a4"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorCamera.ts",
+      "bytes": 22497,
+      "sha256": "ada9fb72c2eb12e5a8012803b31f20f72eb06e0f62b1279689551bbdba8ff7a3"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorFigures.ts",
+      "bytes": 45658,
+      "sha256": "d7e2bbc2783c0a2e1051965c729189f573728bbde50b78467b64225b722659d7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorGlyphs.ts",
+      "bytes": 8651,
+      "sha256": "8dc64e4d6f946cb9929df357b0734445fc90966dd12e01ebf3e1905f548d31f5"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorLayout.ts",
+      "bytes": 14366,
+      "sha256": "54dbde7dd3d38a657acf3342c89b2e966f4a96fd3a380f2112ada62014115137"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorPalette.ts",
+      "bytes": 3198,
+      "sha256": "eb48ae3dca353e28e55755150fac8e3ff7ea8408c9746a43a4d024447ad0b512"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorProgram.ts",
+      "bytes": 16661,
+      "sha256": "315d47e499dc25976d681cd32b94323b8576af59fb45bd99d2d6b77c9bb61b96"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorShaders.ts",
+      "bytes": 16147,
+      "sha256": "0de31aacf4f2423519adfad13af38c317991a1965deae57f0006d35d16ff9bdb"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/metaphorShapes.ts",
+      "bytes": 18723,
+      "sha256": "4b02bff297707d16cd3520ec717cdcea8644e0fb07815bac9b24626585be674c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/metaphor/types.ts",
+      "bytes": 2415,
+      "sha256": "70077d094b5678b31d5e5c7b99b8e9a784e22af80c0fd8eb1b60a89f1a1d67fd"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/VisualizerNebbia.tsx",
+      "bytes": 8983,
+      "sha256": "d3b2687f0dc0bfdc342bc10c066fa6dae71de534e3a64becb3048a3cb650b221"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/createNebbiaRuntime.ts",
+      "bytes": 19331,
+      "sha256": "7809359e1779b0b43621ad950f412efcdfd08dc572a6dd68dd9166d692e4d1b5"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaAquaGlsl.ts",
+      "bytes": 8530,
+      "sha256": "602c931bf72a1b60232fd136dab7ce3279b55ddf4a79c7449ab06a6327957a88"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaAquarium.ts",
+      "bytes": 5659,
+      "sha256": "109d3b03dddd43a75b2176986c1310dd521284c120ec90e3d6d53aa9ccd486e2"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBeatCursor.ts",
+      "bytes": 1989,
+      "sha256": "9cf27e259ad77e9ff7da3bd4de366faa382b60172249d12ec989c33eb47b970e"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBehind.ts",
+      "bytes": 2699,
+      "sha256": "13855f4cc7883f1ea77cc87ff9dde2f6b39ed4ec1f267a539a2c436947e43b1c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBlocks.ts",
+      "bytes": 7710,
+      "sha256": "a4dc2f0d36960006bf2d0ca4df562030f72a018030ee5e2f3ffefd217fa2f8f9"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBreath.ts",
+      "bytes": 7379,
+      "sha256": "77747d8b7f4d1751536b3505809123380b13548fc9e6027848b3f02044f6cda9"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBubbleGlsl.ts",
+      "bytes": 6127,
+      "sha256": "959e7ffac7e1ede97db07f878d0910484497aa0617433b15a1f921cc1e14f0fc"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaBuildingCache.ts",
+      "bytes": 7876,
+      "sha256": "105450a1cafe3efa4c82567890c76fa9b1a1a2d1e89f59df2e7821fcbda02fad"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaChars.ts",
+      "bytes": 5128,
+      "sha256": "cbcac3650c946d3b47d63b7948bdaa0e505da287a0fdaeb4beb96b4211e38eca"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaCompositions.ts",
+      "bytes": 10566,
+      "sha256": "40ba903bb2b2a72f291021667d08b5f1aa15c54bebbdf610f8494431f6262c5b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaCondensation.ts",
+      "bytes": 9154,
+      "sha256": "dd95df2d705b635c507297ffcd23419895435d7ce108e6b2f498aa824c2938eb"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaConstants.ts",
+      "bytes": 1585,
+      "sha256": "5f4102024af0fc16d9f4c10d7f6a4ec689d1bfaa372c2fa30c18d1ef3c132571"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaCredits.ts",
+      "bytes": 3150,
+      "sha256": "d821fc06b74591eda2419f72cf84249f396aa79260b97695260476259540ac35"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaDrizzleRide.ts",
+      "bytes": 2418,
+      "sha256": "4d58421de7fb62aad5d3f9d34f91e6e08c418abb6f6d48ac9250cfc4dac2a80b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaDropSpring.ts",
+      "bytes": 3385,
+      "sha256": "daf0c64e73e5c7c1e79285c247b8c9713e2c9b7b8d13f2ab2259bfa2479662be"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaDrops.ts",
+      "bytes": 8926,
+      "sha256": "096da3f5959d561562b4183cc74065df0d7097d416ede3c4565d7468755b3123"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaDrumBumps.ts",
+      "bytes": 2480,
+      "sha256": "d44b85aa84b2afcb756f6006838e5d668275e06f632977eaf48b1175e5afda90"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaFireGlsl.ts",
+      "bytes": 1478,
+      "sha256": "1ed99a5e28ce2c3f8396729aeda945b1dde34b7e4f32b18af1d645e851b6c070"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaFireflies.ts",
+      "bytes": 9886,
+      "sha256": "1729825cf5f95213efadd62e5eb798c7881b8aab4ee38337daa046077cf0f447"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaFireflyGl.ts",
+      "bytes": 7530,
+      "sha256": "ec7d1e854722089692c534a492d6cc8b56d44bbdae9b62b7529d28fd043e8487"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaFogGl.ts",
+      "bytes": 3427,
+      "sha256": "86ee40bb262f38d1e3ee302546e0fa9fc4f5d4032fbf535450b4dad7ed276130"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaFrameUniforms.ts",
+      "bytes": 1977,
+      "sha256": "c6e3b658a974af1f7abc5918b98a58ee9340647f04e7f36c5eac1a5fc6d8026e"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaGl.ts",
+      "bytes": 18652,
+      "sha256": "470b402b3fc15a6e479c576d029d4a9624b385d18d7f49b759783865431d2709"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaGlUtils.ts",
+      "bytes": 3991,
+      "sha256": "7412ac48ac2c0aa2fb2cb049b80eeb1844dbbb0aaea637aa26632866a3d919f4"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaGlyphs.ts",
+      "bytes": 7962,
+      "sha256": "9804de1963bceb2cdab20b7e4f780e71c0ec67998acaa223151f70f8c7f5d655"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaHits.ts",
+      "bytes": 11578,
+      "sha256": "b99073cb84f3e8de8e130b9d43f5aec92f3eb4d9d1da69eab748ed062c960aa0"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaInk.ts",
+      "bytes": 10540,
+      "sha256": "90661eef9f3324dd7cd213c2323fbb7b035375cdc2dc14b9e25df6ce8d9c8440"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaInkIce.ts",
+      "bytes": 2898,
+      "sha256": "f4d2240a666aace9dc5eb05623ea54efd4cf8be71fec574f19d7f849a2db17ef"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaJellies.ts",
+      "bytes": 5098,
+      "sha256": "05f0208ae980c2c0c52245b65cce4e4a76250815dcd0a04347ab4fa1d55e8301"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaJellyGlsl.ts",
+      "bytes": 3546,
+      "sha256": "1f6bef34c1b38c441e4abb3bdd9d62513507318c4a4e70baa4ae9e443e68db72"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaLayout.ts",
+      "bytes": 10302,
+      "sha256": "b9b15f5a3968eca00c079ef2ef038722673c7ce6bddc8757e4d4f02a6964f530"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaMask.ts",
+      "bytes": 8682,
+      "sha256": "cfba2dd4156512d9eecde22a2a844ae93c9b56ea1f371b92633744ca22413d2f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaMaskGl.ts",
+      "bytes": 5694,
+      "sha256": "72b23cdfdd6147234af5cc72ddc7923b4a995e2f78710d77ece69e1ee548ea82"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaNoiseTex.ts",
+      "bytes": 2683,
+      "sha256": "5e185cbdb498fc2b01f1b5d71cb07aec492d74e0cc8ea943e303444c41b6c2ef"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaPalette.ts",
+      "bytes": 2514,
+      "sha256": "389406c8167bd997a4dc187cf28c889e5335052280b8cfbdeb8c031ebcf2a344"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaPrograms.ts",
+      "bytes": 5862,
+      "sha256": "3cb1ea4f4d8bee1882702d66f2b5c72ac65b55c0cb205a69a9bc14f2c64850a6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaRaindrop.LICENSE.txt",
+      "bytes": 1067,
+      "sha256": "c3f0b9fc0cede5f0c97e13645e19ec0f93998267a0fa1c8ab611edcf0c0ab294"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaRaindrop.png",
+      "bytes": 33913,
+      "sha256": "a6123c516de0c93c6d6d7fde3a70294e9bc67a669c8d8a4b6fc72b98feb029bd"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaScene.ts",
+      "bytes": 14665,
+      "sha256": "31892ebca98aae80fbd6f5b8f61c6de99c78475425608d9f7fbf1fba4e30a1e1"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSceneClock.ts",
+      "bytes": 932,
+      "sha256": "0a8cc15fe673ff575b7a3259ebabadde03ae00cebe0e453804269f7915f95b92"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSceneCommonGlsl.ts",
+      "bytes": 2611,
+      "sha256": "3bb797d886c4926b1c6c1ed60425e7dce0a4656dd7b7b64b73ab8896a51b46b4"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSceneGlsl.ts",
+      "bytes": 12864,
+      "sha256": "6eb70c7a4623f7b1d6beed8d60afdc016923a1be373307c0fa17b7d3c5caeb2c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSegments.ts",
+      "bytes": 3092,
+      "sha256": "baede746048995272ed489df7c928d26f9f372c81d854bfb011a38f9c645efb7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaShaders.ts",
+      "bytes": 16108,
+      "sha256": "b9b0202f27b6c964b47a1a6fcdf90b3599bb69ddb5c12865077e47fb22504920"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSkeleton.ts",
+      "bytes": 6322,
+      "sha256": "95def0bd6b9699f6fd0f1406e3364e37d69e6e8435f7b9ffc3199b0e2255166b"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnow.ts",
+      "bytes": 12776,
+      "sha256": "ce70f1760c1541bf0cec541820e7db980c9b610b2ca1b9d1ddecbf94b6a7c236"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowDraw.ts",
+      "bytes": 6344,
+      "sha256": "b787fcdd06489d635062619f5135a099fe316c0750d96d5262cff45015f6457d"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowFall.ts",
+      "bytes": 3903,
+      "sha256": "ceed5ab4f3ff2d1c7eb24e38f28b0d1d4c8b574f36a81d65f7cc14c43ecec7eb"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowFlakes.ts",
+      "bytes": 10044,
+      "sha256": "e5b13109923b177670717260d217cd958b7aaa3fe97b7773c0e6fa3c092ff64e"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowGl.ts",
+      "bytes": 10748,
+      "sha256": "f8fe24abf3f1f35989651e157f81755e345070d7246f6c15db132effe4252b49"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowGrid.ts",
+      "bytes": 2936,
+      "sha256": "2944debbfb8c331754c45a1a22de1467948c0d7d6d548c68a7a05d67b5d7e865"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowTrails.ts",
+      "bytes": 2057,
+      "sha256": "a58517c2a96750d365bda998d09ac40e8e4c5b6fd1558a4811455589f638aefe"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSnowWater.ts",
+      "bytes": 19942,
+      "sha256": "27d8b1978fa8a9050170a2d1a269e5e707464068c8ef44d061138da9a6f6624a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSpot.ts",
+      "bytes": 4354,
+      "sha256": "3fbfaf939acce6d19e46193a625c763dd88bbe000ad0e9b41f8d7878f94ed5da"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaSpotGlsl.ts",
+      "bytes": 1462,
+      "sha256": "eb8ba3e5a887040539a21578b65ecbaefc122e8b103b98ca71cdd8fe1b837f52"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaStrokes.ts",
+      "bytes": 1728,
+      "sha256": "0f961360a920969fdaf4d3d139acc4be924643a4884e9fd7e8cb14710b7b8b42"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaWeedSway.ts",
+      "bytes": 1940,
+      "sha256": "6f575b70ce3747c721d7823261c046960fbb3ca485db191a16397ceb890601db"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/nebbiaWipe.ts",
+      "bytes": 5298,
+      "sha256": "f05988e3349cbcf6518d9fc837f82c5e3662130282744d769a8a0cf0ad2713aa"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/tuning.ts",
+      "bytes": 6102,
+      "sha256": "6ff764d0dba465a17f353d468ea9f1702cc0f0342c3e05175b311cb3290b8720"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/nebbia/types.ts",
+      "bytes": 9390,
+      "sha256": "c700ab192dcfea87290b0ec8b9e62b8902ffef0f2ae9090058c564081ac653f8"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/paragraphStructure.ts",
+      "bytes": 7442,
+      "sha256": "47e448443d8c4ab1bc7cc6af346ef2f62cfec7dd12156c008c1e76a29a805cbc"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/bloomFilter.ts",
+      "bytes": 11569,
+      "sha256": "a33b0b20ef2f58207168a6a2d64cd1daa29ed0e5b99976036cda8c962f0a8a41"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/loadPixi.ts",
+      "bytes": 2475,
+      "sha256": "073a5283c7f013216aba65886edd351a1f18628a4c5c1c24e6e81f8834d22900"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/pixiFilterPoolCompat.ts",
+      "bytes": 3721,
+      "sha256": "55e9bd58fd1ae43825d50794ff16733d9a888861535e20dfd52b2ed739bc699c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/pixiProgramLinks.ts",
+      "bytes": 9889,
+      "sha256": "fb856017fbb55f877111556f70dbe32f36d4e1d4810edb5eaa9f1346a6a3e8a0"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/pixiRuntimeHost.ts",
+      "bytes": 7432,
+      "sha256": "d82acba35c9b68d6522638d39aee70ff4518f53c17f7db693b6ca2521156ac9a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/pixiTextureBudget.ts",
+      "bytes": 5694,
+      "sha256": "65c493390ee9061feb8833ee68f58ece98d60cc40aaebbebcd396b16d860e471"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixi/pixiWebGLContext.ts",
+      "bytes": 3602,
+      "sha256": "245fd6144b662a65eea340f4ce9ad3431c07100a32bde675585b17417cbc3b75"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixiFilterVertex.ts",
+      "bytes": 847,
+      "sha256": "62e5153c73c290fc9431189ac05317ee040726f6901507d57e7f85a41b29e727"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixiSceneCache.ts",
+      "bytes": 3996,
+      "sha256": "c4f1730bd3367781573b2e8015295778a37e140c579966f1b17c426d6a155ac0"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/pixiSongSwap.ts",
+      "bytes": 3843,
+      "sha256": "2e160f7bdd3c2c13b2e85d054e183146e1fc595dcf26c9eab4662f6647f2c95d"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/preview/frozenPicture.ts",
+      "bytes": 13668,
+      "sha256": "8f123221ea664ad880ff06619274a7d12443b0ce4e581e09ce96cfb19faba5b7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/renderQuality/useLyricRenderQuality.ts",
+      "bytes": 1348,
+      "sha256": "d6216b28b304afc79efebcb176d6a3dc05415756d96ccf1e0a4c396e08e7c87f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/runtime.ts",
+      "bytes": 5230,
+      "sha256": "ad45607ae6d80d633286c78c99308972085e1286065c08b8acdcaa00533dd7ba"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/songHandover.ts",
+      "bytes": 10415,
+      "sha256": "b818d2a0db4aed3c8d73e31346e012f54c217a14dbd73e2e29257deb03597ba3"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/styleTransition/firstFrame.ts",
+      "bytes": 1937,
+      "sha256": "efe4d4c58162ac2262c26e9be22eef7982476c628562b96f41a09793a7502511"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/subtitleFontSizes.ts",
+      "bytes": 1386,
+      "sha256": "f7d548c2ee3718798145c096d71b82939e7010ca8515166cb3bae65a1db3d2d9"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/VisualizerTune.tsx",
+      "bytes": 7073,
+      "sha256": "6bd44d2e79fdb42e4c3b2e7adf8412a8c92f2619732fcf91efffca638e0544ae"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/actor.ts",
+      "bytes": 10748,
+      "sha256": "8be11225840fbb6997bf5c778646e32c7373e6689cddb2140c77a1dd3d201fa6"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/decorations.ts",
+      "bytes": 4806,
+      "sha256": "40a07af4ddf787f1227716f5dec8a9e0ad123228db8ba601fb22591a48837445"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/display.ts",
+      "bytes": 5992,
+      "sha256": "6bc0a32ae83a8e0ef59015290fc712d4e28149ec777b63ffbad41c3e80263dfa"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/effects.ts",
+      "bytes": 9662,
+      "sha256": "995b45fc74cc8b2f9be22ea5be7fc30220c33e8cec02d11bb2b390a9140b4930"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/fonts/README.md",
+      "bytes": 1228,
+      "sha256": "35813d01f7fdddd71783dcfaa330343bb766d1b206df5ad8606a0c57a12a4e2c"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/fonts/fusion-pixel-10px.fpx",
+      "bytes": 777063,
+      "sha256": "6ae882570f8063a9eca8ec00c52c23bed1a75637c064fb5e6c4c938267d97b0a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/grid.ts",
+      "bytes": 2076,
+      "sha256": "eab809a9ec2e486570e6786437acbaaf457563725ed312c490ed3caa10ebb938"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/keywords.ts",
+      "bytes": 3832,
+      "sha256": "dd61aefd31d31dd7d403721e9c02c6a798cb11dea1f5c2f4e10789d1b2478ae5"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/landscape.ts",
+      "bytes": 4945,
+      "sha256": "cb2bd1768e7184e14a01fe6ca828518bf177c5a501a0ed558a3bfb4d9e9a774a"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/lyricLayer.ts",
+      "bytes": 5743,
+      "sha256": "53407e451a8098d0a9c13369cdae4d1fbee7b45af06ba979e3e27ac0a9cdc435"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/lyrics.ts",
+      "bytes": 15627,
+      "sha256": "5d425b6460e289d2bc56ceebd2c9f741b6f5b140dc6e0ce4d3c470d631c7de91"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/mood.ts",
+      "bytes": 13886,
+      "sha256": "f18532879ac3a3e9de16025e271112d0dd04657a21d529f3ae94507b17120c54"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/pet.ts",
+      "bytes": 20152,
+      "sha256": "b371945f06b49056fb7a2e53c78b274a617f27941852d05b15891bbd13a5a8ca"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/portraits.ts",
+      "bytes": 12965,
+      "sha256": "d07b019edb1cb7513713081e035dbce5f7a9f092199d057efbbc9e9fb1e284d7"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/props.ts",
+      "bytes": 7600,
+      "sha256": "51813b676cc26d515cdad8e4bea879ce9f6a1851877621de91e886af83e9f82d"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/runtime.ts",
+      "bytes": 15522,
+      "sha256": "167cbf9c663fb3cf2c75999d30a055ab4720bd485011d37bc5773aa1e59d3649"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/scenes.ts",
+      "bytes": 5100,
+      "sha256": "d685b124bb5d61c09bfceb51462c3960350ca310bfa5b548b37e5c6a0638d675"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/shownScene.ts",
+      "bytes": 940,
+      "sha256": "45620602ae8ecdbcb82a4162e495683aa4a47fe9a5e800a0a1a35d4eb8db1e05"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/stage.ts",
+      "bytes": 4834,
+      "sha256": "ea852acb2265acf3e59e1db1373dd6ee996192d4107295e353fe6191f79a0096"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/tricks.ts",
+      "bytes": 5572,
+      "sha256": "3ffcc58a336a8cc0ea400521934920c1afcbc6653c0ca2773853ddf7b4974a92"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tune/tuning.ts",
+      "bytes": 2759,
+      "sha256": "c16cec64d1c65d23bd1302f30074f812705e8b9d63d9bd0e09ecb49b405dc0dd"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/tuningDefinition.ts",
+      "bytes": 8541,
+      "sha256": "b97676d551d0086a573952f0af3c1493ece230806566299eb8256c91fa0c743f"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/visualizerSeedHash.ts",
+      "bytes": 2217,
+      "sha256": "c0979fdcaf18506f780f6ac8f0deb92942d19ae2f34892d1b3499210b1545bdc"
+    },
+    {
+      "path": "vendor/folia-084/src/components/visualizer/wordColoring.ts",
+      "bytes": 7691,
+      "sha256": "8264e518c1278a63759f9ebd7a6e172da4fd908de1aaaa0510c1031cc12415e9"
+    },
+    {
+      "path": "vendor/folia-084/src/services/baseThemes.ts",
+      "bytes": 1146,
+      "sha256": "405e1534b68d25d61bda6936a47e98581b369bfafc74d60a627fdc3a7e168e72"
+    },
+    {
+      "path": "vendor/folia-084/src/services/beatFx/beatEffects.ts",
+      "bytes": 5811,
+      "sha256": "f08e4b741ddfee2a2b091e53c37c693968522f305ae2cc94dc8799be399ab9cf"
+    },
+    {
+      "path": "vendor/folia-084/src/services/beatFx/beatFxLive.ts",
+      "bytes": 11874,
+      "sha256": "9be680d9d666abeb86a2bce5e5c8ba0151bc883fcb606b722203c7fbeeeeeba2"
+    },
+    {
+      "path": "vendor/folia-084/src/services/beatFx/clock.ts",
+      "bytes": 9174,
+      "sha256": "606c1dd7c0072dfd5bb2fcc9f01b12f10958a5199ad9a01a674b45332ed18e4f"
+    },
+    {
+      "path": "vendor/folia-084/src/services/lucideIconResolver.ts",
+      "bytes": 9011,
+      "sha256": "675321425d26d367639eac5ec777b99819d953af550acbb95c10a25b8a6926b3"
+    },
+    {
+      "path": "vendor/folia-084/src/stores/motionSignals.ts",
+      "bytes": 3782,
+      "sha256": "d51daf1b345401fb799fb5be33238cbe70d563582387c9764f6f2e35aa47fd42"
+    },
+    {
+      "path": "vendor/folia-084/src/types.ts",
+      "bytes": 59582,
+      "sha256": "f75ed03acf8870acb529f45895c8014da040e9f90bf9161e52391cc9f968da31"
+    },
+    {
+      "path": "vendor/folia-084/src/types/appPlayback.ts",
+      "bytes": 6027,
+      "sha256": "293596a7b0c4b264006cfd02679c273c7710364d8d68867a24763d25d57f2eeb"
+    },
+    {
+      "path": "vendor/folia-084/src/types/foliaPlaylist.ts",
+      "bytes": 6730,
+      "sha256": "4e98d8e79c8ff65c6420bff0281aa2e48343726d7c6450c213e8fe516844c23d"
+    },
+    {
+      "path": "vendor/folia-084/src/types/gridCommandSurface.ts",
+      "bytes": 2365,
+      "sha256": "881224144fa176fa84a32c101622f30b0ebeb951fcf9aca20d88c93d234671e4"
+    },
+    {
+      "path": "vendor/folia-084/src/types/hifi.ts",
+      "bytes": 15528,
+      "sha256": "8b10e8723422531181eddaeefc651a0125060933514339a508a24fb9f20c8640"
+    },
+    {
+      "path": "vendor/folia-084/src/types/localCover.ts",
+      "bytes": 559,
+      "sha256": "ab0ef681c41212b5027e3657d01347c76304e80c760bcf734187debe0b84f751"
+    },
+    {
+      "path": "vendor/folia-084/src/types/localLibrary.ts",
+      "bytes": 4850,
+      "sha256": "72e6431313a648726edab550813ed42fa8ac8e001c7b5946b2613397b99d82d0"
+    },
+    {
+      "path": "vendor/folia-084/src/types/localLibraryWatch.ts",
+      "bytes": 2260,
+      "sha256": "f39dc63c494fabcc4cc6700613dfefeaebfb6652d68ec5582aaaccde780f5ec8"
+    },
+    {
+      "path": "vendor/folia-084/src/types/loginFailure.ts",
+      "bytes": 1720,
+      "sha256": "2a8558a9f0da41288859a284e6fa472bd340c31083d853f104a890e87d74fd31"
+    },
+    {
+      "path": "vendor/folia-084/src/types/lyricApi.ts",
+      "bytes": 248,
+      "sha256": "d6baf481550bf71b7dbd2a405360e58b8185bdd4bfad8325de271b669e776274"
+    },
+    {
+      "path": "vendor/folia-084/src/types/lyricSegmentation.ts",
+      "bytes": 1030,
+      "sha256": "f59943036a2a6b5f9802ac43e3170c9aa1f8ca82da4b8cddac0fd661a04543d3"
+    },
+    {
+      "path": "vendor/folia-084/src/types/navidrome.ts",
+      "bytes": 9267,
+      "sha256": "e69e03ef8eb651d30cb012555d6ea37092ae68fb3ced2c4672c52bd232fc01c3"
+    },
+    {
+      "path": "vendor/folia-084/src/types/obsBrowserSource.ts",
+      "bytes": 5284,
+      "sha256": "0fe0f0ece670a0ff804d0e92545b08f96712ffc05e3933738e1ef1cbf5d94e22"
+    },
+    {
+      "path": "vendor/folia-084/src/types/onlineMusic.ts",
+      "bytes": 65238,
+      "sha256": "fa74838e3d51fa42b8ca08056debfd60331d40f2074f75a19ddf0c4dd45ed912"
+    },
+    {
+      "path": "vendor/folia-084/src/types/personalFm.ts",
+      "bytes": 1615,
+      "sha256": "4549f92bf5b669a0ad6cedac1993117adf9ef73fdd548bbc4826a6902db9ce35"
+    },
+    {
+      "path": "vendor/folia-084/src/types/playbackRecovery.ts",
+      "bytes": 1437,
+      "sha256": "cb486bb12a56c3020abe9971b257b471c97901fe0ed1eb50688e0a620b82b746"
+    },
+    {
+      "path": "vendor/folia-084/src/types/playerCap.ts",
+      "bytes": 5273,
+      "sha256": "bad5fd6a555b14089f39911e1f4d19dd87eed724a30f596c84db6014668577b7"
+    },
+    {
+      "path": "vendor/folia-084/src/types/playerControlSlots.ts",
+      "bytes": 6342,
+      "sha256": "72ed933034c09bfef4caadf87bf58a5b782100ece488117c3e4f1d360c27f620"
+    },
+    {
+      "path": "vendor/folia-084/src/types/ponder.ts",
+      "bytes": 22341,
+      "sha256": "7ed57cfa3e1fe865f6d948dd1df9577384738d326e0d997e2c79a6d6dd052025"
+    },
+    {
+      "path": "vendor/folia-084/src/types/remoteControl.ts",
+      "bytes": 7036,
+      "sha256": "5bc6ca0f86ffeab3915cc60c295685b946b429929bbaeea9378eb868410531ef"
+    },
+    {
+      "path": "vendor/folia-084/src/types/sceneIds.ts",
+      "bytes": 2793,
+      "sha256": "4664697e0b284a97667d2c8389289576e2b5afb6cd5f382261dec4cc8997b1c5"
+    },
+    {
+      "path": "vendor/folia-084/src/types/videoExport.ts",
+      "bytes": 6094,
+      "sha256": "c1cb0c6967d0382f6c1a4cc36a98baa65567179caba5f33af0bce48c8dcca46c"
+    },
+    {
+      "path": "vendor/folia-084/src/types/visualizerModes.ts",
+      "bytes": 3364,
+      "sha256": "239850fc8e2400b288235cccfe626412aea5e3964a43d48bf2273328a89bc8f1"
+    },
+    {
+      "path": "vendor/folia-084/src/types/webLyricSource.ts",
+      "bytes": 1646,
+      "sha256": "614b61483d5943f68449eb454d081936e609355d9b013d014bd2f2693443e031"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/appSurface.ts",
+      "bytes": 1207,
+      "sha256": "b4b637b729a1badaa9065b1de00d7c59b96e4bdecf312aad127e29a0b90ddcd8"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/colorMix.ts",
+      "bytes": 4527,
+      "sha256": "5e3b4696fec3d151522b7439e98c59f9ed296cd464e9c5b7d1b403c3b265dd31"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/fontStacks.ts",
+      "bytes": 4801,
+      "sha256": "2f7e3f0a97e73fdc57e9a76a14f06a2cf94648737ae4b14670b00ff1282c702f"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/lyricRenderQuality.ts",
+      "bytes": 4258,
+      "sha256": "e294ced40dcff02fc3b0173747b6342cc04b3f9b82bb5a9b35d4595b82811c10"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/lyrics/alternateText.ts",
+      "bytes": 3796,
+      "sha256": "9eb306681021f599c6e010b4b07d8507b67adfae44ec4a6d1b6e6382b97c498f"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/lyrics/graphemeTiming.ts",
+      "bytes": 4688,
+      "sha256": "76ca4929c7658486a793545114c249b5c7178d4ac6fa905a2d06b066576ede35"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/lyrics/renderHints.ts",
+      "bytes": 7827,
+      "sha256": "aca7b0f65815f24ecb3332a0215f3b5dfd80c8448f602c1c5bf8df650d855006"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/lyrics/wordSegmentation.ts",
+      "bytes": 6720,
+      "sha256": "2cad89ab8c89d27e030d1af7745c7b08d6ce6982cec703d75eedaa8c0036fc76"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/oklab.ts",
+      "bytes": 3883,
+      "sha256": "48f371d77578f33c886756d0c3f0d69fb8bc64901579ebca98ff3dd0fc938bc5"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/playerBottomBarLayout.ts",
+      "bytes": 6156,
+      "sha256": "43e28ff32d75777ff9a0c8de2fa48c0902f83bc2c58fe727445440ccd21e3263"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/textMeasureCache.ts",
+      "bytes": 1748,
+      "sha256": "86ac04c59869322d760dfa8181ada8688e30efc34f6725b2fc788b1e7d348ee5"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/themeColorMath.ts",
+      "bytes": 7935,
+      "sha256": "68cfecb260bfcea91e1fea0e48a4b099838fe35a9509fe8747bb84a88ddc0f8a"
+    },
+    {
+      "path": "vendor/folia-084/src/utils/whenIdle.ts",
+      "bytes": 617,
+      "sha256": "599a9ec1f15bfc06ba38e5a2cb11d433746df3fce31585795430b702ef5b4468"
+    },
+    {
+      "path": "vendor/folia-084/stage.css",
+      "bytes": 407,
+      "sha256": "aef2f279c55a51e76d847802708a377b13b39ff7c0f01704c97cc1aaead45de0"
+    },
+    {
+      "path": "vendor/folia-084/stage.jsx",
+      "bytes": 5077,
+      "sha256": "28da12a45e94a2988ffc7934bd2c43bbb60e3c5085768a9e961e728a2105e535"
+    },
+    {
+      "path": "vendor/folia-084/timeline.mjs",
+      "bytes": 1204,
+      "sha256": "1157c5929935db454cd1aca67693369aeaaa7195519cae1c140a781cf30a2884"
+    },
+    {
+      "path": "vendor/folia-084/tsconfig.json",
+      "bytes": 1066,
+      "sha256": "b887afe5b8cc2321bff3e74112d164b878d67fa51efd7c1eb954da15d91bff35"
+    },
+    {
       "path": "vendor/folia/.all-contributorsrc",
       "bytes": 11936,
       "sha256": "a3442af95a4def742500a4506a5648ecb6523312e970fde32ad04a44db951944"
@@ -5333,13 +6647,13 @@
     },
     {
       "path": "vendor/folia/LOCAL_AUDITION.md",
-      "bytes": 2949,
-      "sha256": "1d4c2d2aed25b0869d9df12a3a42ee7ebc2d1d394c350489b14e5d7ddc4eea1b"
+      "bytes": 2940,
+      "sha256": "e848da4912e12ccd41447e48d7acec515a0d588fd291a69060e894a46af724f2"
     },
     {
       "path": "vendor/folia/MIDORI_MODIFICATIONS.md",
-      "bytes": 3350,
-      "sha256": "dce30815f434101d4f9c20c062b5be792297c7dd5e7c49bd34906e0db79ee123"
+      "bytes": 4129,
+      "sha256": "0936d86fc5ec17dd694482f547d9e38e118af190cff3e848ac6236e557bd3370"
     },
     {
       "path": "vendor/folia/README.md",
@@ -5853,13 +7167,13 @@
     },
     {
       "path": "vendor/folia/scripts/package-source-distribution.py",
-      "bytes": 4028,
-      "sha256": "99dc2ad0dbcbc49e0b279db2fd31a7ff73c34a9eb8ec704bb7973e8a5d48f27d"
+      "bytes": 4386,
+      "sha256": "2b8ccbd998925abb38ce9fa73170cacf058cea91a10070aa2c177e427a2c8d00"
     },
     {
       "path": "vendor/folia/scripts/verify-source-distribution.py",
-      "bytes": 2722,
-      "sha256": "27d3514d1671397d4d6ceb4f6c19648a33b85a5fdff3ab65c1e2f4d9f5959177"
+      "bytes": 2746,
+      "sha256": "40a45df32107ebdae2f6c8831fa34a0312bcbc0a3c281451da14c016b034df61"
     },
     {
       "path": "vendor/folia/shared/realecoReleaseMetadata.cjs",
@@ -6273,8 +7587,8 @@
     },
     {
       "path": "vendor/folia/src/components/command-palette/commandRegistry.ts",
-      "bytes": 44578,
-      "sha256": "6733a56ce93cfd9d491c7a3d10c60001d72340a49bb28c6e8fa6267b04d4b6e3"
+      "bytes": 44275,
+      "sha256": "0e0422fbeaa2d0191da0ce91fb9a2f28aa2589b7c70302bec86a5ac83537e378"
     },
     {
       "path": "vendor/folia/src/components/command-palette/commandText.ts",
@@ -7133,8 +8447,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/colorMix.ts",
-      "bytes": 3757,
-      "sha256": "31bb63a2c52ab9001b0c3b02d85472caa8c81d25d0b32ce07368ed070f7bac5f"
+      "bytes": 4287,
+      "sha256": "fbb4d5f95b3264efbbabb790418109a1423df9a89c325d17328cedecd9594798"
     },
     {
       "path": "vendor/folia/src/components/visualizer/definition.ts",
@@ -7333,8 +8647,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/monet/monetLyricsModel.ts",
-      "bytes": 16592,
-      "sha256": "110f035731bc1b835fc2c39b67b1a6533eed5f58b92fe5b76f414b59ee608864"
+      "bytes": 17840,
+      "sha256": "58efb4fe7bf4effb56c3aad07dca60c8b0078e17e98607a4637cbb444ac0b493"
     },
     {
       "path": "vendor/folia/src/components/visualizer/monet/monetPortraitCrossfade.ts",
@@ -7438,8 +8752,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/registry.tsx",
-      "bytes": 2504,
-      "sha256": "3ade322aadd9b973e5d8fdd22f74a27decee54639d5707db0e36ba32c2e12af2"
+      "bytes": 2567,
+      "sha256": "08e35c38d50108f572ac74621cff923fdc71355187b0b9f1804a9d58b78ad0d2"
     },
     {
       "path": "vendor/folia/src/components/visualizer/runtime.ts",
@@ -7473,8 +8787,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/createSonnetPixiRuntime.ts",
-      "bytes": 33922,
-      "sha256": "6f314e04414bddabc20bff50351a9e5642b4e107322e2234ad889dcef7919fd3"
+      "bytes": 34009,
+      "sha256": "e159bf2e79689f90da27b9bf5bd1efe4b037097cebd1c8b1637b54a09930ea29"
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/entry.tsx",
@@ -7508,8 +8822,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetGlitchFilter.ts",
-      "bytes": 3213,
-      "sha256": "f379bd32c0a184a509e963333c5e1ca191d367b56d03d15a832cdbb660d9a679"
+      "bytes": 3274,
+      "sha256": "767d7b9121e079044b77fa636e899f2809f314db27da146ced6ebdd21a110326"
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetGlyphLayout.ts",
@@ -7573,8 +8887,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetSceneBuilder.ts",
-      "bytes": 14867,
-      "sha256": "da7c2f51266ad3e6969280965759b2ec52bcf221f3c285c0e97d81567550933c"
+      "bytes": 15682,
+      "sha256": "1e9ba094ec5a8f95e6b20b6253ed49b56fbf8eb4c2d2ff77399d32ba84e40b7e"
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetSemantic.ts",
@@ -7638,8 +8952,8 @@
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetTextViewBuilder.ts",
-      "bytes": 14984,
-      "sha256": "58b487c851c36fa253c2d93be214201ded6394c08d5411c7a78948bd04a052fa"
+      "bytes": 15408,
+      "sha256": "12834d5f4de08922449c5b12fdd8c33a962c21bd8445b5680c6bd3ab2ad32267"
     },
     {
       "path": "vendor/folia/src/components/visualizer/sonnet/sonnetTexturePool.ts",
@@ -8128,8 +9442,8 @@
     },
     {
       "path": "vendor/folia/src/index.tsx",
-      "bytes": 2033,
-      "sha256": "879090bef7e8e0538325b412404b4d5dc8e41482c2ef745ac7a57957a9277c46"
+      "bytes": 2013,
+      "sha256": "c2b8c968240af2eff691f27473b48f241da3468c2103e083659d27d34b2e0dbf"
     },
     {
       "path": "vendor/folia/src/services/appDatabase.ts",
@@ -8763,8 +10077,8 @@
     },
     {
       "path": "vendor/folia/src/utils/lyrics/cjkSemanticLayout.ts",
-      "bytes": 10876,
-      "sha256": "a782d49ca7c83dca3238d65146539e90320a8cfe9bcf370daa4da8fd55e7ad2c"
+      "bytes": 13602,
+      "sha256": "5125327ecc031920d7df1fad6c933b74ff06a6ff2aadd25c1d97bbd2c341d60e"
     },
     {
       "path": "vendor/folia/src/utils/lyrics/duration.ts",
@@ -8775,6 +10089,11 @@
       "path": "vendor/folia/src/utils/lyrics/embeddedLrcNormalization.ts",
       "bytes": 3528,
       "sha256": "4bf71c58e3388311183cc96fb8e507b38c382e19d00546dd524a5310ea7efbbd"
+    },
+    {
+      "path": "vendor/folia/src/utils/lyrics/estimatedLineTiming.ts",
+      "bytes": 2466,
+      "sha256": "231696f1448e7ff15f02af1f4163801e1b4ad2f5f5acf6e0263427101855f2d0"
     },
     {
       "path": "vendor/folia/src/utils/lyrics/filtering.ts",
@@ -8838,8 +10157,8 @@
     },
     {
       "path": "vendor/folia/src/utils/lyrics/parserCore.ts",
-      "bytes": 34976,
-      "sha256": "b36b6f6c99fa5dd3a04b63dc0a4b576deac1b5b4e6e93ec7d26655d2397a6df7"
+      "bytes": 33015,
+      "sha256": "055f7ea9333583c40e447d1eabb645b17b5ecb1ecf11ca51773330637a3415c4"
     },
     {
       "path": "vendor/folia/src/utils/lyrics/providers/amllDbProvider.ts",
@@ -9463,8 +10782,8 @@
     },
     {
       "path": "vendor/folia/test/unit/lyrics/cjkSemanticLayout.test.ts",
-      "bytes": 8784,
-      "sha256": "49770dbbde84b0b618cc3245253d812f7ed6d09f3dbc69b361d6e1aef2b6302a"
+      "bytes": 10155,
+      "sha256": "0193c5841d53edf83a5e46dc3e6d8a6164fd40fcdf0fada23761da1c414145f4"
     },
     {
       "path": "vendor/folia/test/unit/lyrics/createLyricsSetter.test.ts",
@@ -10097,6 +11416,11 @@
       "sha256": "7db8e89cf2dc29f3fc5d9f41475477150469b901d04c8743d8018406b100f5f2"
     },
     {
+      "path": "vendor/folia/test/unit/visualizer/lyricGlow.test.ts",
+      "bytes": 5190,
+      "sha256": "7109fa90dc5857d1d24a3b21efee58d10092c5814f87448a074f2978c41a18dc"
+    },
+    {
       "path": "vendor/folia/test/unit/visualizer/monetEmbedLayout.test.ts",
       "bytes": 2512,
       "sha256": "1c6164905fee7ecace3dece4b1afd52cb42bcdddfcc7f00f89065820832e58ac"
@@ -10108,8 +11432,8 @@
     },
     {
       "path": "vendor/folia/test/unit/visualizer/monetSettings.test.ts",
-      "bytes": 27568,
-      "sha256": "05e484b4a6e5aceea1db435c05c4d8cc22e25f3c6a1d1b1aac0973972fb4b26e"
+      "bytes": 31907,
+      "sha256": "8d59adc19363cb87d16a6efdf06bba633dc9bae61083732109b032ba41066e61"
     },
     {
       "path": "vendor/folia/test/unit/visualizer/pendoloClockworkBounds.test.ts",
@@ -10138,8 +11462,8 @@
     },
     {
       "path": "vendor/folia/test/unit/visualizer/registry.test.ts",
-      "bytes": 1652,
-      "sha256": "f3ff9cd7a91ede3f9d09b48f7107900ddbd1d2d579e42b3674945106d1a064af"
+      "bytes": 1722,
+      "sha256": "a4a3bc2587e374144f2b1fef133ab6cd5d0a2404b9fe5b5bcba1c67bc68d8e08"
     },
     {
       "path": "vendor/folia/test/unit/visualizer/songHandover.test.ts",
@@ -10203,8 +11527,8 @@
     },
     {
       "path": "vendor/folia/test/unit/visualizer/sonnetRuntimeBackport.test.ts",
-      "bytes": 4876,
-      "sha256": "cadae2556ac03bdeb5f43e8e0b1ef40c5211dee2d3e00121e217b01470c31676"
+      "bytes": 6097,
+      "sha256": "132fdeb7ea7f657ece04762575bdf27e1a20300b5f4c3c471cba7e9de4fb0b61"
     },
     {
       "path": "vendor/folia/test/unit/visualizer/sonnetSceneBackground.test.ts",
@@ -10379,34 +11703,34 @@
       "sha256": "ca40578a45bffae13a9f40b1c60c2b3c9363cc0b23994a7e130684980acde743"
     },
     {
-      "path": "lyrics-stage/folia/assets/BitmapFont-DEmDdRTc.js",
-      "bytes": 33801,
-      "sha256": "d6ded93167d97739a330840fca6409c2b0f50ceda2a6eac13b9112a917127e45"
+      "path": "lyrics-stage/folia/assets/BitmapFont-Bjuae5wG.js",
+      "bytes": 33806,
+      "sha256": "981d336ba17b6a6ecf0d017f873eae6d42cb59e8f51e31a12aa68ebca3f379ea"
     },
     {
-      "path": "lyrics-stage/folia/assets/BufferResource-CvsqJ45N.js",
+      "path": "lyrics-stage/folia/assets/BufferResource-DUhdyAi0.js",
       "bytes": 10595,
-      "sha256": "8176cd2722d6630ed56f4aed17f63e3267c91352207fda0c46c36473628848a6"
+      "sha256": "26324c792802f3db581fa4d7c1e49050f68bca98392475397551e571f3d29b64"
     },
     {
-      "path": "lyrics-stage/folia/assets/Cache-heybR9ar.js",
+      "path": "lyrics-stage/folia/assets/Cache-CiRh2OWA.js",
       "bytes": 1098,
-      "sha256": "46acc572c09b8bfddf8acece7e3fc0bcf0752f2fafc829ac68cea00ddc10ddca"
+      "sha256": "52a47d7e45e44595dca4b6ec48c2521010dd8954dd6dd4b52eee944e4c4dfbeb"
     },
     {
-      "path": "lyrics-stage/folia/assets/CanvasPool-oGOHb8Yt.js",
+      "path": "lyrics-stage/folia/assets/CanvasPool-Z1PNDzeM.js",
       "bytes": 801,
-      "sha256": "a96551f62827ae1cff89438e5cd6b12551ba5d16416cf1412e969964b93941a9"
+      "sha256": "0bbd2e7a846cdf359417d327f0c97bde556e35141161e41fb152b5c80dd45e65"
     },
     {
-      "path": "lyrics-stage/folia/assets/CanvasRenderer-8AvVWwrl.js",
+      "path": "lyrics-stage/folia/assets/CanvasRenderer-83V-5ovx.js",
       "bytes": 26770,
-      "sha256": "1caa723c3fbc2cf6133e51d128697c924e47d43c4ef453df0e052c797bbfe6f8"
+      "sha256": "50f718baf105727211ef2a8ccf729039dbbeae4ac9f1e0a55e604d53f454c3fc"
     },
     {
-      "path": "lyrics-stage/folia/assets/CanvasSource-C9hpFl-y.js",
-      "bytes": 36521,
-      "sha256": "908c278b76f7bd1e457f3383df077a40bf29b407721f3b6dc5c9cd67810b244f"
+      "path": "lyrics-stage/folia/assets/CanvasSource-DNxT-ztT.js",
+      "bytes": 36517,
+      "sha256": "d78e40097d0afb561f00a1ab9b297b6f660958bd2c0e0f87aa31bcb7cfe39ff2"
     },
     {
       "path": "lyrics-stage/folia/assets/DsdiffParser-DBY6ubHr.js",
@@ -10424,19 +11748,19 @@
       "sha256": "e7eb7f2049f8c03619c69340625447e0a250082c69e496532c0cb2347b76841a"
     },
     {
-      "path": "lyrics-stage/folia/assets/FederatedEventTarget-BCGuxfKu.js",
+      "path": "lyrics-stage/folia/assets/FederatedEventTarget-BcGsH6IL.js",
       "bytes": 42629,
-      "sha256": "1d794f5caa13cd77f32598219c48511e55a1362b4fcace22f192923d75c10081"
+      "sha256": "a773b4eeed76507b36223b566ebd0301c51db6a55d4f04c6e5b753d5a38fa1b0"
     },
     {
-      "path": "lyrics-stage/folia/assets/Filter-DoJaSZh7.js",
-      "bytes": 2367,
-      "sha256": "a8e46c934db9aa1014b618012508799a60fb3c7294c06fad83039bf9270a86e7"
+      "path": "lyrics-stage/folia/assets/Filter-BTwOyX9Y.js",
+      "bytes": 2372,
+      "sha256": "1832039a9b1156a4754ea974a27fae1d76c01a5634dce167793019e4555d5eb0"
     },
     {
-      "path": "lyrics-stage/folia/assets/FilterSystem-7CzFa8nU.js",
-      "bytes": 39524,
-      "sha256": "4aa822cae7141eccfb22b5f0c74d264a37ccd9442315ac202c05f78868f84caf"
+      "path": "lyrics-stage/folia/assets/FilterSystem-aydZF3F8.js",
+      "bytes": 39529,
+      "sha256": "97e22cd248da34a9bd58c3a0026493b659b915096ab00c1da94e95c45f31c800"
     },
     {
       "path": "lyrics-stage/folia/assets/FlacParser-DwhlxhP4.js",
@@ -10444,19 +11768,19 @@
       "sha256": "3889d3720bb37692e08055b7cb47046a641eae696c102aff45e98410594a5e90"
     },
     {
-      "path": "lyrics-stage/folia/assets/GCManagedHash-C9U_lGNG.js",
+      "path": "lyrics-stage/folia/assets/GCManagedHash-CvrBFcof.js",
       "bytes": 19776,
-      "sha256": "1812f5abb15dedd38745df19ed561f43514bfbc6b0b4826240f2056d776dee8d"
+      "sha256": "1de0a0d3ac180a99233ae6f62f4e2dd411b22045eee6037ed41f69b9fea8d9a3"
     },
     {
-      "path": "lyrics-stage/folia/assets/Geometry-By3rQItY.js",
+      "path": "lyrics-stage/folia/assets/Geometry-BcibPc_N.js",
       "bytes": 24132,
-      "sha256": "415029f08c0b91c6d7ab6ae2954a1228b4d02fa8c5396fad52f7a6030f6e7781"
+      "sha256": "74b25b3d5852c9164d3704d724e6bddbe93af606b74aa90a2716ede6f3cf5dce"
     },
     {
-      "path": "lyrics-stage/folia/assets/GraphicsContext-VX2Ij-xh.js",
+      "path": "lyrics-stage/folia/assets/GraphicsContext-D63uYTfV.js",
       "bytes": 61607,
-      "sha256": "6de07eb5fce4778ff8f195ef82fc155b5b033f4984349436599affc0e54d6d6f"
+      "sha256": "de978f6a962c11edc3bc7d1829a2c0ab54af25db6db453c6e32fad0b0f442869"
     },
     {
       "path": "lyrics-stage/folia/assets/ID3v2Parser-D8rhUlm5.js",
@@ -10489,24 +11813,24 @@
       "sha256": "464f4f76f8608035e7411e6535d1de7c88d176cc8d7ac66264ecfa9415a2dd16"
     },
     {
-      "path": "lyrics-stage/folia/assets/RenderTargetSystem-BuLBoxHl.js",
-      "bytes": 52413,
-      "sha256": "d6cf964138cc2f0cf3e43dd12e9ceb64639c2027003bef7c7292ac5e0466a2a2"
+      "path": "lyrics-stage/folia/assets/RenderTargetSystem-C_oFzCbA.js",
+      "bytes": 52425,
+      "sha256": "59d151c09a04b4c633c0320c40bf56af0ad4c4b5a2545151de0c4e533f02b9d5"
     },
     {
-      "path": "lyrics-stage/folia/assets/Shader-DwRVIl2v.js",
-      "bytes": 38627,
-      "sha256": "fb9531141a73e577d21b533a9aa69d60447ed06ec5911f761c0e06d39d4a9b8b"
+      "path": "lyrics-stage/folia/assets/Shader-CX50f7cN.js",
+      "bytes": 38631,
+      "sha256": "a57a3699bc9f8a00386aaeefdb5c730ecfffc6e31152af84aca1cc0181f98908"
     },
     {
-      "path": "lyrics-stage/folia/assets/VisualizerTempera-CjdnTnIB.js",
-      "bytes": 7601,
-      "sha256": "45447ab976bc2f1b92b8b8ec84ff8dc3afde9ea12be862f5c38d92d1e72f7800"
+      "path": "lyrics-stage/folia/assets/VisualizerTempera-Bu5fFX87.js",
+      "bytes": 7569,
+      "sha256": "3c2e1a09990f19bba5d65488ed9d516cce46f3a210bdbf021ae0c39f62de2082"
     },
     {
-      "path": "lyrics-stage/folia/assets/VividLightBlend-Cehs5wmC.js",
+      "path": "lyrics-stage/folia/assets/VividLightBlend-CJLwWfAv.js",
       "bytes": 37440,
-      "sha256": "4280e701041014fa9446b75d717811c6af150884ca8be0ded107a55e7b6687b1"
+      "sha256": "cb194e44e1e9b66f7ea9d091df3587446cf6095aa0a63f2970f5c5cc47b50c0f"
     },
     {
       "path": "lyrics-stage/folia/assets/WavPackParser-DIVeYcjp.js",
@@ -10519,14 +11843,14 @@
       "sha256": "3f13213a1526879dfac246825a61d0c02b666b26e3e169d02e8b0295e01c5cb9"
     },
     {
-      "path": "lyrics-stage/folia/assets/WebGLRenderer-T5g2Q_3z.js",
+      "path": "lyrics-stage/folia/assets/WebGLRenderer-BhWbtxEq.js",
       "bytes": 68804,
-      "sha256": "009a36581437d2a6cb4381409074a9c092a0cc8333554089943b6fdc7d4c3620"
+      "sha256": "4ff95ce1b451e242f2930542b74bef9a2b01fb0828d7372e60b7b45653cc334b"
     },
     {
-      "path": "lyrics-stage/folia/assets/WebGPURenderer-CE9qTPAW.js",
-      "bytes": 38851,
-      "sha256": "951859688eaaad65068ffdcb91d67e5aa4efeee5a197abebb29f7c6132776c2d"
+      "path": "lyrics-stage/folia/assets/WebGPURenderer-CU_zVbkW.js",
+      "bytes": 38846,
+      "sha256": "3546ada51861561136e8e0b9311f81a0db921128bc77d4d7dd915381bf5a13ad"
     },
     {
       "path": "lyrics-stage/folia/assets/avatar-midori-C0CTORYp.png",
@@ -10614,34 +11938,34 @@
       "sha256": "4b69364b216cd650ba242cb2a0cfbc88c14b8a5009f1b24fb7fd38651699e565"
     },
     {
-      "path": "lyrics-stage/folia/assets/bootstrap-DzEXSo6d.js",
-      "bytes": 1301437,
-      "sha256": "5494040dfc0097f0011ebb6d8eb004c2e89eb36317942fda15f96c0bde52fe4d"
+      "path": "lyrics-stage/folia/assets/bootstrap-4sS3E9SK.js",
+      "bytes": 1307918,
+      "sha256": "52965302931cc4916a69fdbd50f15ddff4307fb9766f1f307969c04a5da0f3d2"
     },
     {
-      "path": "lyrics-stage/folia/assets/browserAll-CHDPQA-0.js",
+      "path": "lyrics-stage/folia/assets/browserAll-DDKtvOoD.js",
       "bytes": 286,
-      "sha256": "3daafed350ba74379dbc51ecacb767c40c8ee4b6e17bc17f072b3745d2916789"
+      "sha256": "d38d0440fe1eab35211b8dca4ca8bf9b0500cc5fa6bb731dc7659dadc8025ef5"
     },
     {
-      "path": "lyrics-stage/folia/assets/canvasUtils-BwEugc1L.js",
+      "path": "lyrics-stage/folia/assets/canvasUtils-zi3QtfZV.js",
       "bytes": 6054,
-      "sha256": "191088c1dee414b533d651b8171ab49b88f334e3c49bed4b2c738b69bf8e44be"
+      "sha256": "7e638eb0670266151c47537c77952604ad4d393b0565bc9961cc0fd1abfb8f7b"
     },
     {
-      "path": "lyrics-stage/folia/assets/colorMix-BxoitSzb.js",
-      "bytes": 1397,
-      "sha256": "b5e25f1ccf03e1bacf733d588b052868429e6084b4a822848366b3beeb6ef789"
+      "path": "lyrics-stage/folia/assets/colorMix-CyF8Qldy.js",
+      "bytes": 4847,
+      "sha256": "4d7ce59e30ec34201b9d18e95394abc876e1b3efa54f31f34e47132eaff1b43c"
     },
     {
-      "path": "lyrics-stage/folia/assets/createSonnetPixiRuntime-z4codi4B.js",
-      "bytes": 248347,
-      "sha256": "1a5a033d6d53d37e81c60514b82c6999ccd764a4a360983c237a37ca9e845736"
+      "path": "lyrics-stage/folia/assets/createSonnetPixiRuntime-BZsU2AX-.js",
+      "bytes": 248714,
+      "sha256": "6601122e9edcb1ddd5a850245b43353fccbfb70f1c9dcbd6f8bdbc68223c42d7"
     },
     {
-      "path": "lyrics-stage/folia/assets/createTemperaPixiRuntime-C1WY6UPA.js",
-      "bytes": 96628,
-      "sha256": "dda60ad2bf37ee40d4dc42b1427cd5399151cd94ce78c0cbad2269ed49aa4845"
+      "path": "lyrics-stage/folia/assets/createTemperaPixiRuntime-Bw67AjAi.js",
+      "bytes": 96595,
+      "sha256": "6192e8b93348eece4419cbc8b167b85fe1d9e2f9bc090781da600626e512a6a5"
     },
     {
       "path": "lyrics-stage/folia/assets/db-BADYmOgt.js",
@@ -10649,14 +11973,9 @@
       "sha256": "d817b16804800c081ace8b64d9e22db30d8fbb5561d206517b86b48c8dfe3781"
     },
     {
-      "path": "lyrics-stage/folia/assets/fontStacks-xgH2DS46.js",
-      "bytes": 3390,
-      "sha256": "1b090c52475c653f935ea4dabffa3fd8cd0eefef5c907ae9b0a67d65d3d19f35"
-    },
-    {
-      "path": "lyrics-stage/folia/assets/getTextureBatchBindGroup-DfKenBHL.js",
+      "path": "lyrics-stage/folia/assets/getTextureBatchBindGroup-D_ptOZmr.js",
       "bytes": 340,
-      "sha256": "1816142d4ad87882a6bbd44e76380f7e4b05383023436e413789d182445a83dd"
+      "sha256": "820ca58e930a58c23b3a34fc906cc99fcb18ed62657932c9611228086fbb072b"
     },
     {
       "path": "lyrics-stage/folia/assets/happy1-Cv5XJc7k.png",
@@ -10669,29 +11988,29 @@
       "sha256": "cffe4a4fe5608706e2522de3b4cd8cc174357a9310493f107553794831312054"
     },
     {
-      "path": "lyrics-stage/folia/assets/init-Cch0KT-c.js",
+      "path": "lyrics-stage/folia/assets/init-CxXrLk5x.js",
       "bytes": 122,
-      "sha256": "4bf0b22e83eab6520d1b572ee88b7204cbf3117c83b5d59d713a06c3fe8a43c1"
+      "sha256": "676ca134696a35d63f40d909d64dc22ae4bc4e35a3a4badbcc5a251898274abd"
     },
     {
-      "path": "lyrics-stage/folia/assets/layout-CG048HXa.js",
-      "bytes": 42644,
-      "sha256": "8a851781beb20d55d9acce7767952c318fec77cabe6b884f795938728ebae594"
+      "path": "lyrics-stage/folia/assets/layout-BCuEAVMT.js",
+      "bytes": 42574,
+      "sha256": "5131cafcc8678cf9cdd18e2cb1b267c05220826f02ce0243550a41e83d546d17"
     },
     {
-      "path": "lyrics-stage/folia/assets/lib-DecAFkXN.js",
-      "bytes": 314042,
-      "sha256": "2ef6f5b0aa35d3dcf90783f52655e74c8233305e2c9048936a4073a4398ef107"
+      "path": "lyrics-stage/folia/assets/lib-DM2mLXcH.js",
+      "bytes": 314016,
+      "sha256": "b932423efde843ad3bdd6c57a568d83e0918265ddf041d021988e4d47726c7ce"
     },
     {
-      "path": "lyrics-stage/folia/assets/loadPixi-DluoRmON.js",
+      "path": "lyrics-stage/folia/assets/loadPixi-VDSpZZwm.js",
       "bytes": 7846,
-      "sha256": "9c0d090fa13717980583e810cfce4dbef54b2b612660abd84d3090e6b1b01338"
+      "sha256": "8b164b14bd97b24723588e848cf926bcee8e2efa1fcbc50de66e077247dd59e5"
     },
     {
-      "path": "lyrics-stage/folia/assets/localMusicService-_LhUaB2o.js",
-      "bytes": 2292761,
-      "sha256": "e1f111665815002bba110646a1ac2ff9f5f39d3343e2de57ba613a96d91165ba"
+      "path": "lyrics-stage/folia/assets/localMusicService-x1yT64qK.js",
+      "bytes": 2252865,
+      "sha256": "d15ca9f8934aa99350d6148cee8b3acbfedbde229648c68916fb137056cd8009"
     },
     {
       "path": "lyrics-stage/folia/assets/love1-DlyFBRdf.png",
@@ -10704,14 +12023,14 @@
       "sha256": "4874c442fe80d326002d9fd5ee31c41a9f4f176a767f8bc6f073f9229500b6d9"
     },
     {
-      "path": "lyrics-stage/folia/assets/lyricsParser.worker-Ci4MQqHD.js",
-      "bytes": 111483,
-      "sha256": "36bea6b7efa145b7e55b7fc38243211a10917d89fddb19a1d17abfe8b91c3472"
+      "path": "lyrics-stage/folia/assets/lyricsParser.worker-BTI33huA.js",
+      "bytes": 111636,
+      "sha256": "ca993b99a4e132ea3e732d928db515fd9b36900d326c2f22b13d042687f893b7"
     },
     {
-      "path": "lyrics-stage/folia/assets/main-DzdiBUDn.js",
-      "bytes": 31366,
-      "sha256": "e193fed38801deb12ccf796154963bb56bec2a08d2b10861044e4a4db6bb03cf"
+      "path": "lyrics-stage/folia/assets/main-C7EjxL4c.js",
+      "bytes": 31318,
+      "sha256": "f6649f13021ff5c6bfd048f52b17cb80d80faa9d5a88e7684158131a0cd1f825"
     },
     {
       "path": "lyrics-stage/folia/assets/md5-DkZVrNru.js",
@@ -10779,14 +12098,14 @@
       "sha256": "2933a5cb993b9bb013cb1eab28195b1f9dd0efc49b8c78c7924c863bf92dd340"
     },
     {
-      "path": "lyrics-stage/folia/assets/sonnetDebug-uUEwYK1d.js",
-      "bytes": 45870,
-      "sha256": "ef8d5d6264fd8ec69dd54ad7d1b7bcbbaaeea8a677a8e811708bd5757556e8fc"
+      "path": "lyrics-stage/folia/assets/sonnetDebug-Dh-jVebZ.js",
+      "bytes": 45863,
+      "sha256": "1e72cd00b4e564efaef94b4be153171fceae6dd1355d7ef37dd3644437167de1"
     },
     {
-      "path": "lyrics-stage/folia/assets/sonnetProgram-CSnPRTvV.js",
-      "bytes": 5608,
-      "sha256": "67561c1e404cc9decd5007f7343abc5d77a8207643b36f233b31b57abc249c7f"
+      "path": "lyrics-stage/folia/assets/sonnetProgram-DtWzUaEZ.js",
+      "bytes": 5606,
+      "sha256": "2b12851375b4cecfc7af0851bc26697ecff356910b8b42e55283e2ab8f116eaf"
     },
     {
       "path": "lyrics-stage/folia/assets/src-DhUw_J1F.css",
@@ -10819,9 +12138,9 @@
       "sha256": "f00e0d6cbf34b84383e8c208df843e2ffee61dc1fa539ad1d5967d6a5a051383"
     },
     {
-      "path": "lyrics-stage/folia/assets/temperaProgram-DLNYWiuL.js",
-      "bytes": 26872,
-      "sha256": "138c7c8b2e7d35eeafb8432ab22afc21f0a7e107373c8e0b5946eff093109096"
+      "path": "lyrics-stage/folia/assets/temperaProgram-DIrb-kiA.js",
+      "bytes": 26870,
+      "sha256": "f2167614565adae071fa8af76f91c04d9d364794ed46e64261dc99ddab934280"
     },
     {
       "path": "lyrics-stage/folia/assets/three-D6uJpCWg.js",
@@ -10844,19 +12163,19 @@
       "sha256": "73875a9d190f9a0b4799af650cdbc2f53103baa59c78adf03aedd57b26dc5346"
     },
     {
-      "path": "lyrics-stage/folia/assets/visualizerImageAsset-CRbuAac2.js",
-      "bytes": 276348,
-      "sha256": "49115f2c3af198b9a1c1516458d7132a524a6a872e69f2431d61b0830625154a"
+      "path": "lyrics-stage/folia/assets/visualizerImageAsset-DfygkuDp.js",
+      "bytes": 276310,
+      "sha256": "303f93a8c554a18ae593985382c6418c18021bcf8019ea837a18fbcadf32e146"
     },
     {
-      "path": "lyrics-stage/folia/assets/webworkerAll-DSI8cF8f.js",
+      "path": "lyrics-stage/folia/assets/webworkerAll-BhCsNJPQ.js",
       "bytes": 62,
-      "sha256": "5f74c386ceb1e50ea1aea8bb6a8fdb57f0121e3c08024c183cfb124130389c28"
+      "sha256": "3f7b65d1c99fdb5abf57dc08b0e48bf74d6ccd74da23521221ea88227f795e44"
     },
     {
-      "path": "lyrics-stage/folia/assets/wordColoring-BBDjeB1Z.js",
-      "bytes": 2116,
-      "sha256": "a8447caa301e1496750a2da634076499ea379c3b42cd2e45d4f8eaaf2776a155"
+      "path": "lyrics-stage/folia/assets/wordColoring-D97whZ6u.js",
+      "bytes": 2083,
+      "sha256": "9386103ef50ddd487461fe32cadb2830a8f1ff34ff03ee111541d1db314b17f8"
     },
     {
       "path": "lyrics-stage/folia/icon.svg",
@@ -10871,7 +12190,7 @@
     {
       "path": "lyrics-stage/folia/index.html",
       "bytes": 1801,
-      "sha256": "0f3c96c24b4545520e1cf02a44a6819ae34fc31de0107141271c3beba127580f"
+      "sha256": "d10bf9f52c9e537fc9b37c775d358a5c5fbf6dfc48f1e3c67d51fb3a4d4686aa"
     },
     {
       "path": "lyrics-stage/folia/runtime-config.js",
@@ -10882,56 +12201,265 @@
       "path": "lyrics-stage/folia/stage-client.html",
       "bytes": 43425,
       "sha256": "3996eace306a6c12c2e5ce3b0ae3d59d5a7391409ad7938978925b78a0b28f3f"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/BitmapFont-BZA0H1BT.js",
+      "bytes": 71,
+      "sha256": "2961ffa658c89642b629f23a98a6d37b886481fc91970cd24f93f6cdef71bc52"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/BufferResource-CDR_2_FX.js",
+      "bytes": 11069,
+      "sha256": "9ee7489539aecd7dd8afd93d4a88f45a081a3fe2f9bcca23740e0c6cb9621939"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/Cache-M17-7D2x.js",
+      "bytes": 1099,
+      "sha256": "b8d7c88eef574e8fb7591113c2bef9f6b60a0320c2a7abdd1463cdce61f847f0"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/CanvasRenderer-BcX0zHBB.js",
+      "bytes": 79,
+      "sha256": "0903d05b2dfbbf9acacb3345de0fef9de0f9b5bccd85ad311ef2732db2fc44f9"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/Filter-DhyDwLFQ.js",
+      "bytes": 42241,
+      "sha256": "6d72d9a09761795bdd3e8de49e3aba744d9a74337d659ab2ac812d1723839a22"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/GCManagedHash-D20GuHNx.js",
+      "bytes": 19775,
+      "sha256": "9e0f2db817464812d964c405fc63f7fafaf5faf65c0042921deb0cbe3a68756e"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/Geometry-C6zPGMYS.js",
+      "bytes": 68233,
+      "sha256": "4ad4409c7658166b6512ed12b7846e17776cc1abd469ed880e0e59ad89ccaa90"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/GraphicsContext-C7Gd7k-1.js",
+      "bytes": 62251,
+      "sha256": "038ea26ffc46b8dbfdbe7e9900cff31c003ec6191b959b7c2df3f17856a9d9a1"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/NoSubtitles-B2x9AuAj.js",
+      "bytes": 5643,
+      "sha256": "56d441cb9d0abb3e5dd80997155d47d7baad9946cb7f592c52510cca51d1b608"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/RenderTargetSystem-Cb3w8eN9.js",
+      "bytes": 59345,
+      "sha256": "f8af412e2734b90d1af7027d0431a04581b08f00b31272d1dd541199fb321650"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/VisualizerLumiere-DS1LvAbb.js",
+      "bytes": 83439,
+      "sha256": "ee1bf044cab00ecbe1371def3a038746d2ea0381b589e6d01e67173f1608a367"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/VisualizerMetaphor-B1LBMXXO.js",
+      "bytes": 3816,
+      "sha256": "bebce4242330e5d58b259e3564141408ceab4c9d1c0660a3cc271ee0ceba84d2"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/VisualizerNebbia-CbsUqvx2.js",
+      "bytes": 159510,
+      "sha256": "4b2ee39153c9b48d439692c18ab9807b923ba04674a44837273de94d87334ae8"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/VisualizerTune-CODsQAjX.js",
+      "bytes": 63580,
+      "sha256": "a3e57f0d72050abe9ec739f04c3858ac8a8ba98165beba372395af73e0a665ec"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/WebGLRenderer-CjVa0dMS.js",
+      "bytes": 77,
+      "sha256": "d0fd0fba01d7e85289be2486fefb812fd38f65bb32baa4f5f742032b18ab4c10"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/WebGPURenderer-C_LQOuP0.js",
+      "bytes": 79,
+      "sha256": "f53e31d265789b0885ca3aa4803276c4cec8ce9ccdb609cc13c6a23688ae6d42"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/beatFxLive-7VD1w4i-.js",
+      "bytes": 1617,
+      "sha256": "7951fb46c971c60331f84ca9d86f4b81c9e7290b91c58b52d4f6b509be8f44ca"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/browserAll-DfKgyiEz.js",
+      "bytes": 300,
+      "sha256": "f0da023894dbb7968e3286a660b1cadeccdb5cc2e4cc2f1ab535e520f47b2bbb"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/canvasUtils-DLQoydEE.js",
+      "bytes": 6054,
+      "sha256": "b9381d9d948b7e99acd490cfe02087d997bed6c90480af7a76d796522bf5c32d"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/colorMix-DqL210hM.js",
+      "bytes": 801,
+      "sha256": "5767762136991a9d709b96f778ac908bdce8cca9d0048bd4118ccc85f9028461"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/createLumierePixiRuntime-DmyxXBTo.js",
+      "bytes": 148615,
+      "sha256": "a9fd3a7a5271d458a650c4a6a0b1ca69f5f3076425aa71ebdde528fac45437d5"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/createMetaphorRuntime-DHbD0giK.js",
+      "bytes": 587681,
+      "sha256": "6d2794f5ec9fb043499e07c810bdc07b849ad47c508fb185671b09d32814aa60"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/fusion-pixel-10px-BsuhhOl0.bin",
+      "bytes": 777063,
+      "sha256": "6ae882570f8063a9eca8ec00c52c23bed1a75637c064fb5e6c4c938267d97b0a"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/getTextureBatchBindGroup-DPD9aqdf.js",
+      "bytes": 342,
+      "sha256": "12a056d9f8dcba98a80da9da80e176a6911f63c3b07d34c146618f52333f77ab"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/icons-DlVS9MVz.js",
+      "bytes": 8943,
+      "sha256": "86ac4bfb8cd61e9d2a4d93a0df47a0c8bf5b763700ce304f0f38bd62b3993086"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/index-0sSKFymf.css",
+      "bytes": 10412,
+      "sha256": "412ca7a1c8a42140584fc20d59fb72f41e2daeef5a6e228550baeeb3b6f2ea88"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/index-BQfc1xmX.js",
+      "bytes": 234252,
+      "sha256": "7a4d10855abdf2bd158cf44f7476e5c4b71cdd6f1b8255c47809bdf5c3e3d631"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/init-sfLCHceK.js",
+      "bytes": 153,
+      "sha256": "c0078d72f5b4c115dd632a4f3b3005e96c955bdd7add60015397e23f1b2e874d"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/lib-BqW9l2Ft.js",
+      "bytes": 629243,
+      "sha256": "f23c227e3846a30e236b954d3212696c7aa9c9307e2ddaf441b7f8c71647be03"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/lucideIconResolver-B5wfSWLQ.js",
+      "bytes": 1772,
+      "sha256": "c00559ffad7820967c62d9eee820335afe7d7b9a7da18f96d95eb4f7208746c0"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/nebbiaRaindrop-DNADElS4.png",
+      "bytes": 33913,
+      "sha256": "a6123c516de0c93c6d6d7fde3a70294e9bc67a669c8d8a4b6fc72b98feb029bd"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/pixiRuntimeHost-RBzh7_Dp.js",
+      "bytes": 1538,
+      "sha256": "1549e8bb48295f6768ec8645bbf3639f00dfe481281858b0e90a8a8f34577e79"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/pixiWebGLContext-CmGA1cXl.js",
+      "bytes": 2734,
+      "sha256": "72bd5fd913e83fc5c27dd4afde5a0fad3656e95ec459907059a5f158584aebbd"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/rolldown-runtime-hePW80VL.js",
+      "bytes": 716,
+      "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/useLyricRenderQuality-ClwhcT8l.js",
+      "bytes": 318,
+      "sha256": "53e979f2d292e0745e068364e2f682aa878b5f349ae862781bee20036546ad15"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/visualizerSeedHash-DFjeXgpb.js",
+      "bytes": 1693,
+      "sha256": "e708d06a063b76a33bf048aaa66738faf8d6a1cd49508309799a2cdedf810d5b"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/webworkerAll-BGaAqvZF.js",
+      "bytes": 53,
+      "sha256": "eda749bfb539dd274135206ff6e0378d4079058f4eb0f6237ac6c8684ea79b40"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/wordColoring-DjAfZSWF.js",
+      "bytes": 1707,
+      "sha256": "eb1790ad3939a3758ca19601075594f27973527960ecaec9ec1c0447539f39a9"
+    },
+    {
+      "path": "lyrics-stage/folia-084/assets/wordSegmentation-CcRyB3sA.js",
+      "bytes": 788,
+      "sha256": "a1a42466b6db4ae3255796ab770daf3acd34c1eb969b253fd0fd5e9e4b9e7b30"
+    },
+    {
+      "path": "lyrics-stage/folia-084/index.html",
+      "bytes": 493,
+      "sha256": "b44b9ea42a2e062b243ec57fd370d84ef7eb28638964e564f2affbaf158fddfd"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/dependencies.json",
+      "bytes": 20621,
+      "sha256": "a5c0d9c7b07bb8eb495a4c2bb98ca31b4747e33418cf7a626c62f8930016b3ac"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/nebbia-strokes/ARPHICPL.TXT",
+      "bytes": 6901,
+      "sha256": "3a5e90c0957524a89e48203febcd4492ca4393678abaa7e5b4d70f3ff32b386d"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/nebbia-strokes/COPYING.txt",
+      "bytes": 1495,
+      "sha256": "19baa5148c9709776a95d78bf451a909086d7eb424b548c044c70fc1bf8330f2"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/nebbia-strokes/NOTICE.txt",
+      "bytes": 1237,
+      "sha256": "0c91a3ee562b445ed13c3acf8b174583a7951de6626b69ac005f06c0cd2eeac6"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/nebbiaRaindrop.LICENSE.txt",
+      "bytes": 1067,
+      "sha256": "c3f0b9fc0cede5f0c97e13645e19ec0f93998267a0fa1c8ab611edcf0c0ab294"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/tune/ark-pixel-OFL.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/tune/boutique-bitmap-9x9-OFL.txt",
+      "bytes": 6565,
+      "sha256": "2efa9bb549129e46bcc28e381bb87fb9dbd09688912b5a0857b6de20cd9c7407"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/tune/fusion-pixel-OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "lyrics-stage/folia-084/licenses/tune/galmuri-OFL.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "lyrics-stage/folia-084/nebbia-strokes.json",
+      "bytes": 4485083,
+      "sha256": "90c46509adeddec9d7ae6c42282e2121aefb1522e85009f1b45f01513ffebd2c"
     }
   ],
-  "evidence_files": [
-    {
-      "path": "vendor/folia/build-evidence/local-audition-typecheck.log",
-      "bytes": 48,
-      "sha256": "a9634e9025cb89d6efc4aa1e4341e56c54dac6770500ba216834bd0dada2a5e0"
-    },
-    {
-      "path": "vendor/folia/build-evidence/local-audition-unit-tests.log",
-      "bytes": 622,
-      "sha256": "0bc476a429a3f60f3538ab0439f2d4334aefb4a214c871eb8747b86693bd1596"
-    },
-    {
-      "path": "vendor/folia/build-evidence/local-audition-vite-build.log",
-      "bytes": 7875,
-      "sha256": "97a1cfd615f5765df87c6e0836713ff23b115858f7239e18bcb1d87d7f3e5862"
-    },
-    {
-      "path": "vendor/folia/build-evidence/typecheck.log",
-      "bytes": 61,
-      "sha256": "1c97c42cdd296cb6a3386bc7197dde999fcdb15ae0736b1ba3b2502d31956f9f"
-    },
-    {
-      "path": "vendor/folia/build-evidence/unit-tests-final.log",
-      "bytes": 469,
-      "sha256": "6c301aa1b5a149b13c065a6580733e4e67478f58b35d3bd566a1a13a9af9269e"
-    },
-    {
-      "path": "vendor/folia/build-evidence/unit-tests-limited-workers.log",
-      "bytes": 1502,
-      "sha256": "00085503930eef60bbc58eab269aaf6d471d9e0c7f79469d61b71021c7f9e586"
-    },
-    {
-      "path": "vendor/folia/build-evidence/unit-tests.log",
-      "bytes": 1477,
-      "sha256": "f9a9a056acb17b6a8cb16da79124b789acec60d358414616d51cacdedda02593"
-    },
-    {
-      "path": "vendor/folia/build-evidence/vite-build.log",
-      "bytes": 8524,
-      "sha256": "46ed4472ec05ffd581664a3df24ebd7b9f5017f79261e286da2e7d4bc1bbd561"
-    }
-  ],
+  "evidence_files": [],
   "counts": {
-    "source_vendor_files": 1027,
-    "payload_files_excluding_manifest": 2042,
-    "archive_files": 2043,
-    "deployed_files": 105,
-    "source_payload_bytes_excluding_manifest": 29995294
+    "source_vendor_files": 1281,
+    "payload_files_excluding_manifest": 2300,
+    "archive_files": 2301,
+    "deployed_files": 154,
+    "source_payload_bytes_excluding_manifest": 32827440
   },
   "historical_initial_packaging": {
     "source_selection": {
@@ -11016,5 +12544,14 @@
         "Cross-platform byte-identical rebuild"
       ]
     }
+  },
+  "scenes_build": {
+    "cwd": "vendor/folia-084",
+    "install_command": "npm ci --ignore-scripts",
+    "test_command": "npm test",
+    "build_command": "npm run build",
+    "source": "Selected visualizers, shared runtime subset, build inputs, data license notices, adapters and pinned dependency versions",
+    "deployed": "lyrics-stage/folia-084",
+    "license": "AGPL-3.0"
   }
 }

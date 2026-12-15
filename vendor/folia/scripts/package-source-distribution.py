@@ -34,7 +34,11 @@ def record(path):
     data = path.read_bytes()
     return {'path': path.relative_to(root).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
 
-payload = list(files_under('vendor/folia')) + list(files_under('lyrics-stage/licenses'))
+renderers = ('folia', 'folia-084')
+payload = [p for name in renderers for p in files_under('vendor/' + name)]
+payload += list(files_under('lyrics-stage/licenses'))
+payload += [root / 'lyrics-stage/clock.mjs', root / 'lyrics-stage/aurora/timeline.mjs',
+            root / 'tests/lyrics-folia-scenes.test.mjs', root / 'LICENSE']
 payload += [root / 'lyrics-stage/THIRD_PARTY.md', root / 'docs/FOLIA_BUILD.md']
 payload.sort(key=lambda p: p.relative_to(root).as_posix())
 assert len(payload) == len(set(payload))
@@ -47,9 +51,12 @@ for path in payload:
     assert not secret_pattern.search(scanned), 'Potential private data in ' + str(path.relative_to(root))
 manifest['generated_at_utc'] = datetime.now(timezone.utc).isoformat()
 manifest['source_payload'] = [record(p) for p in payload]
-manifest['deployed_artifacts'] = [record(p) for p in sorted((root / 'lyrics-stage/folia').rglob('*')) if p.is_file()]
+manifest['deployed_artifacts'] = [
+    record(p) for name in renderers for p in sorted((root / 'lyrics-stage' / name).rglob('*')) if p.is_file()
+]
+manifest['artifact_correspondence']['deployed_file_count'] = len(manifest['deployed_artifacts'])
 manifest['evidence_files'] = [record(p) for p in sorted((root / 'vendor/folia/build-evidence').glob('*.log'))]
-manifest['counts'] = {'source_vendor_files': sum(r['path'].startswith('vendor/folia/') for r in manifest['source_payload']), 'payload_files_excluding_manifest': len(payload), 'archive_files': len(payload) + 1, 'deployed_files': len(manifest['deployed_artifacts']), 'source_payload_bytes_excluding_manifest': sum(r['bytes'] for r in manifest['source_payload'])}
+manifest['counts'] = {'source_vendor_files': sum(r['path'].startswith('vendor/') for r in manifest['source_payload']), 'payload_files_excluding_manifest': len(payload), 'archive_files': len(payload) + 1, 'deployed_files': len(manifest['deployed_artifacts']), 'source_payload_bytes_excluding_manifest': sum(r['bytes'] for r in manifest['source_payload'])}
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 archive_path = root / 'source/folia-source.zip'
 archive_path.parent.mkdir(exist_ok=True)

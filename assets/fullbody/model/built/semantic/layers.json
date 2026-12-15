@@ -1,0 +1,89 @@
+{
+  "size": [
+    1914,
+    1989
+  ],
+  "layers": {
+    "body": [
+      255,
+      793,
+      1317,
+      1196
+    ],
+    "head": [
+      573,
+      82,
+      832,
+      1188
+    ],
+    "neck": [
+      877,
+      793,
+      158,
+      95
+    ],
+    "jaw": [
+      573,
+      82,
+      832,
+      1188
+    ],
+    "collar": [
+      814,
+      840,
+      269,
+      157
+    ]
+  },
+  "order": [
+    "body",
+    "head",
+    "neck",
+    "jaw",
+    "collar"
+  ],
+  "headPivot": [
+    955,
+    872
+  ],
+  "owners": {
+    "body": "body",
+    "head": "head",
+    "neck": "body",
+    "jaw": "head",
+    "collar": "fixed"
+  },
+  "bodyPins": [
+    {
+      "rect": [
+        817,
+        828,
+        292,
+        212
+      ],
+      "feather": 64
+    }
+  ],
+  "masks": {
+    "head": "headmask.png",
+    "hair": "hairmask.png",
+    "size": [
+      1914,
+      1989
+    ]
+  },
+  "testedMotion": {
+    "rollDegrees": 2,
+    "translationPixels": 10
+  },
+  "sourceSha256": "1293dd167a3f921969736524b3bc8e6d2e3510f3bc79a444c21998e877e93e40",
+  "notes": [
+    "Visible RGBA pixels are copied from source.png unchanged.",
+    "Body underpaint is restricted to pixels hidden behind fully opaque head pixels.",
+    "Shoulder support follows the body silhouette; natural gaps between hair and shoulders stay transparent.",
+    "Mask coordinates use the original 1914x1989 PNG frame, without SVG root translation.",
+    "Hair mask covers the semantic side/back/long attached hair; it is intentionally conservative and does not cover the full fringe.",
+    "A normal rebuild reads only this project's extracted authoring/body reference files.",
+    "The roll/translation range was checked with rigid head transforms; independent hair mesh deformation requires its own visual validation."
+  ]
+}

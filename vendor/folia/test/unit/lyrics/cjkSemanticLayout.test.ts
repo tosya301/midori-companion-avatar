@@ -89,6 +89,26 @@ describe('buildCjkSemanticLayoutUnits', () => {
         }
     });
 
+    it.each([
+        ['世', '界  ', '你', '好'],
+        ['世', '界', '  ', '你', '好'],
+    ])('keeps timing and spaces on the preceding unit after %s (#990)', (...texts) => {
+        const words = createTokenWords(texts);
+        const units = buildCjkSemanticLayoutUnits({ fullText: '世界  你好', words });
+        expect(units.map(unit => unit.text)).toEqual(['世界  ', '你好']);
+        expect(units.every(unit => unit.isSemantic)).toBe(true);
+        expect(units.flatMap(unit => unit.words)).toEqual(words);
+        expect(units.at(-1)?.startTime).toBe(words.at(-2)?.startTime);
+    });
+
+    it('recovers at the next shared boundary after a timed word crosses a CJK split (#1367)', () => {
+        const words = createTokenWords(['中', '文', '歌词示', '例', '世', '界']);
+        const units = buildCjkSemanticLayoutUnits({ fullText: '中文歌词示例世界', words });
+        expect(units.map(unit => unit.text)).toEqual(['中文', '歌词示例', '世界']);
+        expect(buildDisplayWordsFromLayoutUnits(units)).toEqual(words);
+        expect(units[1]).toMatchObject({ startTime: 2, endTime: 3.5 });
+    });
+
     it('falls back when fullText cannot be aligned to words', () => {
         const words = createCharacterWords('世界');
         const units = buildCjkSemanticLayoutUnits({ fullText: '世界啊', words });
@@ -216,8 +236,11 @@ describe('buildPostLyricLayoutUnits', () => {
         });
         const displayWords = buildDisplayWordsFromLayoutUnits(units);
 
-        expect(units.map(unit => unit.text)).toEqual(['这', '是', ' ', 'It’s ', 'unbelievable']);
-        expect(units[3]).toMatchObject({
+        // The space shares the preceding layout unit but still has its own timestamp when drawn.
+        expect(units.map(unit => unit.text)).toEqual(['这', '是 ', 'It’s ', 'unbelievable']);
+        expect(units[1].words).toEqual(words.slice(1, 3));
+        expect(displayWords.slice(0, 3)).toEqual(words.slice(0, 3));
+        expect(units[2]).toMatchObject({
             text: 'It’s ',
             isSemantic: false,
             isSticky: true,

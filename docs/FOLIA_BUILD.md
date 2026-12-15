@@ -2,6 +2,21 @@
 
 ## Status and boundaries
 
+### Midori Companion Avatar 0.4.0 · 2026-12-15
+
+This build has two independent render targets. The ten-mode build (excluding Tilt and Claddagh from discovery, command palette and iframe selection) uses the documented commands below with selected visual fixes from upstream v0.8.4. The test selection passed 741 tests and skipped the opt-in online offset audit. Typechecking and production build succeeded on macOS with Node 24.18.0. The source offer now includes both source trees and the clock and timeline helpers.
+
+The second target adds Tune, Nebbia, Lumière and Metaphor from [v0.8.4](https://github.com/chthollyphile/folia-major/releases/tag/v0.8.4), revision `72aba91dc2cb727eead2769a7adc7b8bb4021517`. From the distribution root run
+
+```sh
+cd vendor/folia-084
+npm ci --ignore-scripts
+npm test
+npm run build
+```
+
+Deploy this output separately to `lyrics-stage/folia-084/`. The four modes use the same-origin `midori-lyrics-state` clock used by the host's Original and Aurora stages. Their iframe uses a `visualizer` query parameter. See `vendor/folia-084/README.md` for pinned data dependencies and licenses. Both targets can be rebuilt independently and then checked against the manifest. Historical records below describe earlier builds.
+
 ### Release 0.1 integration
 
 The checkout now includes the accepted local-audition isolation change:
@@ -13,26 +28,26 @@ and Vite build passed; the selected suite reports 734 passed / 1 skipped across
 build-evidence folder. All twelve modes were loaded with local audio in the
 browser; this is not a sustained animation-performance or live Spotify test.
 
-The corresponding source archive/manifest is refreshed for release 0.1.
+The original release 0.1 integration is recorded here for reference.
 The production-preservation comparisons and initial build logs below describe
 the historical packaging baseline, not equality of this new runtime to it.
 
-This distribution includes the modified Folia source used for the local Midori
-lyric-stage candidate, not a pointer to a developer workspace. The working tree
+This distribution includes the modified Folia source used for the Midori
+lyrics stage in v0.4.0. The working tree
 is `vendor/folia/`; the downloadable source offer is `source/folia-source.zip`.
 The ZIP preserves this relative layout under `folia-source/`, including this
 document, the machine-readable manifest and license notices. No private Git
 history, patch replay, credentials or developer-host symlinks are required.
 
-**Full-asset public release; supplied-media permission is maintainer-confirmed.**
-On 2026-09-08 the maintainer confirmed the permissions required to publicly
-redistribute all supplied media and authorized the complete release. This is a
-maintainer declaration, not an independent legal audit or official endorsement.
-Folia's AGPL-3.0 and Original's MIT license do not themselves grant media rights
-or override dependency obligations. Artwork is retained, not replaced with
-placeholders. See [THIRD_PARTY.md](../lyrics-stage/THIRD_PARTY.md).
+### Media permissions
 
-## Provenance and source selection
+On 2026-12-15 the maintainer confirmed that the new media can be publicly
+distributed with Midori Companion Avatar v0.4.0. The 2026-09-08 confirmation
+applies to the original release. See `ASSET_RIGHTS.md` in the host project and
+[THIRD_PARTY.md](../lyrics-stage/THIRD_PARTY.md) for scope and attribution.
+The AGPL and MIT notices apply to their respective code.
+
+## Historical provenance and source selection
 
 - Upstream: <https://github.com/chthollyphile/folia-major>.
 - Recorded base: package **0.6.16**, commit
@@ -78,10 +93,10 @@ deployment files, scripts, tests, HTML entry points, TypeScript/Vite/Vitest/
 Playwright configuration, package manifest and lockfile, upstream documentation,
 contributors, licenses and public project configuration. `.env.example` is an
 example, not a configured credential file. `.github/` contains retained public
-workflow source, not repository history. All twelve visualizer entries remain:
-
-`classic`, `cadenza`, `partita`, `tilt`, `fume`, `monet`, `claddagh`, `pendolo`,
-`diorama`, `sonnet`, `cappella`, `tempera`.
+workflow source. The original source tree retains twelve visualizer entries.
+The current host exposes ten of them through the first build and adds four
+from `vendor/folia-084/`. Tilt and Claddagh remain outside the selection menu.
+See [the current mode list](../lyrics-stage/THIRD_PARTY.md).
 
 Excluded from the source ZIP: `.git`, installed `node_modules`, compiled `dist`,
 private agent/index metadata, runtime `.env` files, release-marker metadata,
@@ -174,16 +189,14 @@ renderer/lyrics/clock/provider suite, **not the full repository unit suite**, E2
 browser suite, Electron build or visual/real-audio validation.
 
 Vite warns about chunks over 500 kB and reports plugin timing information. These
-warnings are retained; they did not fail the build. Large lazy/runtime bundles
-are not newly optimized here. Build logs are sanitized in the working tree and
-excluded from the source ZIP; their actual hashes and results are recorded in
-the manifest so the self-contained source documentation does not require logs.
+warnings were retained in the historical build record. The current source
+archive excludes build logs. The table above describes the 2026-09-08 runs.
 
 ## Integrity and license verification
 
 `FOLIA_SOURCE_MANIFEST.json` contains SHA-256 and byte counts for every source ZIP
 payload file (except the manifest itself, to avoid a self-hash cycle), every
-deployed renderer file, and recorded evidence. It records exclusions and source
+deployed renderer file and any listed evidence files. It records exclusions and source
 selection. The manifest is identical inside/outside the ZIP. The ZIP is not
 listed inside its own manifest, avoiding a recursive archive checksum.
 

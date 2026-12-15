@@ -2,17 +2,19 @@ const INTERVAL_MS = 1000 / 30;
 const TOLERANCE_MS = 1;
 const MAX_GAP_MS = 2000;
 
-// Keep the 30 fps deadline separate from the actual rendering clock. Advancing
+// Keep the frame deadline separate from the actual rendering clock. Advancing
 // the deadline by whole intervals retains fractional refresh periods at 144 Hz
 // and similar rates; animation time still receives the real elapsed duration.
-export function createFrameCadence() {
+export function createFrameCadence(maxFps = 30) {
   let lastRenderedAt = null, nextFrameAt = null, interval = INTERVAL_MS;
   return {
     tick(now, fps = 30) {
-      const nextInterval = 1000 / (Number.isFinite(fps) ? Math.max(1, Math.min(30, fps)) : 30);
+      const nextInterval = 1000 / (Number.isFinite(fps) ? Math.max(1, Math.min(maxFps, fps)) : 30);
       if (nextInterval !== interval) {
         interval = nextInterval;
-        if (lastRenderedAt !== null) nextFrameAt = lastRenderedAt + interval;
+        // An input can arrive more than one fast interval after the last idle
+        // frame. Draw it immediately, then give the next frame a full interval.
+        if (lastRenderedAt !== null) nextFrameAt = Math.max(now, lastRenderedAt + interval);
       }
       if (lastRenderedAt === null) {
         lastRenderedAt = now; nextFrameAt = now + interval;

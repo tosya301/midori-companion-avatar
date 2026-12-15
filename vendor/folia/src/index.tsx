@@ -21,7 +21,7 @@ if (lyricStageParams.get('lyricStage') === '1') {
     }
     const allowedVisualizers = new Set([
         'classic', 'cadenza', 'partita', 'fume',
-        'claddagh', 'cappella', 'tilt', 'monet',
+        'cappella', 'monet',
         'diorama', 'pendolo', 'sonnet', 'tempera',
     ]);
     const requestedVisualizer = lyricStageParams.get('visualizer');

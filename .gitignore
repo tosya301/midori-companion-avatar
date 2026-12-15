@@ -25,3 +25,5 @@ playwright-report/
 artifacts/
 dist/
 *.bundle
+# Transient loopback rendezvous while upgrading a running app
+/assets/companion/voice-session.local.json

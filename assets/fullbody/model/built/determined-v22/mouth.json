@@ -1,0 +1,2157 @@
+{
+  "version": 1,
+  "rect": [
+    899,
+    749,
+    116,
+    94
+  ],
+  "frames": [
+    {
+      "file": "mouth-00.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0,
+      "form": "a"
+    },
+    {
+      "file": "mouth-01.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.015625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-02.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.03125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-03.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.046875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-04.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.0625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-05.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.078125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-06.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.09375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-07.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.109375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-08.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-09.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.140625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-10.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.15625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-11.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.171875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-12.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.1875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-13.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.203125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-14.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.21875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-15.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.234375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-16.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.25,
+      "form": "a"
+    },
+    {
+      "file": "mouth-17.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.265625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-18.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.28125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-19.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.296875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-20.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.3125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-21.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.328125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-22.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.34375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-23.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.359375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-24.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-25.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.390625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-26.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.40625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-27.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.421875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-28.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.4375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-29.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.453125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-30.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.46875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-31.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.484375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-32.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5,
+      "form": "a"
+    },
+    {
+      "file": "mouth-33.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.515625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-34.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.53125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-35.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.546875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-36.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-37.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.578125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-38.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.59375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-39.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.609375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-40.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-41.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.640625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-42.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.65625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-43.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.671875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-44.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.6875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-45.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.703125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-46.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.71875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-47.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.734375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-48.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.75,
+      "form": "a"
+    },
+    {
+      "file": "mouth-49.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.765625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-50.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.78125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-51.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.796875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-52.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.8125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-53.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.828125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-54.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.84375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-55.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.859375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-56.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-57.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.890625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-58.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.90625,
+      "form": "a"
+    },
+    {
+      "file": "mouth-59.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.921875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-60.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.9375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-61.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.953125,
+      "form": "a"
+    },
+    {
+      "file": "mouth-62.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.96875,
+      "form": "a"
+    },
+    {
+      "file": "mouth-63.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.984375,
+      "form": "a"
+    },
+    {
+      "file": "mouth-64.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 1,
+      "form": "a"
+    },
+    {
+      "file": "mouth-grin-00.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-01.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.015625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-02.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.03125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-03.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.046875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-04.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.0625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-05.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.078125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-06.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.09375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-07.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.109375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-08.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-09.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.140625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-10.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.15625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-11.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.171875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-12.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.1875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-13.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.203125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-14.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.21875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-15.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.234375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-16.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.25,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-17.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.265625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-18.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.28125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-19.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.296875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-20.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.3125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-21.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.328125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-22.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.34375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-23.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.359375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-24.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-25.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.390625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-26.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.40625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-27.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.421875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-28.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.4375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-29.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.453125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-30.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.46875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-31.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.484375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-32.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-33.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.515625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-34.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.53125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-35.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.546875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-36.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-37.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.578125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-38.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.59375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-39.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.609375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-40.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-41.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.640625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-42.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.65625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-43.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.671875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-44.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.6875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-45.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.703125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-46.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.71875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-47.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.734375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-48.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.75,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-49.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.765625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-50.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.78125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-51.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.796875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-52.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.8125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-53.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.828125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-54.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.84375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-55.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.859375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-56.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-57.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.890625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-58.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.90625,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-59.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.921875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-60.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.9375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-61.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.953125,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-62.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.96875,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-63.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.984375,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-grin-64.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 1,
+      "form": "grin"
+    },
+    {
+      "file": "mouth-daze-00.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-01.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.015625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-02.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.03125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-03.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.046875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-04.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.0625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-05.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.078125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-06.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.09375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-07.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.109375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-08.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-09.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.140625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-10.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.15625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-11.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.171875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-12.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.1875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-13.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.203125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-14.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.21875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-15.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.234375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-16.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.25,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-17.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.265625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-18.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.28125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-19.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.296875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-20.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.3125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-21.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.328125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-22.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.34375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-23.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.359375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-24.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-25.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.390625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-26.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.40625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-27.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.421875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-28.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.4375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-29.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.453125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-30.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.46875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-31.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.484375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-32.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-33.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.515625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-34.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.53125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-35.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.546875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-36.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.5625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-37.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.578125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-38.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.59375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-39.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.609375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-40.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-41.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.640625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-42.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.65625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-43.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.671875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-44.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.6875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-45.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.703125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-46.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.71875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-47.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.734375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-48.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.75,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-49.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.765625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-50.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.78125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-51.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.796875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-52.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.8125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-53.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.828125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-54.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.84375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-55.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.859375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-56.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-57.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.890625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-58.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.90625,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-59.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.921875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-60.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.9375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-61.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.953125,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-62.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.96875,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-63.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 0.984375,
+      "form": "daze"
+    },
+    {
+      "file": "mouth-daze-64.png",
+      "rect": [
+        899,
+        749,
+        116,
+        94
+      ],
+      "openness": 1,
+      "form": "daze"
+    }
+  ],
+  "provenance": "Production v22 MouthRig.setLevel and rest-to-smileReference/round geometry weights; native teeth/tongue/cavity/lip palette retained"
+}

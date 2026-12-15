@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "layers": [
+    {
+      "name": "glasses",
+      "file": "accessories/glasses.png",
+      "rect": [
+        355,
+        829,
+        518,
+        100
+      ],
+      "owner": "head",
+      "drawOrder": "foreground",
+      "visibilityParameter": "accessoryGlasses",
+      "cell": 5
+    }
+  ]
+}

@@ -14,7 +14,7 @@ def package(output):
     output = Path(output).resolve()
     if output == ROOT or ROOT in output.parents:
         raise SystemExit('Output must be outside the project directory.')
-    if output.exists() or output.with_suffix(output.suffix + '.receipt.json').exists():
+    if any(Path(str(output) + suffix).exists() for suffix in ('', '.receipt.json', '.sha256')):
         raise SystemExit('Refusing to overwrite an existing release or receipt.')
     if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=ROOT).strip():
         raise SystemExit('Commit the reviewed tracked files before packaging.')
@@ -35,6 +35,8 @@ def package(output):
         for entry in json.loads(source_manifest.read_text(encoding='utf-8'))['source_payload']:
             if entry['path'] not in committed:
                 raise SystemExit('Corresponding-source file not committed: ' + entry['path'])
+    if subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z'], cwd=ROOT):
+        raise SystemExit('Review untracked files before packaging.')
     raw_ids = subprocess.check_output(['git', 'hash-object', '--no-filters', '--stdin-paths'], cwd=ROOT, input=('\n'.join(paths) + '\n').encode()).decode().splitlines()
     if set(committed) != set(paths) or len(raw_ids) != len(paths):
         raise SystemExit('Committed file set differs from package selection.')
@@ -44,6 +46,9 @@ def package(output):
     manifest = []
     for name in paths:
         p = PurePosixPath(name)
+        if (p.name in {'config.local.json', 'voice-session.local.json', 'connections-v1.json'}
+                or p.parts[:2] == ('audio', 'generated')):
+            raise SystemExit(f'Private runtime path was tracked: {name}')
         if p.is_absolute() or '..' in p.parts or EXCLUDED.intersection(p.parts) or (p.name.startswith('.env') and p.name != '.env.example') or p.suffix in {'.bundle', '.log'}:
             raise SystemExit(f'Excluded path was tracked: {name}')
         local = ROOT / name
@@ -51,7 +56,7 @@ def package(output):
             raise SystemExit(f'Only regular files can be packaged: {name}')
         data = local.read_bytes()
         manifest.append({'path': name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
-    packet = {'revision': revision, 'files': manifest, 'file_count': len(manifest), 'scope': 'Public release; supplied-media redistribution permission confirmed by maintainer. Code and media retain their respective license scopes.'}
+    packet = {'revision': revision, 'files': manifest, 'file_count': len(manifest), 'scope': 'Mixed licenses. See ASSET_RIGHTS.md and LICENSE_SCOPE.md for code, media and redistribution terms.'}
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for entry in manifest:

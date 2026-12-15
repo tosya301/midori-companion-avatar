@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "coordinateSpace": "source-png-pixels-y-down",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "parameter": "expressionAngry",
+  "defaultStrength": 1,
+  "cleanHead": {
+    "file": "head-brow-clean.png",
+    "rect": [
+      123,
+      106,
+      1073,
+      962
+    ],
+    "sourceLayer": "head"
+  },
+  "brows": [
+    {
+      "eye": 0,
+      "file": "brow0-neutral.png",
+      "rect": [
+        397,
+        611,
+        151,
+        46
+      ],
+      "innerX": 538,
+      "outerX": 404,
+      "innerDown": 24,
+      "outerUp": 6,
+      "innerShift": 3.5,
+      "curve": [
+        [
+          400,
+          645
+        ],
+        [
+          410,
+          640
+        ],
+        [
+          425,
+          633.8
+        ],
+        [
+          442,
+          629
+        ],
+        [
+          457,
+          626
+        ],
+        [
+          473,
+          623.8
+        ],
+        [
+          490,
+          622.7
+        ],
+        [
+          505,
+          622.7
+        ],
+        [
+          518,
+          623.2
+        ],
+        [
+          532,
+          625.2
+        ],
+        [
+          539,
+          627
+        ],
+        [
+          542,
+          628
+        ]
+      ]
+    },
+    {
+      "eye": 1,
+      "file": "brow1-neutral.png",
+      "rect": [
+        688,
+        608,
+        175,
+        51
+      ],
+      "innerX": 698,
+      "outerX": 852,
+      "innerDown": 24,
+      "outerUp": 6,
+      "innerShift": -3.5,
+      "curve": [
+        [
+          693,
+          631
+        ],
+        [
+          699,
+          628.4
+        ],
+        [
+          714,
+          624.4
+        ],
+        [
+          732,
+          621.7
+        ],
+        [
+          749,
+          621.1
+        ],
+        [
+          765,
+          621.2
+        ],
+        [
+          781,
+          623
+        ],
+        [
+          800,
+          626.4
+        ],
+        [
+          817,
+          631.4
+        ],
+        [
+          835,
+          637.8
+        ],
+        [
+          851,
+          644.6
+        ],
+        [
+          857,
+          648
+        ]
+      ]
+    }
+  ],
+  "eyes": [
+    {
+      "eye": 0,
+      "mask": "eye0-lid-control.png",
+      "protect": "eye0-fixed-mask.png",
+      "rect": [
+        359,
+        671,
+        237,
+        197
+      ],
+      "innerX": 558.8499755859375,
+      "outerX": 383.6700134277344,
+      "innerDown": 6,
+      "outerUp": 1.5,
+      "verticalBand": [
+        680,
+        696,
+        752,
+        785
+      ],
+      "coordinateSpace": "source-png-pixels-y-down",
+      "controlSpace": "target"
+    },
+    {
+      "eye": 1,
+      "mask": "eye1-lid-control.png",
+      "protect": "eye1-fixed-mask.png",
+      "rect": [
+        670,
+        669,
+        249,
+        203
+      ],
+      "innerX": 700.9110107421875,
+      "outerX": 873.1480102539062,
+      "innerDown": 6,
+      "outerUp": 1.5,
+      "verticalBand": [
+        680,
+        696,
+        752,
+        785
+      ],
+      "coordinateSpace": "source-png-pixels-y-down",
+      "controlSpace": "target"
+    }
+  ],
+  "mouth": {
+    "parameter": "mouthDaze",
+    "value": 1,
+    "unchanged": true
+  },
+  "notes": [
+    "0 strength uses the original head. 0..0.05 smoothly introduces the clean head and independent brows.",
+    "Eyebrow texture follows source pigments with locally repaired crossings; hair/frame stay fixed.",
+    "Eye fixed masks register authoritative fringe geometry and original glasses bands locally.",
+    "Destination lid control has a 2px fixed-art buffer and 12px distance feather. A single UV offset moves base/window; iris UV remains original."
+  ]
+}

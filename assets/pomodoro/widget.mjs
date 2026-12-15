@@ -45,7 +45,14 @@ function savePosition(){try{localStorage.setItem(POS_KEY,JSON.stringify({x:posit
 function bounds(){const v=window.visualViewport;return {left:v?.offsetLeft||0,top:v?.offsetTop||0,width:v?.width||innerWidth,height:v?.height||innerHeight};}
 function place(x,y){widgetSize=clamp(widgetSize,minimumSize(),SHELL_SIZE);position=fitPosition(x,y,widgetSize,bounds());position.scale*=widgetSize/SHELL_SIZE;shell.style.transform=`translate(${position.x}px,${position.y}px) scale(${position.scale})`;shell.style.setProperty('--widget-scale',position.scale);}
 function center(){const b=bounds();const fit=fitPosition(0,0,widgetSize,b);place(b.left+24,b.top+(b.height-fit.extent)/2);savePosition();}
-function initializePosition(){try{const saved=JSON.parse(localStorage.getItem(POS_KEY));if(Number.isFinite(saved.x)&&Number.isFinite(saved.y)){if(Number.isFinite(saved.size))widgetSize=clamp(saved.size,minimumSize(),SHELL_SIZE);place(saved.x,saved.y);return;}}catch{}center();}
+function initializePosition(){try{const saved=JSON.parse(localStorage.getItem(POS_KEY));if(Number.isFinite(saved.x)&&Number.isFinite(saved.y)){if(Number.isFinite(saved.size))widgetSize=clamp(saved.size,minimumSize(),SHELL_SIZE);place(saved.x,saved.y);return;}}catch{}
+  // A first visit on a phone has no free space alongside the composer.
+  // Do not persist the compact placement over a user's desktop preference.
+  if (innerWidth <= 820) {
+    widgetSize = Math.max(minimumSize(), Math.min(136, innerWidth * .24));
+    place(8, 115);
+  } else center();
+}
 function announce(text){notice=text;noticeUntil=Date.now()+3500;}
 function draw(){
   const before=state.phase+state.round;settle(state,Date.now());if(before!==state.phase+state.round)save();

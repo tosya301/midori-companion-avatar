@@ -1,8 +1,19 @@
+import { bindPortraitPointer } from './portrait-pointer.mjs';
 import { getAvatar, expressionIntent } from './catalog.mjs';
 import { normalizeMotion } from './expression-controls.mjs';
 import { createAvatarContextRecovery } from './avatar-context-recovery.mjs';
 import { CompanionBehavior } from './behavior.mjs';
 import { getBuiltinCharacter } from './builtin-characters.mjs';
+
+let webGLAvailable;
+function supportsWebGL() {
+  if (webGLAvailable === undefined) {
+    const context = document.createElement('canvas').getContext('webgl2');
+    webGLAvailable = Boolean(context);
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return webGLAvailable;
+}
 
 const root = new URL('../../', import.meta.url);
 const bounded = value => Math.max(0, Math.min(1, Number(value) || 0));
@@ -30,9 +41,17 @@ function stagingFor(element, bounds) {
   return staging;
 }
 
-export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, contextRunning = () => false,
+export async function createAvatarRenderer({ id, audio, mouthInput, readEnergy = () => 0, contextRunning = () => false,
   bounds, onError = () => {}, onRecovery = () => {} } = {}) {
-  const config = getAvatar(id);
+  if (id === 'white-stage') {
+    const { createWhite } = await import('../../assets/atelier/new-white.mjs');
+    return createWhite({ audio, mouthInput, bounds, readEnergy });
+  }
+  let config = getAvatar(id);
+  // Keep the former V4 portrait usable on machines with WebGL2 disabled.
+  if (id === 'green' && !supportsWebGL()) {
+    config = { ...config, renderer: 'svg', expressions: config.expressions.filter(key => key !== 'confused') };
+  }
   if (!config || !['mesh', 'svg'].includes(config.renderer)) throw new Error('未知的动态角色');
   const element = document.createElement('div');
   element.id = 'avatarSwayFrame';
@@ -45,6 +64,8 @@ export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, co
   let envelope = 0, previousSample = 0, fallback = null, boundsUrl = null, actionTimer = 0;
   const abort = new AbortController();
   const builtin = getBuiltinCharacter(config.sourceId);
+  motion = normalizeMotion({ strength: builtin.motionStrength });
+  let accessories = {};
   const behavior = new CompanionBehavior({
     getIdleSmile: () => config.expressions.includes('cat') ? 'cat' : 'grin',
     getIdleExpressions: () => builtin.idleExpressions || null,
@@ -54,8 +75,9 @@ export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, co
     },
   });
   const currentAudio = () => {
-    const playing = Boolean(started && !document.hidden && audio && !audio.paused && !audio.ended && !waiting
-      && audio.readyState >= 2 && contextRunning());
+    const playing = Boolean(started && !document.hidden && (mouthInput?.streamPlaying?.() ||
+      (audio && audio.dataset?.originalKind !== 'music' && !audio.paused && !audio.ended && !waiting
+       && audio.readyState >= 2 && contextRunning())));
     const now = performance.now();
     const dt = Math.min(.2, Math.max(0, (now - previousSample) / 1000)); previousSample = now;
     const raw = playing ? bounded(readEnergy() * 12) : 0;
@@ -69,13 +91,17 @@ export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, co
     behavior.tick();
     return { playing, level: envelope };
   };
-  const state = () => ({ ...player?.getState(), id, expression, intent: { ...intent }, motion: { ...motion },
-    renderer: config.renderer, started, recovery: recovery?.snapshot(), cycle: behavior.getState(), render: player?.getState() });
+  const state = () => {
+    const render = player?.getState();
+    return { ...render, id, manual, expression, intent: { ...intent }, motion: { ...motion },
+      renderer: config.renderer, started, recovery: recovery?.snapshot(), cycle: behavior.getState(), render };
+  };
   const applyState = () => {
-    player?.apply(intent); player?.setMotion(motion);
+    player?.setMouthInput?.(mouthInput);
+    player?.apply(intent); player?.setMotion(motion); player?.setAccessories?.(accessories);
     player?.setRuntime(runtime); player?.setHidden(!started || document.hidden);
     player?.setSpeaking(currentAudio().playing);
-    if (frozen) player?.leave();
+    if (frozen) { player?.cancelCheek?.(); player?.leave(); }
   };
   const canvasElement = () => {
     const canvas = document.createElement('canvas'); canvas.className = 'avatar-render-surface';
@@ -89,8 +115,14 @@ export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, co
     const staging = stagingFor(canvas, element.isConnected ? element.getBoundingClientRect() : bounds);
     let next;
     try {
-      const { createNewMeshPlayer } = await import('./new-mesh-player.mjs');
-      next = await createNewMeshPlayer({ canvas, sourceId: config.sourceId, readAudio: currentAudio });
+      const options = { canvas, readAudio: currentAudio };
+      if (config.sourceId === 'default') {
+        const { createPortraitPlayer } = await import('./v4-player.mjs');
+        next = await createPortraitPlayer(options);
+      } else {
+        const { createNewMeshPlayer } = await import('./new-mesh-player.mjs');
+        next = await createNewMeshPlayer({ ...options, sourceId: config.sourceId });
+      }
       next.setHidden(true);
       return { canvas, player: next };
     } catch (error) { next?.dispose(); recovery.release(canvas); throw error; }
@@ -160,28 +192,60 @@ export async function createAvatarRenderer({ id, audio, readEnergy = () => 0, co
   } catch (error) { player?.dispose(); recovery?.dispose(); abort.abort(); if (boundsUrl) URL.revokeObjectURL(boundsUrl); throw error; }
   return {
     element,
-    start() { if (disposed || started) return; started = true; applyState(); recovery?.notify(); },
+    start() {
+      if (disposed || started) return;
+      started = true;
+      applyState();
+      if (player.hitTest) bindPortraitPointer(element.closest('#avatar'), this, abort.signal);
+      recovery?.notify();
+    },
     setExpression(key) {
+      if (key === 'auto') {
+        clearTimeout(actionTimer);
+        manual = false;
+        intent = behavior.getState();
+        expression = intent.expression;
+        player?.apply(intent);
+        return state();
+      }
       if (!config.expressions.includes(key)) throw new Error('当前角色不支持这个表情');
-      manual = true;
       clearTimeout(actionTimer);
       intent = expressionIntent(key, expression);
       // Winks are an eye overlay; the selected base expression is retained.
-      if (!intent.action) expression = key;
+      if (!intent.action) { manual = true; expression = key; }
       player?.apply(intent);
       if (intent.action) actionTimer = setTimeout(() => { intent = expressionIntent(expression); player?.apply(intent); }, Math.max(0, intent.actionUntil - Date.now()));
       return state();
     },
+    setAccessories(next) {
+      if (!config.accessories.includes('glasses')) throw new Error('当前角色不支持眼镜');
+      accessories = { glasses: next?.glasses === true };
+      player?.setAccessories?.(accessories);
+    },
+    cheekPoint: side => player?.cheekPoint?.(side),
+    beginCheek: (x, y) => player?.beginCheek?.(x, y),
+    moveCheek: (x, y) => player?.moveCheek?.(x, y),
+    endCheek: () => player?.endCheek?.(),
+    cancelCheek: () => player?.cancelCheek?.(),
+    hit: (x, y, hover) => player?.hitTest?.(x, y, hover),
+    hover(inside) { player?.hover?.(inside); behavior.hover(inside); },
+    pet() { player?.pet?.(); behavior.click(); },
     setMotion(next) { motion = normalizeMotion(next, motion); player?.setMotion(motion); return state(); },
     setRuntime(next) { runtime = next || {}; player?.setRuntime(runtime); },
-    setFrozen(value) { frozen = Boolean(value); if (frozen) player?.leave(); },
+    setFrozen(value) { frozen = Boolean(value); if (frozen) { player?.cancelCheek?.(); player?.leave(); } },
     point(x, y) { behavior.mouseActivity(); if (!frozen) player?.point(x, y); },
     activity() { behavior.mouseActivity(); },
     pointCursor(cursor) {
       if (frozen) return;
-      const box = element.getBoundingClientRect();
+      const rect = element.firstElementChild.getBoundingClientRect();
+      // Match the portrait's contained art.
+      const aspect = player.viewport?.width / player.viewport?.height;
+      const width = Math.min(rect.width, rect.height * aspect) || rect.width;
+      const box = { left: rect.left + (rect.width - width) / 2, top: rect.top, width, height: rect.height };
       const target = player?.gazeTarget?.({ ...cursor, gazeBounds: { x: 0, y: 0, width: innerWidth, height: innerHeight } }, box);
-      if (target) player?.point(target.x, target.y);
+      if (target) player.point(target.x, target.y);
+      else player.point((cursor.x - box.left - width * .5) / Math.max(1, width * .5),
+        (cursor.y - box.top - box.height * .38) / Math.max(1, box.height * .55));
     },
     leave() { player?.leave(); }, getState: state,
     dispose() {

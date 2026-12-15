@@ -6,7 +6,7 @@ Midori Companion Avatar 的本地音乐试听由宿主页面播放音频、提�
 
 点击 Spotify 图标下方文字，在仍允许自动提示且未收到成功 connected 音乐状态时确认试听。音频实际开始播放、点击「不再提示」，或页面收到成功 connected 状态后，按 origin 记住不再自动弹出；暂停也算 connected，取消、Escape 或未成功播放不算。清除站点数据重置偏好，禁用存储时仅当前页面有效。
 
-「调试信息 → 本地音乐试听」是独立的手动入口，Agent 语音接入已完成、音乐已连接或自动提示已关闭后仍可重开。试听不需要 Agent、Spotify 账号或 TTS；日文歌词从 LRCLib 联网获取，使用 Ina 原视频字幕的49句时间轴，非逐字对齐。音源、时间轴和素材权利见 [试听说明](../../assets/local-audition/README.md) 与 [素材权利说明](../../ASSET_RIGHTS.md)。
+「控制台 → 本地音乐」是独立的手动入口，Agent 语音接入已完成、音乐已连接或自动提示已关闭后仍可重开。试听不需要 Agent、Spotify 账号或 TTS；日文歌词从 LRCLib 联网获取，使用 Ina 原视频字幕的49句时间轴，非逐字对齐。音源、时间轴和素材权利见 [试听说明](../../assets/local-audition/README.md) 与 [素材权利说明](../../ASSET_RIGHTS.md)。
 
 ## 嵌入边界
 

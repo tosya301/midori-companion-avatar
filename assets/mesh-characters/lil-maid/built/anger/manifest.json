@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "coordinateSpace": "source-png-pixels-y-down",
+  "sourceSize": [
+    1230,
+    1279
+  ],
+  "parameter": "expressionAngry",
+  "defaultStrength": 1,
+  "cleanHead": {
+    "file": "head-brow-clean.png",
+    "rect": [
+      0,
+      50,
+      1194,
+      1054
+    ],
+    "sourceLayer": "head"
+  },
+  "brows": [
+    {
+      "eye": 0,
+      "file": "brow0-neutral.png",
+      "rect": [
+        346,
+        659,
+        184,
+        52
+      ],
+      "innerX": 518,
+      "outerX": 355,
+      "innerDown": 24,
+      "outerUp": 6,
+      "innerShift": 3.5,
+      "curve": [
+        [
+          359,
+          702
+        ],
+        [
+          365,
+          699
+        ],
+        [
+          370,
+          696
+        ],
+        [
+          375,
+          694
+        ],
+        [
+          380,
+          692
+        ],
+        [
+          385,
+          690
+        ],
+        [
+          390,
+          688
+        ],
+        [
+          395,
+          686
+        ],
+        [
+          400,
+          684.5
+        ],
+        [
+          405,
+          683
+        ],
+        [
+          410,
+          682
+        ],
+        [
+          415,
+          681
+        ],
+        [
+          420,
+          680
+        ],
+        [
+          425,
+          679
+        ],
+        [
+          430,
+          678
+        ],
+        [
+          435,
+          677
+        ],
+        [
+          440,
+          676.5
+        ],
+        [
+          445,
+          675.5
+        ],
+        [
+          450,
+          675
+        ],
+        [
+          455,
+          674
+        ],
+        [
+          460,
+          674.5
+        ],
+        [
+          465,
+          674
+        ],
+        [
+          470,
+          674
+        ],
+        [
+          475,
+          674
+        ],
+        [
+          480,
+          674
+        ],
+        [
+          485,
+          675
+        ],
+        [
+          490,
+          675
+        ],
+        [
+          495,
+          676
+        ],
+        [
+          500,
+          676.5
+        ],
+        [
+          505,
+          677.5
+        ],
+        [
+          510,
+          679
+        ],
+        [
+          515,
+          681
+        ],
+        [
+          521,
+          684
+        ]
+      ],
+      "crossings": [
+        {
+          "range": [
+            393,
+            414
+          ],
+          "left": [
+            383,
+            390
+          ],
+          "right": [
+            415,
+            422
+          ]
+        }
+      ]
+    },
+    {
+      "eye": 1,
+      "file": "brow1-neutral.png",
+      "rect": [
+        698,
+        659,
+        181,
+        53
+      ],
+      "innerX": 710,
+      "outerX": 870,
+      "innerDown": 24,
+      "outerUp": 6,
+      "innerShift": -3.5,
+      "curve": [
+        [
+          706,
+          685
+        ],
+        [
+          712,
+          682
+        ],
+        [
+          720,
+          678.9
+        ],
+        [
+          730,
+          676.3
+        ],
+        [
+          740,
+          674.8
+        ],
+        [
+          750,
+          674.2
+        ],
+        [
+          760,
+          674.2
+        ],
+        [
+          775,
+          675.2
+        ],
+        [
+          790,
+          676.9
+        ],
+        [
+          805,
+          679.5
+        ],
+        [
+          820,
+          682.7
+        ],
+        [
+          835,
+          687
+        ],
+        [
+          850,
+          692.4
+        ],
+        [
+          863,
+          697.7
+        ],
+        [
+          872,
+          702
+        ]
+      ],
+      "crossings": [
+        {
+          "range": [
+            705,
+            726
+          ],
+          "left": [
+            728,
+            736
+          ],
+          "right": [
+            731,
+            739
+          ],
+          "taper": [
+            706,
+            717
+          ]
+        },
+        {
+          "range": [
+            748,
+            783
+          ],
+          "left": [
+            735,
+            743
+          ],
+          "right": [
+            786,
+            794
+          ]
+        }
+      ]
+    }
+  ],
+  "eyes": [
+    {
+      "eye": 0,
+      "mask": "eye0-lid-control.png",
+      "protect": "eye0-fixed-mask.png",
+      "rect": [
+        322,
+        729,
+        258,
+        214
+      ],
+      "innerX": 523.0,
+      "outerX": 380.0,
+      "innerDown": 6,
+      "outerUp": 1.5,
+      "verticalBand": [
+        747,
+        768,
+        827,
+        873
+      ],
+      "coordinateSpace": "source-png-pixels-y-down",
+      "controlSpace": "target"
+    },
+    {
+      "eye": 1,
+      "mask": "eye1-lid-control.png",
+      "protect": "eye1-fixed-mask.png",
+      "rect": [
+        661,
+        726,
+        274,
+        219
+      ],
+      "innerX": 698.0,
+      "outerX": 848.0,
+      "innerDown": 6,
+      "outerUp": 1.5,
+      "verticalBand": [
+        747,
+        768,
+        827,
+        873
+      ],
+      "coordinateSpace": "source-png-pixels-y-down",
+      "controlSpace": "target"
+    }
+  ],
+  "mouth": {
+    "parameter": "mouthDaze",
+    "value": 1,
+    "unchanged": true
+  },
+  "notes": [
+    "Thoughtful and thoughtful-cat share the same brow/lid materials; mouth is independent.",
+    "Zero strength uses original head and original eye UV; 0..0.05 surface blend is continuous.",
+    "Eyebrow crossings use only newly calibrated local source PNG pigments.",
+    "Target-space lid control, 2px fixed-art buffer and 12px feather; iris UV stays fixed.",
+    "Full source alpha is retained in clean head. GPU animation review is required separately."
+  ]
+}

@@ -1,10 +1,11 @@
-const WINK_MS = 1320, AUTO_GRIN_MS = 16000, DAZE_MS = 16000;
+import { WINK_MS, AUTO_GRIN_MS, DAZE_MS } from './behavior.mjs';
 
 export const EXPRESSIONS = Object.freeze([
   { key: 'neutral', label: '自然' }, { key: 'softSmile', label: '浅笑' },
   { key: 'smile', label: '开心' }, { key: 'winkLeft', label: '左眨眼' },
   { key: 'winkRight', label: '右眨眼' }, { key: 'sleepy', label: '困倦' },
-  { key: 'thoughtful', label: '思索' }, { key: 'surprise', label: '惊讶' },
+  { key: 'thoughtful', label: '思索' }, { key: 'determined', label: '坚毅的眼神' }, { key: 'surprise', label: '惊讶' },
+  { key: 'confused', label: '疑惑' },
   { key: 'cat', label: '猫嘴' },
   { key: 'thoughtfulCat', label: '思索猫嘴' },
 ].map(Object.freeze));
@@ -41,7 +42,7 @@ export function createVisualPreview({ now = Date.now, onChange = () => {} } = {}
   }
   return {
     getState: () => active, clear, tick,
-    start(category, key, { eyeOverlay = false, baseIntent = {}, actionUntil, hold = false } = {}) {
+    start(category, key, { eyeOverlay = false, preserveExpression = false, retainThinking = false, baseIntent = {}, actionUntil, hold = false } = {}) {
       const catalog = category === 'expressions' ? EXPRESSIONS : category === 'states' ? STATES : [];
       if (!catalog.some(item => item.key === key)) throw new Error('未知的表情或状态。');
       tick();
@@ -60,6 +61,15 @@ export function createVisualPreview({ now = Date.now, onChange = () => {} } = {}
         intent.mouthOverride = key === 'grin' ? 'smileReference' : 'round';
         duration = key === 'grin' ? AUTO_GRIN_MS : DAZE_MS;
       } else behavior = key;
+      // A mouth/presence demonstration can run on the selected artwork.
+      // Its own deadline and speech envelope still belong to this new state.
+      if (category === 'states' && preserveExpression) {
+        intent.expression = previous?.intent?.expression ?? baseIntent.expression ?? 'neutral';
+      }
+      if (retainThinking && previous?.behavior === 'thinking' && category === 'expressions' && !intent.action) {
+        behavior = 'thinking';
+        if (previous.until !== null) duration = previous.until - startedAt;
+      }
       if (overlay) {
         const underlying = resume?.intent ?? baseIntent;
         intent.expression = underlying.action === 'surprise' ? 'surprise' : underlying.expression || 'neutral';
@@ -81,6 +91,11 @@ export function resolveVisualPreview(preview, { intent = {}, presence, audio, no
   // Resume locally as well so a valid mouth never flashes back to neutral.
   const live = value => value && (value.until === null || now < value.until);
   if (preview?.eyeOverlay && !live(preview) && live(preview.resumePreview)) preview = preview.resumePreview;
+  // A valid determined selection keeps its artwork while real conversation
+  // owns presence and measured speech; the original deadline still applies.
+  if (live(preview) && preview.intent?.expression === 'determined' && presence.conversational) {
+    return { intent: { ...intent, expression: 'determined' }, ...presence, audio, preview: null };
+  }
   if (!live(preview) || presence.conversational) return { intent, ...presence, audio, preview: null };
   const speaking = preview.behavior === 'speaking';
   // Same silent syllable envelope as the existing web motion demonstration.

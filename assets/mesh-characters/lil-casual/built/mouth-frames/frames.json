@@ -1,0 +1,1678 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "file": "a-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0
+    },
+    {
+      "file": "a-01.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.03125
+    },
+    {
+      "file": "a-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.0625
+    },
+    {
+      "file": "a-03.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.09375
+    },
+    {
+      "file": "a-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.125
+    },
+    {
+      "file": "a-05.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.15625
+    },
+    {
+      "file": "a-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.1875
+    },
+    {
+      "file": "a-07.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.21875
+    },
+    {
+      "file": "a-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.25
+    },
+    {
+      "file": "a-09.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.28125
+    },
+    {
+      "file": "a-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.3125
+    },
+    {
+      "file": "a-11.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.34375
+    },
+    {
+      "file": "a-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.375
+    },
+    {
+      "file": "a-13.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.40625
+    },
+    {
+      "file": "a-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.4375
+    },
+    {
+      "file": "a-15.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.46875
+    },
+    {
+      "file": "a-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.5
+    },
+    {
+      "file": "a-17.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.53125
+    },
+    {
+      "file": "a-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.5625
+    },
+    {
+      "file": "a-19.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.59375
+    },
+    {
+      "file": "a-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.625
+    },
+    {
+      "file": "a-21.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.65625
+    },
+    {
+      "file": "a-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.6875
+    },
+    {
+      "file": "a-23.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.71875
+    },
+    {
+      "file": "a-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.75
+    },
+    {
+      "file": "a-25.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.78125
+    },
+    {
+      "file": "a-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.8125
+    },
+    {
+      "file": "a-27.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.84375
+    },
+    {
+      "file": "a-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.875
+    },
+    {
+      "file": "a-29.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.90625
+    },
+    {
+      "file": "a-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.9375
+    },
+    {
+      "file": "a-31.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 0.96875
+    },
+    {
+      "file": "a-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "a",
+      "openness": 1
+    },
+    {
+      "file": "i-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0
+    },
+    {
+      "file": "i-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.0625
+    },
+    {
+      "file": "i-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.125
+    },
+    {
+      "file": "i-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.1875
+    },
+    {
+      "file": "i-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.25
+    },
+    {
+      "file": "i-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.3125
+    },
+    {
+      "file": "i-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.375
+    },
+    {
+      "file": "i-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.4375
+    },
+    {
+      "file": "i-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.5
+    },
+    {
+      "file": "i-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.5625
+    },
+    {
+      "file": "i-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.625
+    },
+    {
+      "file": "i-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.6875
+    },
+    {
+      "file": "i-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.75
+    },
+    {
+      "file": "i-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.8125
+    },
+    {
+      "file": "i-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.875
+    },
+    {
+      "file": "i-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 0.9375
+    },
+    {
+      "file": "i-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "i",
+      "openness": 1
+    },
+    {
+      "file": "o-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0
+    },
+    {
+      "file": "o-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.0625
+    },
+    {
+      "file": "o-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.125
+    },
+    {
+      "file": "o-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.1875
+    },
+    {
+      "file": "o-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.25
+    },
+    {
+      "file": "o-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.3125
+    },
+    {
+      "file": "o-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.375
+    },
+    {
+      "file": "o-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.4375
+    },
+    {
+      "file": "o-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.5
+    },
+    {
+      "file": "o-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.5625
+    },
+    {
+      "file": "o-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.625
+    },
+    {
+      "file": "o-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.6875
+    },
+    {
+      "file": "o-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.75
+    },
+    {
+      "file": "o-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.8125
+    },
+    {
+      "file": "o-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.875
+    },
+    {
+      "file": "o-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 0.9375
+    },
+    {
+      "file": "o-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "o",
+      "openness": 1
+    },
+    {
+      "file": "softSmile-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0
+    },
+    {
+      "file": "softSmile-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.0625
+    },
+    {
+      "file": "softSmile-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.125
+    },
+    {
+      "file": "softSmile-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.1875
+    },
+    {
+      "file": "softSmile-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.25
+    },
+    {
+      "file": "softSmile-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.3125
+    },
+    {
+      "file": "softSmile-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.375
+    },
+    {
+      "file": "softSmile-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.4375
+    },
+    {
+      "file": "softSmile-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.5
+    },
+    {
+      "file": "softSmile-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.5625
+    },
+    {
+      "file": "softSmile-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.625
+    },
+    {
+      "file": "softSmile-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.6875
+    },
+    {
+      "file": "softSmile-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.75
+    },
+    {
+      "file": "softSmile-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.8125
+    },
+    {
+      "file": "softSmile-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.875
+    },
+    {
+      "file": "softSmile-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 0.9375
+    },
+    {
+      "file": "softSmile-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "softSmile",
+      "openness": 1
+    },
+    {
+      "file": "sleepy-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0
+    },
+    {
+      "file": "sleepy-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.0625
+    },
+    {
+      "file": "sleepy-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.125
+    },
+    {
+      "file": "sleepy-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.1875
+    },
+    {
+      "file": "sleepy-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.25
+    },
+    {
+      "file": "sleepy-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.3125
+    },
+    {
+      "file": "sleepy-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.375
+    },
+    {
+      "file": "sleepy-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.4375
+    },
+    {
+      "file": "sleepy-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.5
+    },
+    {
+      "file": "sleepy-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.5625
+    },
+    {
+      "file": "sleepy-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.625
+    },
+    {
+      "file": "sleepy-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.6875
+    },
+    {
+      "file": "sleepy-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.75
+    },
+    {
+      "file": "sleepy-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.8125
+    },
+    {
+      "file": "sleepy-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.875
+    },
+    {
+      "file": "sleepy-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 0.9375
+    },
+    {
+      "file": "sleepy-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "sleepy",
+      "openness": 1
+    },
+    {
+      "file": "daze-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0
+    },
+    {
+      "file": "daze-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.0625
+    },
+    {
+      "file": "daze-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.125
+    },
+    {
+      "file": "daze-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.1875
+    },
+    {
+      "file": "daze-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.25
+    },
+    {
+      "file": "daze-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.3125
+    },
+    {
+      "file": "daze-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.375
+    },
+    {
+      "file": "daze-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.4375
+    },
+    {
+      "file": "daze-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.5
+    },
+    {
+      "file": "daze-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.5625
+    },
+    {
+      "file": "daze-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.625
+    },
+    {
+      "file": "daze-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.6875
+    },
+    {
+      "file": "daze-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.75
+    },
+    {
+      "file": "daze-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.8125
+    },
+    {
+      "file": "daze-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.875
+    },
+    {
+      "file": "daze-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 0.9375
+    },
+    {
+      "file": "daze-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "daze",
+      "openness": 1
+    },
+    {
+      "file": "grin-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0
+    },
+    {
+      "file": "grin-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.0625
+    },
+    {
+      "file": "grin-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.125
+    },
+    {
+      "file": "grin-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.1875
+    },
+    {
+      "file": "grin-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.25
+    },
+    {
+      "file": "grin-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.3125
+    },
+    {
+      "file": "grin-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.375
+    },
+    {
+      "file": "grin-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.4375
+    },
+    {
+      "file": "grin-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.5
+    },
+    {
+      "file": "grin-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.5625
+    },
+    {
+      "file": "grin-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.625
+    },
+    {
+      "file": "grin-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.6875
+    },
+    {
+      "file": "grin-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.75
+    },
+    {
+      "file": "grin-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.8125
+    },
+    {
+      "file": "grin-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.875
+    },
+    {
+      "file": "grin-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 0.9375
+    },
+    {
+      "file": "grin-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "grin",
+      "openness": 1
+    },
+    {
+      "file": "cat-00.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0
+    },
+    {
+      "file": "cat-02.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.0625
+    },
+    {
+      "file": "cat-04.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.125
+    },
+    {
+      "file": "cat-06.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.1875
+    },
+    {
+      "file": "cat-08.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.25
+    },
+    {
+      "file": "cat-10.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.3125
+    },
+    {
+      "file": "cat-12.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.375
+    },
+    {
+      "file": "cat-14.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.4375
+    },
+    {
+      "file": "cat-16.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.5
+    },
+    {
+      "file": "cat-18.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.5625
+    },
+    {
+      "file": "cat-20.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.625
+    },
+    {
+      "file": "cat-22.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.6875
+    },
+    {
+      "file": "cat-24.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.75
+    },
+    {
+      "file": "cat-26.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.8125
+    },
+    {
+      "file": "cat-28.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.875
+    },
+    {
+      "file": "cat-30.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 0.9375
+    },
+    {
+      "file": "cat-32.png",
+      "rect": [
+        573,
+        843,
+        111,
+        76
+      ],
+      "form": "cat",
+      "openness": 1
+    }
+  ],
+  "provenance": "Original casual PNG skin and alpha; registered existing lil mouth geometry, local lip clearing only."
+}

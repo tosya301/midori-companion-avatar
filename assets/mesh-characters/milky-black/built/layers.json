@@ -312,6 +312,50 @@
           870,
           1110
         ]
+      },
+      {
+        "name": "cloth_leftPlume",
+        "owner": "body",
+        "file": "semantic/cloth_leftPlume.png",
+        "rect": [
+          276,
+          1261,
+          240,
+          262
+        ]
+      },
+      {
+        "name": "cloth_rightPlume",
+        "owner": "body",
+        "file": "semantic/cloth_rightPlume.png",
+        "rect": [
+          1397,
+          1261,
+          238,
+          262
+        ]
+      },
+      {
+        "name": "cloth_leftCovert",
+        "owner": "body",
+        "file": "semantic/cloth_leftCovert.png",
+        "rect": [
+          341,
+          1273,
+          172,
+          178
+        ]
+      },
+      {
+        "name": "cloth_rightCovert",
+        "owner": "body",
+        "file": "semantic/cloth_rightCovert.png",
+        "rect": [
+          1401,
+          1273,
+          172,
+          178
+        ]
       }
     ],
     "eyes": "eye-frames/frames.json",

@@ -1,0 +1,94 @@
+/* A reading view in the same control shelf. The stage remains interactive. */
+html[data-theme] #controlCard:has(> #chatHistoryDialog[open]) {
+  overflow: hidden;
+  padding: 0;
+}
+#controlCard:has(> #chatHistoryDialog[open]) > :not(#chatHistoryDialog) { display: none !important; }
+#controlCard #chatHistoryDialog:not([open]), #controlCard #chatHistoryDialog [hidden] { display: none !important; }
+#controlCard #chatHistoryDialog[open] {
+  --edge: 21px;
+  position: static;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: min(570px, calc(100dvh - 136px));
+  max-height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  border: none;
+  font: inherit;
+  text-align: left;
+}
+#chatHistoryDialog :is(header,footer,[data-ask]), #controlCard #chatHistoryDialog :is(button,label) {
+  display: flex; align-items: center; gap: 6px; margin: 0; flex: none;
+}
+#chatHistoryDialog header { padding: 14px var(--edge) 12px; border-bottom: 1px solid var(--line); }
+#controlCard #chatHistoryDialog h2 { font-size: 18px; flex: 1; }
+#controlCard #chatHistoryDialog button {
+  justify-content: center; background: transparent; color: var(--muted);
+  padding: 0 7px; font-size: 12px; min-height: 32px; border: none; border-radius: 10px;
+}
+#controlCard #chatHistoryDialog button:hover { transform: none; background: var(--soft); color: var(--ink); }
+#controlCard #chatHistoryDialog button[data-back] { margin-left: -9px; color: var(--ink); }
+#controlCard #chatHistoryDialog button[data-back] svg { width: 19px; height: 19px; }
+#controlCard #clearChatHistory { margin-right: -7px; }
+#controlCard #chatHistoryDialog [data-ask] {
+  gap: 3px; margin: 12px 14px 0; padding: 6px 8px 6px 12px; font-size: 12px;
+  background: var(--soft); border-radius: 12px; flex-wrap: wrap;
+}
+#chatHistoryDialog [data-ask] span { flex: 1 0 auto; }
+#controlCard #chatHistoryDialog #confirmClearChatHistory { color: #a6372d; }
+html[data-theme=night] #controlCard #chatHistoryDialog #confirmClearChatHistory { color: #ffb698; }
+#chatHistoryDialog [data-empty] {
+  flex: 1; gap: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 13px; padding: 12px; text-align: center;
+}
+#chatHistoryDialog [data-empty] strong { color: var(--ink); font-size: 15px; font-weight: 600; }
+#controlCard #chatHistoryDialog [data-empty] svg {
+  width: 48px; height: 48px; box-sizing: border-box; margin-bottom: 6px; padding: 11px;
+  background: var(--soft); color: var(--accent); border-radius: 17px;
+}
+#chatHistoryDialog ol {
+  flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; min-height: 0; list-style: none;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  margin: 0; padding: 18px var(--edge) 22px; user-select: text; -webkit-user-select: text;
+}
+#chatHistoryDialog li + li { margin-top: 22px; }
+#chatHistoryDialog li > div > div { display: flex; align-items: baseline; gap: 8px; }
+#chatHistoryDialog .history-question > div { flex-direction: row-reverse; }
+#chatHistoryDialog strong { font-size: 12px; color: var(--accent); font-weight: 650; }
+#chatHistoryDialog time { color: var(--muted); font-weight: 450; font-size: 11px; font-variant-numeric: tabular-nums; }
+#chatHistoryDialog p {
+  margin: 6px 0 0; color: var(--ink); font-size: 14px; line-height: 1.65; font-weight: 450;
+  white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
+}
+#chatHistoryDialog .history-question { margin-bottom: 15px; }
+#chatHistoryDialog .history-question p {
+  background: var(--selected, var(--soft)); max-width: 92%; padding: 8px 13px;
+  margin-left: auto; width: fit-content; border-radius: 14px 4px 14px 14px;
+}
+#chatHistoryDialog footer {
+  justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+  padding: 9px var(--edge) 11px;
+}
+#controlCard #chatHistoryDialog label { min-height: 32px; font-size: 12px; cursor: pointer; }
+#chatHistoryDialog input {
+  appearance: none; margin: 0; width: 16px; height: 16px; border: 1.5px solid var(--muted);
+  border-radius: 5px; display: grid; place-items: center; cursor: pointer;
+}
+#chatHistoryDialog input:checked { background: var(--accent); border-color: var(--accent); }
+#chatHistoryDialog input:checked::after {
+  content: ''; border: solid var(--on-accent); border-width: 0 2px 2px 0;
+  width: 4px; height: 8px; transform: translateY(-1px) rotate(45deg);
+}
+#chatHistoryDialog :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 640px), (max-height: 650px) {
+  #controlCard #chatHistoryDialog[open] { --edge: 16px; }
+  #chatHistoryDialog header { padding-block: 9px; }
+  #chatHistoryDialog footer { padding-block: 5px; }
+}

@@ -66,6 +66,30 @@ describe('Sonnet minimal runtime backport', () => {
         }
         dispose(scene);
     });
+    it.each([1, 1.5, 2])('keeps the enabled filter chain tied to a %sx canvas', textureResolution => {
+        const scene = build({ tuning: { ...DEFAULT_SONNET_TUNING, textureResolution, postProcessEnabled: true } });
+        try {
+            const filters = scene.container.filters ?? [];
+            expect(filters.length).toBeGreaterThan(2);
+            for (const filter of filters) {
+                expect(filter.resolution).toBe(filter === scene.transitionBlurFilter ? textureResolution * 0.5 : 'inherit');
+                expect(filter.antialias).toBe('inherit');
+            }
+            expect(scene.container.filterArea).toMatchObject({ x: 0, y: 0, width: 1280, height: 720 });
+        } finally {
+            dispose(scene);
+        }
+    });
+    it('pins the transition frame to the viewport even without post-processing', () => {
+        const scene = build();
+        try {
+            expect(scene.container.filterArea).toMatchObject({ x: 0, y: 0, width: 1280, height: 720 });
+            expect(scene.transitionGlitchEffect?.filter.resolution).toBe('inherit');
+            expect(scene.transitionGlitchEffect?.filter.padding).toBe(0);
+        } finally {
+            dispose(scene);
+        }
+    });
     it('still omits transition filters in static mode', () => {
         const scene = build({ staticMode: true });
         expect(scene.transitionBlurFilter).toBeNull();

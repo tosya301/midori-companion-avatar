@@ -1,0 +1,1 @@
+import{WebGPURenderer as e}from"./lib-BqW9l2Ft.js";export{e as WebGPURenderer};

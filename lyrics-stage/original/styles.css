@@ -193,12 +193,6 @@ body[data-template="cinema"] .app-shell::before { top: 0; } body[data-template="
 body[data-template="cinema"] .lyric-line { font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 600; letter-spacing: .025em; }
 body[data-template="cinema"] .stage-grid { opacity: 0; }
 
-body[data-template="pixel"] { --bg: #140c24; --accent: #ff9fd6; --accent-2: #7a55ff; }
-body[data-template="pixel"] .stage-grid { opacity: .48; background-size: 32px 32px; image-rendering: pixelated; }
-body[data-template="pixel"] .lyric-line { font-family: Menlo, Monaco, "PingFang SC", monospace; font-weight: 800; letter-spacing: -.06em; }
-body[data-template="pixel"] .lyric-line[data-offset="0"] { text-shadow: 5px 5px 0 #6c42d8, -3px -3px 0 #ff8dcf; }
-body[data-template="pixel"] .cover, body[data-template="pixel"] .control-rail, body[data-template="pixel"] .template-button { border-radius: 2px; }
-
 body[data-template="cloud"] { --bg: #0e1b24; --accent: #b5e7f2; --accent-2: #356877; }
 body[data-template="cloud"] .lyric-stack { transform: rotate(-5deg); }
 body[data-template="cloud"] .lyric-line { text-align: left; font-family: "Songti SC", serif; font-weight: 520; letter-spacing: .01em; }
@@ -279,3 +273,6 @@ body[data-host-theme="light"] {
   --muted: rgba(255, 255, 255, .42);
   --line: rgba(255, 255, 255, .15);
 }
+/* Listen Together embed: its standalone settings rail is intentionally absent.
+   Keep the active lyric readable in the small style-preview viewport. */
+body:not(.rail-hidden) .lyric-stage { opacity: 1; }

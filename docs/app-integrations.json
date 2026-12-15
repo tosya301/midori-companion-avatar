@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "catalog_source": "assets/shortcut-families/catalog.mjs",
-  "app_count": 17,
-  "family_count": 5,
-  "context_count": 6,
+  "app_count": 13,
+  "family_count": 4,
+  "context_count": 5,
   "families": [
     {
       "id": "mail",
@@ -37,17 +37,6 @@
       ]
     },
     {
-      "id": "creative",
-      "name": "创作",
-      "root": "figma",
-      "apps": [
-        "figma",
-        "blender",
-        "photoshop",
-        "aftereffects"
-      ]
-    },
-    {
       "id": "video",
       "name": "视频",
       "root": "youtube",
@@ -72,8 +61,7 @@
   },
   "status_legend": {
     "website_only": "大图标打开目录网址；名称不是已实现的账户工具。",
-    "context_seam_only": "名称选择输入上下文；需要用户侧 adapter 执行任务，不代表账户集成可用。",
-    "local_launch_disabled": "目录保留 launch 标记，但公开版禁用本地启动且无预置路径。"
+    "context_seam_only": "名称选择输入上下文；需要用户侧 adapter 执行任务，不代表账户集成可用。"
   },
   "security_rules": [
     "账户凭据只属于用户侧 harness，不进入仓库、上下文、字幕或语音。",
@@ -110,7 +98,7 @@
       "native_account_integration_included": false,
       "desired_provider_harness_permission_config": "用户自有 Gmail API/OAuth 或已授权浏览器；先只读邮件，发送/删除另行确认。",
       "safe_verification": "只读列出测试邮箱的一封邮件；不发信、不标记、不删除。",
-      "missing_work": "邮箱读取、未读计数、草稿与发送适配器；禁止恢复旧私有轮询。",
+      "missing_work": "邮箱读取、草稿与发送适配器。",
       "verification_status": "source_mapping_checked; live_provider_not_tested"
     },
     {
@@ -188,19 +176,38 @@
         {
           "path": "app.js",
           "symbol": "setMidoriInputContext / submitMidoriInput"
+        },
+        {
+          "path": "spotify_desktop.py",
+          "symbol": "SpotifyDesktop"
+        },
+        {
+          "path": "assets/companion/music.mjs",
+          "symbol": "initMusic"
         }
       ],
-      "status": "context_seam_only",
-      "adapter_required": true,
+      "status": "opt_in_macos_desktop_controls",
+      "adapter_required": false,
       "native_account_integration_included": false,
-      "desired_provider_harness_permission_config": "用户自有 Spotify 授权和播放设备；播放控制由用户 agent 执行，歌词显示不需要 Spotify 登录。",
-      "safe_verification": "先用自造歌词状态验证本地显示；账户适配后只读查询当前播放。",
-      "missing_work": "账户读取/播放控制适配器；用户授权后才控制设备。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested",
+      "desired_provider_harness_permission_config": "使用者在连接设置中启用 Mac 桌面版快控并允许系统自动化。随播放自动打开歌词菜单。可另行开启 LRCLIB 联网匹配或导入本机 LRC。",
+      "safe_verification": "连接只查询状态，不播放、不切歌。自备测试歌词验证外部时钟。",
+      "missing_work": "未集成账号搜索、跨设备选择、播放列表和平台歌词获取。",
+      "verification_status": "macos_playback_clock_and_lyrics_verified; transport_actions_simulated",
       "optional_public_display_api": {
         "method": "POST",
         "path": "/api/lyrics/state",
         "purpose": "仅向本地歌词舞台提交状态；不读取或控制 Spotify 账户。"
+      },
+      "local_desktop_control": {
+        "platform": "macOS",
+        "default_enabled": false,
+        "guide": "docs/MUSIC.md",
+        "status": "/api/spotify/status",
+        "connect": "/api/spotify/connect",
+        "command": "/api/spotify/quick-control",
+        "now_playing": "/api/spotify/now-playing",
+        "lyrics": "/api/spotify/lyrics",
+        "online_lyrics_default_enabled": false
       }
     },
     {
@@ -228,7 +235,8 @@
       "desired_provider_harness_permission_config": "用户自有 Apple Music/MusicKit 或浏览器能力；订阅及播放权限按用户环境验证。",
       "safe_verification": "先只读网页；账户适配后只读查询媒体信息。",
       "missing_work": "增加 context 与播放状态/控制适配器。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
+      "verification_status": "source_mapping_checked; live_provider_not_tested",
+      "setup_guide": "docs/MUSIC.md"
     },
     {
       "id": "netease",
@@ -255,7 +263,8 @@
       "desired_provider_harness_permission_config": "用户自有网易云音乐授权浏览器或合法可用接口；明确设备控制权限。",
       "safe_verification": "只读打开网站；不自动登录或改变播放。",
       "missing_work": "增加 context、曲目读取/播放控制适配器。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
+      "verification_status": "source_mapping_checked; live_provider_not_tested",
+      "setup_guide": "docs/MUSIC.md"
     },
     {
       "id": "qqmusic",
@@ -282,7 +291,8 @@
       "desired_provider_harness_permission_config": "用户自有 QQ音乐授权浏览器或合法可用接口；明确设备控制权限。",
       "safe_verification": "只读打开网站；不自动登录或改变播放。",
       "missing_work": "增加 context、曲目读取/播放控制适配器。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
+      "verification_status": "source_mapping_checked; live_provider_not_tested",
+      "setup_guide": "docs/MUSIC.md"
     },
     {
       "id": "x",
@@ -367,118 +377,6 @@
       "desired_provider_harness_permission_config": "用户自有 Instagram/Meta 授权或浏览器；读取、发布与消息权限分离。",
       "safe_verification": "只读公开页面；不关注、不发布、不发消息。",
       "missing_work": "增加 context 与内容/账户适配器。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
-    },
-    {
-      "id": "figma",
-      "name": "Figma",
-      "family": "creative",
-      "website": "https://www.figma.com/",
-      "context": "figma",
-      "catalog_launch": null,
-      "local_launch_enabled": false,
-      "public_integration_anchor": "docs/FLOATING_ICONS.md#figma",
-      "source_anchors": [
-        {
-          "path": "assets/shortcut-families/catalog.mjs",
-          "symbol": "apps.figma"
-        },
-        {
-          "path": "assets/shortcut-families/families.js",
-          "symbol": "mount / render / select"
-        },
-        {
-          "path": "app.js",
-          "symbol": "setMidoriInputContext / submitMidoriInput"
-        }
-      ],
-      "status": "context_seam_only",
-      "adapter_required": true,
-      "native_account_integration_included": false,
-      "desired_provider_harness_permission_config": "用户自有 Figma API/OAuth/MCP 或浏览器；用户指定文件且授予最小读取权限。",
-      "safe_verification": "读取用户授权的测试文件元数据；不改设计。",
-      "missing_work": "文件读取/设计操作适配器；写入和导出范围确认。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
-    },
-    {
-      "id": "blender",
-      "name": "Blender",
-      "family": "creative",
-      "website": null,
-      "context": null,
-      "catalog_launch": "blender",
-      "local_launch_enabled": false,
-      "public_integration_anchor": "docs/FLOATING_ICONS.md#blender",
-      "source_anchors": [
-        {
-          "path": "assets/shortcut-families/catalog.mjs",
-          "symbol": "apps.blender"
-        },
-        {
-          "path": "assets/shortcut-families/families.js",
-          "symbol": "mount / render / select"
-        }
-      ],
-      "status": "local_launch_disabled",
-      "adapter_required": true,
-      "native_account_integration_included": false,
-      "desired_provider_harness_permission_config": "未来由用户显式提供自有 Blender 可执行文件路径和本地启动权限；不得扫描机器或预置路径。",
-      "safe_verification": "当前确认本地启动被拒绝且不创建进程；未来先核验路径和启动授权。",
-      "missing_work": "用户自有路径配置、固定程序白名单、启动确认与不确定结果核验；公开版不提供本地启动实现。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
-    },
-    {
-      "id": "photoshop",
-      "name": "Adobe Photoshop",
-      "family": "creative",
-      "website": "https://www.adobe.com/products/photoshop.html",
-      "context": null,
-      "catalog_launch": null,
-      "local_launch_enabled": false,
-      "public_integration_anchor": "docs/FLOATING_ICONS.md#photoshop",
-      "source_anchors": [
-        {
-          "path": "assets/shortcut-families/catalog.mjs",
-          "symbol": "apps.photoshop"
-        },
-        {
-          "path": "assets/shortcut-families/families.js",
-          "symbol": "mount / render / select"
-        }
-      ],
-      "status": "website_only",
-      "adapter_required": true,
-      "native_account_integration_included": false,
-      "desired_provider_harness_permission_config": "用户自有 Photoshop 安装、许可及明确的脚本/自动化接口；文件范围需授权。",
-      "safe_verification": "当前只打开产品网站；未来仅操作用户创建的临时测试文档。",
-      "missing_work": "增加 context 与本地应用适配器；不假定桌面启动已经可用。",
-      "verification_status": "source_mapping_checked; live_provider_not_tested"
-    },
-    {
-      "id": "aftereffects",
-      "name": "Adobe After Effects",
-      "family": "creative",
-      "website": "https://www.adobe.com/products/aftereffects.html",
-      "context": null,
-      "catalog_launch": null,
-      "local_launch_enabled": false,
-      "public_integration_anchor": "docs/FLOATING_ICONS.md#aftereffects",
-      "source_anchors": [
-        {
-          "path": "assets/shortcut-families/catalog.mjs",
-          "symbol": "apps.aftereffects"
-        },
-        {
-          "path": "assets/shortcut-families/families.js",
-          "symbol": "mount / render / select"
-        }
-      ],
-      "status": "website_only",
-      "adapter_required": true,
-      "native_account_integration_included": false,
-      "desired_provider_harness_permission_config": "用户自有 After Effects 安装、许可及明确的脚本/自动化接口；输出路径需授权。",
-      "safe_verification": "当前只打开产品网站；未来仅检查临时测试项目，不渲染收费任务。",
-      "missing_work": "增加 context 与本地应用适配器；渲染前确认资源与输出范围。",
       "verification_status": "source_mapping_checked; live_provider_not_tested"
     },
     {

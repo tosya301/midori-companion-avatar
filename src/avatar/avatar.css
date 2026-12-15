@@ -13,3 +13,7 @@
   height: 100%;
   object-fit: contain;
 }
+
+.avatar:is([data-sway-mode="green"], [data-sway-mode="white"]) {
+  touch-action: none;
+}

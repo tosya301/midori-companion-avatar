@@ -1,9 +1,9 @@
 .night-aqua-cat {
-  position: absolute;
+  position: fixed;
   left: 50%;
   top: 50%;
   z-index: 1;
-  width: clamp(64px, 6.5vw, 104px);
+  width: clamp(60.8px, 6.175vw, 98.8px);
   pointer-events: none;
   user-select: none;
   opacity: 0;

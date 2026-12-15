@@ -13,6 +13,8 @@ test('same-origin API POST gets CSRF header without a secret',async()=>{
   assert.equal(call.init.headers.get('X-Midori-Action'),'public-ui');
   assert.equal(call.init.headers.get('Authorization'),null);
   assert.equal(call.init.body,'{}');
+  assert.equal(call.init.mode,'same-origin');
+  assert.equal(call.init.redirect,'error');
   assert.equal(source.headers['X-Midori-Action'],'launch-blender');
 });
 test('read requests and remote requests never gain a write header',async()=>{

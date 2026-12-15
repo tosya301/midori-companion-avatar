@@ -2,7 +2,6 @@
 .shortcut-family { --family-accent:57,123,89; --family-chevron:rgba(30,45,36,.64); --family-mini-art:22px; --family-mini-box:30px; --family-shift-y:0px; }
 html[data-theme="night"] .shortcut-family { --family-accent:190,208,238; --family-chevron:rgba(255,255,255,.96); }
 .shortcut-family[data-family-open="true"] { z-index:30; }
-.shortcut-family[data-site="gmail"]:not([data-family-current="gmail"]) .site-icon-badge { display:none!important; }
 .shortcut-family .family-expander {
   appearance:none; position:absolute; right:9px; top:0;
   width:9px; height:var(--site-icon-size); min-height:0; padding:0;

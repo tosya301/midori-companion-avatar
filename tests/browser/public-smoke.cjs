@@ -2,18 +2,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {randomUUID}=require('node:crypto');
 const ROOT=path.resolve(__dirname,'../..');
-const BASE=process.env.MIDORI_BASE_URL||'http://127.0.0.1:5178';
+const {withAudioServer}=require('./audio-fixtures.cjs');
 const OUT=process.env.MIDORI_TEST_OUTPUT||path.join(ROOT,'test-results/public-smoke');
 fs.mkdirSync(OUT,{recursive:true});
-const token=(process.env.MIDORI_API_TOKEN||fs.readFileSync(path.join(ROOT,'.local/api-token'),'utf8')).trim();
-const report={url:BASE,checks:[],modes:[],lyrics:[],pageErrors:[],networkFailures:[],externalRequests:[]};
-async function post(route,body){
-  const response=await fetch(BASE+route,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify(body)});
-  const data=await response.json();
-  assert(response.ok,`${route} HTTP ${response.status}: ${JSON.stringify(data)}`);
-  return data;
-}
-(async()=>{
+withAudioServer(async({base:BASE, post, playSample})=>{
+  const report={url:BASE,checks:[],modes:[],lyrics:[],pageErrors:[],networkFailures:[],externalRequests:[]};
   const health=await fetch(BASE+'/health');assert(health.ok);report.health=await health.json();
   const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--no-sandbox','--enable-unsafe-swiftshader']});
   try{
@@ -24,33 +17,37 @@ async function post(route,body){
     await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
     await p.waitForFunction(()=>document.querySelector('#bridgeStatus').textContent.includes('online'));
     assert.equal(await p.title(),`Midori Companion Avatar ${require('../../package.json').version}`);
-    await p.waitForFunction(()=>document.querySelector('#avatarFrame').naturalWidth>0);
+    await p.waitForFunction(()=>window.midoriAvatar?.getState().id==='white-stage' && window.midoriAvatar.getState().scheduler?.renderCount>1);
     await p.screenshot({path:path.join(OUT,'desktop-light.png')});
-    report.checks.push('real static page, default art and SSE bridge loaded');
-    await p.click('#unlockBtn');
-    await p.click('#playBtn');
-    await p.waitForFunction(()=>!document.querySelector('#audio').paused&&document.querySelector('#audio').currentTime>0);
+    assert.equal(await p.locator('.status-row').innerText(),'Online');
+    assert.equal(await p.locator('#panelToggleBtn').getAttribute('aria-expanded'),'true');
+    report.checks.push('companion opens with winter art, open console and online SSE indicator');
+    await p.click('#portraitPicker [data-portrait=green]');
+    await p.waitForFunction(()=>midoriAvatar.getState().id==='green'&&midoriAvatar.getState().scheduler?.renderCount>1);
+    await p.click('#deckNav [data-page=options]');
+    await p.click('#controlCard [data-view=full]');
+    await p.click('#deckNav [data-page=sound]');
+    assert.equal(await p.locator('#sampleSelect, #samplePlayBtn, #publicOnboarding, #localAuditionOpen').count(),0);
+    assert.equal(await p.locator('#unlockBtn:visible, #playBtn:visible, #pauseBtn:visible, #stopBtn:visible').count(),0);
+    await playSample(p,'tone');
     const samples=await p.evaluate(async()=>{
       const samples=[];
-      for(let i=0;i<18;i++){samples.push({time:document.querySelector('#audio').currentTime,meter:document.querySelector('#meterFill').style.width,mouth:document.querySelector('#mouth').className});await new Promise(r=>setTimeout(r,70));}
+      for(let i=0;i<18;i++){samples.push({time:document.querySelector('#audio').currentTime,meter:document.querySelector('#meterFill').style.width,mouth:window.midoriAvatar.getState().parameters.mouthOpen});await new Promise(r=>setTimeout(r,70));}
       return samples;
     });
     assert(samples.some(s=>parseFloat(s.meter)>5),'actual analyser RMS response');
-    assert(samples.some(s=>/mouth-(half|open)/.test(s.mouth)),'actual open or half-open mouth response');
+    assert(samples.some(s=>s.mouth>.02),'V4 mesh mouth opens during WAV playback');
     report.audioSamples=samples;
     await p.click('#stopBtn');
     assert(await p.locator('#audio').evaluate(e=>e.paused));
-    report.checks.push('real builtin WAV playback, advancing time, RMS and mouth response, stop control');
+    report.checks.push('uploaded test WAV advances playback, RMS and mouth response, stop control');
 
-    await p.waitForFunction(()=>!document.querySelector('#sampleSelect').disabled);
-    assert.deepEqual(await p.locator('#sampleSelect option').allTextContents(),['测试音-提示音','测试语音-人声01','测试语音-人声02','测试语音-人声03']);
     for(const id of ['human-01','human-02','human-03']){
-      await p.selectOption('#sampleSelect',id);await p.click('#samplePlayBtn');
-      await p.waitForFunction(name=>document.querySelector('#audio').src.includes(`test-voice-${name}.${name==='human-03'?'mp3':'wav'}`)&&!document.querySelector('#audio').paused&&document.querySelector('#audio').currentTime>0.15,id);
+      await playSample(p,id);
       const duration=await p.locator('#audio').evaluate(e=>e.duration);assert(duration>0&&Number.isFinite(duration));
       await p.click('#stopBtn');await p.waitForTimeout(150);
     }
-    report.checks.push('all three voice samples selectable and actually playable with exact labels');
+    report.checks.push('three test voice uploads play through HTTP and SSE with finite durations');
 
     const messageId=randomUUID(),text='公开接口实测：这是一条最终回复，不是模型生成测试。';
     const first=await post('/api/message',{text,request_id:messageId});
@@ -61,7 +58,7 @@ async function post(route,body){
 
     const data=fs.readFileSync(path.join(ROOT,'audio/demo-tone.wav')).toString('base64');
     const upload=await post('/api/audio',{audio_base64:data,format:'wav',text:'原创测试音：实际文件上传',request_id:randomUUID()});
-    await p.waitForFunction(()=>document.querySelector('#audio').src.includes('/media/')&&!document.querySelector('#audio').paused);
+    await p.waitForFunction(url=>document.querySelector('#audio').src.includes(url)&&!document.querySelector('#audio').paused,upload.audio_url);
     await p.waitForFunction(()=>document.querySelector('#audio').currentTime>0.1);
     assert((await fetch(BASE+upload.audio_url)).ok,'published audio readable');
     await post('/api/audio',{audio_base64:data,format:'wav',text:'第二条排队测试音',request_id:randomUUID()});
@@ -75,7 +72,9 @@ async function post(route,body){
     const fresh=await browser.newPage({viewport:{width:1280,height:900}});
     await fresh.goto(BASE+'/',{waitUntil:'domcontentloaded'});
     await fresh.waitForFunction(()=>document.querySelector('#bridgeStatus').textContent.includes('online'));
-    await fresh.click('#unlockBtn');await fresh.waitForTimeout(700);
+    await fresh.click('#deckNav [data-page=sound]');
+    await fresh.waitForTimeout(700);
+    assert.equal(await fresh.locator('#unlockBtn:visible, #playBtn:visible, #pauseBtn:visible, #stopBtn:visible').count(),0);
     assert(await fresh.locator('#audio').evaluate(e=>e.paused));
     assert(!(await fresh.locator('#midoriReply').textContent()).includes(text));
     await fresh.close();report.checks.push('new tab does not replay historical SSE/audio');
@@ -88,24 +87,21 @@ async function post(route,body){
     report.checks.push('unconfigured chat fails honestly and unlocks input');
 
     await p.click('#freezeBtn');
-    for(const mode of ['green','white','black','swim','classic','lil','off']){
+    for(const mode of ['white','black','swim','lil','lil-maid','lil-casual','green']){
       await p.click('#swayBtn');
       await p.waitForFunction(()=>document.querySelector('#swayBtn').getAttribute('aria-busy')==='false');
       assert.equal(await p.locator('#avatar').getAttribute('data-sway-mode'),mode);
-      if(mode!=='off')assert(await p.locator('#avatarSwayFrame').evaluate(e=>{if(e.tagName==='IMG')return e.naturalWidth>0;const canvas=e.querySelector('canvas');if(canvas)return canvas.width>0&&canvas.height>0;const svg=e.querySelector(':scope > svg')||e.querySelector('object')?.contentDocument?.documentElement;return svg?.localName==='svg'&&Boolean(svg.querySelector('path,image'))&&e.getBoundingClientRect().width>0;}),`loaded artwork: ${mode}`);
+      assert(await p.locator('#avatarSwayFrame canvas').evaluate(canvas=>canvas.width>0&&canvas.height>0),`loaded animated artwork: ${mode}`);
+      assert(await p.evaluate(()=>window.midoriAvatar.getState().frozen),'freeze persists across animated portraits');
       report.modes.push(mode);
     }
-    report.checks.push('all seven avatar states retain original cycle and loaded assets');
-    // Pick classic without resetting the original switch owner.
-    for(let i=0;await p.locator('#avatar').getAttribute('data-sway-mode')!=='classic';i++){
-      assert(i<8);await p.click('#swayBtn');await p.waitForFunction(()=>document.querySelector('#swayBtn').getAttribute('aria-busy')==='false');
-    }
+    report.checks.push('all seven animated portraits load in sequence while gaze is frozen');
     await p.focus('#swayBtn');await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');
     await p.waitForFunction(()=>document.body.classList.contains('gachikoi-active'));
     await p.waitForTimeout(500);
-    await p.screenshot({path:path.join(OUT,'classic-gachi.png')});
-    const gachi=await p.locator('#avatarSwayFrame').evaluate(e=>({translate:getComputedStyle(e).translate,source:e.getAttribute('src')}));
-    report.classicGachi=gachi;
+    await p.screenshot({path:path.join(OUT,'green-gachi.png')});
+    report.greenGachi=await p.locator('#avatarSwayFrame canvas').boundingBox();
+    assert(report.greenGachi?.width>0&&report.greenGachi.height>0);
     await p.keyboard.press('Escape');
     await p.waitForFunction(()=>!document.body.classList.contains('gachikoi-active'));
     await p.click('#modeToggleBtn');await p.waitForTimeout(1400);
@@ -113,15 +109,21 @@ async function post(route,body){
     await p.screenshot({path:path.join(OUT,'desktop-night.png')});
     await p.setViewportSize({width:390,height:844});await p.waitForTimeout(600);
     await p.screenshot({path:path.join(OUT,'narrow-night.png')});
-    report.checks.push('classic Gachi entry/exit and day/night/narrow rendered without runtime errors');
+    report.checks.push('V4 Gachi entry/exit and day/night/narrow rendered without runtime errors');
 
     await p.setViewportSize({width:1440,height:1000});
+    // Let the pending resize (which closes popovers) reach the page before opening one.
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    const groups = await p.locator('.shortcut-family').evaluateAll(nodes => nodes.map(g=>g.dataset.family).sort());
+    assert.deepEqual(groups,['mail','music','social','video']);
+    assert.equal(await p.locator('.shortcut-family .family-option').count(),9);
     // Publish before selecting context so the first poll cannot race an idle
     // response, and the local audition prompt correctly sees connected music.
     const lyrics={request_id:randomUUID(),track:{id:'public-test-original',title:'Original Test Lines',artist:'Demo',album:'Offline test',durationMs:60000,artworkUrl:''},playback:{isPlaying:true,state:'playing',positionMs:3500,sampledAtMs:Date.now()},lyrics:{status:'ready',source:'original-demo',lines:Array.from({length:12},(_,i)=>({timeMs:i*4000,text:`原创验证文字 ${i+1}`}))}};
     await post('/api/lyrics/state',lyrics);
     const music=p.locator('[data-family="music"]');
     await music.locator('.family-expander').press('Enter');
+    await p.waitForFunction(()=>document.querySelector('[data-family="music"]').dataset.familyOpen==='true');
     await p.locator('.family-option[data-app="applemusic"]').press('Enter');
     await p.waitForFunction(()=>{const g=document.querySelector('[data-family="music"]');return g.dataset.familyCurrent==='applemusic'&&g.dataset.familyOpen==='false'});
     assert.equal(await music.getAttribute('data-family-current'),'applemusic');
@@ -139,12 +141,13 @@ async function post(route,body){
 
     await p.evaluate(()=>window.__midoriSpotifyLyricsDebug.wake());
     await p.waitForFunction(()=>document.querySelector('#spotifyLyricsLayer').dataset.active==='true');
-    // The restored draggable clock can overlap the expanded mode menu. Move it
-    // through its supported keyboard controls rather than bypassing pointer checks.
-    await p.locator('#midoriPomodoro').locator('#clock').focus();
-    for(let i=0;i<40;i++)await p.keyboard.press('ArrowRight');
+    // The menu must remain usable with the clock in its normal location.
     const modes=await p.evaluate(()=>window.__midoriSpotifyLyricsDebug.modes);
-    assert.equal(modes.length,18);
+    assert.equal(modes.length,20);
+    assert.equal(await p.locator('.spotify-lyrics-menu-mode').count(),20);
+    assert.equal(modes.some(m => ['pixel','tilt','claddagh'].includes(m.mode)),false);
+    assert.deepEqual(modes.filter(m => Number.isInteger(m.autoSlot)).map(m => m.autoSlot),[0,1,2,4,5,6,7,8,10,11,13,14,15,16]);
+    assert.deepEqual(modes.filter(m=>m.stage084).map(m=>m.mode),['tune','nebbia','lumiere','metaphor']);
     for(const item of modes){
       const key=`${item.engine}:${item.mode}`;
       await p.locator('#spotifyLyricsMenuToggle').click();
@@ -153,12 +156,23 @@ async function post(route,body){
       await p.waitForTimeout(550);
       const child=p.frames().find(f=>f.url().includes('/lyrics-stage/'));
       assert(child,`iframe for ${key}`);
+      if(item.stage084){
+        await child.waitForSelector('#stage[data-effect="'+item.mode+'"] canvas',{state:'visible'});
+        assert(await child.locator('#stage[data-paused="false"]').count(),key+' receives playback clock');
+        const viewport = p.viewportSize();
+        for (const selector of ['#spotifyLyricsLayer','#spotifyLyricsFrame']) {
+          const element = p.locator(selector);
+          assert.deepEqual(await element.boundingBox(), {x:0,y:0,...viewport}, key+' covers viewport at '+selector);
+          assert.equal(await element.evaluate(el=>getComputedStyle(el).maskImage),'none',key+' has no edge fade');
+        }
+        assert.deepEqual(await child.locator('#stage').boundingBox(), {x:0,y:0,...viewport}, key+' fills stage');
+      }
       const content=await child.evaluate(()=>({elements:document.body.querySelectorAll('*').length,canvas:document.querySelectorAll('canvas').length,text:document.body.textContent.slice(0,180)}));
       assert(content.elements>2,`rendered content for ${key}`);
       report.lyrics.push({key,...content});
-      if(['original:luminous','folia:monet','folia:cappella','folia:tempera'].includes(key))await p.screenshot({path:path.join(OUT,`lyrics-${item.engine}-${item.mode}.png`)});
+      if(item.stage084||['original:luminous','folium:aurora','folia:monet','folia:cappella','folia:tempera'].includes(key))await p.screenshot({path:path.join(OUT,`lyrics-${item.engine}-${item.mode}.png`)});
     }
-    report.checks.push('real published original lyrics state + all 18 mode selections/iframe readiness');
+    report.checks.push('real published original lyrics state + all 20 mode selections/iframe readiness');
     await post('/api/lyrics/state',{...lyrics,request_id:randomUUID(),playback:{...lyrics.playback,isPlaying:false,state:'paused'}});
     await p.evaluate(()=>window.__midoriSpotifyLyricsDebug.wake());
     await p.waitForFunction(()=>document.querySelector('#spotifyLyricsLayer').dataset.active==='false');
@@ -175,4 +189,4 @@ async function post(route,body){
     await browser.close();
   }
   console.log(JSON.stringify({status:report.status,checks:report.checks,avatarModes:report.modes.length,lyricModes:report.lyrics.length,pageErrors:report.pageErrors,networkFailures:report.networkFailures}));
-})().catch(e=>{console.error(e);process.exitCode=1});
+}).catch(e=>{console.error(e);process.exitCode=1});

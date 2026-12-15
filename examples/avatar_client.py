@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import http.client
 import io
 import json
 import math
@@ -20,6 +21,7 @@ import wave
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_URL = 'http://127.0.0.1:5178'
+MAX_BODY = 12 * 1024 * 1024
 DEMO_TEXT = 'Hello from the public Midori avatar. This is an original demonstration message accompanied by a test tone, not synthesized speech.'
 
 
@@ -59,23 +61,32 @@ class AvatarClient:
                 raise ValueError('Invalid API token')
             headers.update({'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
         if body is not None:
-            data = json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
+            data = json.dumps(body, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
+            if len(data) > MAX_BODY:
+                raise ValueError('JSON body exceeds 12 MiB')
         req = urllib.request.Request(self.base_url + path, data=data, headers=headers, method='POST' if body is not None else 'GET')
         try:
             with self.opener.open(req, timeout=self.timeout) as response:
-                raw = response.read(2 * 1024 * 1024 + 1)
-                if len(raw) > 2 * 1024 * 1024:
+                # Timed words may duplicate most of the line text.
+                limit = 16 * 1024 * 1024 if path in ('/api/lyrics/state', '/api/spotify/lyrics-state') else 2 * 1024 * 1024
+                raw = response.read(limit + 1)
+                if len(raw) > limit:
                     raise RuntimeError('Runtime response too large')
                 return json.loads(raw)
         except urllib.error.HTTPError as exc:
             try:
-                payload = json.loads(exc.read(65536))
-                message = payload.get('error', 'Runtime rejected request')
-            except (ValueError, UnicodeError):
+                with exc:
+                    payload = json.loads(exc.read(65536))
+                message = payload.get('error', 'Runtime rejected request') if isinstance(payload, dict) else 'Runtime rejected request'
+            except (OSError, http.client.HTTPException, ValueError):
                 message = 'Runtime rejected request'
             raise RuntimeError(f'HTTP {exc.code}: {message}') from None
-        except urllib.error.URLError:
-            raise RuntimeError('Cannot connect to the public runtime') from None
+        except (OSError, http.client.HTTPException, ValueError):
+            if path in ('/api/message', '/api/audio', '/api/speak', '/api/stop') and isinstance(body, dict):
+                rid = body.get('request_id')
+                if isinstance(rid, str) and re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}', rid):
+                    raise RuntimeError(f'Outcome unknown. Check status {rid} before resubmitting.') from None
+            raise RuntimeError('Cannot confirm runtime response. No automatic retry.') from None
 
     @staticmethod
     def with_id(body, request_id=None):
@@ -86,6 +97,15 @@ class AvatarClient:
 
     def health(self):
         return self.request('/health')
+
+    def capabilities(self):
+        return self.request('/api/capabilities')
+
+    def lyrics_state(self):
+        return self.request('/api/spotify/lyrics-state')
+
+    def cancel(self, request_id):
+        return self.request('/api/chat/cancel', self.with_id({}, request_id))
 
     def status(self, request_id):
         rid = self.with_id({}, request_id)['request_id']
@@ -134,14 +154,17 @@ def main(argv=None):
     parser.add_argument('--request-id', help='Reuse an ID only for the exact same request')
     parser.add_argument('--demo', action='store_true', help='Alias for the demo subcommand')
     sub = parser.add_subparsers(dest='command')
-    sub.add_parser('health')
-    sub.add_parser('status').add_argument('id')
+    for command in ('health', 'capabilities', 'lyrics-state'):
+        sub.add_parser(command)
+    for command in ('status', 'cancel'):
+        sub.add_parser(command).add_argument('id')
     for command in ('message', 'speak'):
         sub.add_parser(command).add_argument('text')
     audio = sub.add_parser('audio')
     audio.add_argument('file', type=Path)
     audio.add_argument('--format', choices=['wav', 'mp3', 'ogg', 'm4a'])
     audio.add_argument('--text', default='')
+    audio.add_argument('--kind', choices=['speech', 'test', 'music', 'unknown'], default='speech')
     sub.add_parser('stop')
     sub.add_parser('demo')
     lyrics = sub.add_parser('lyrics')
@@ -152,10 +175,10 @@ def main(argv=None):
         parser.error('Choose one subcommand or --demo')
     try:
         client = AvatarClient(args.url, token_file=args.token_file)
-        if command == 'health':
-            result = client.health()
-        elif command == 'status':
-            result = client.status(args.id)
+        if command in ('health', 'capabilities', 'lyrics-state'):
+            result = getattr(client, command.replace('-', '_'))()
+        elif command in ('status', 'cancel'):
+            result = getattr(client, command)(args.id)
         elif command in ('message', 'speak'):
             result = getattr(client, command)(args.text, args.request_id)
         elif command == 'audio':
@@ -164,10 +187,10 @@ def main(argv=None):
             fmt = args.format or args.file.suffix.lower().lstrip('.')
             if fmt not in ('wav', 'mp3', 'ogg', 'm4a'):
                 raise ValueError('Specify --format wav|mp3|ogg|m4a')
-            result = client.audio(args.file.read_bytes(), fmt, args.text, args.request_id)
+            result = client.audio(args.file.read_bytes(), fmt, args.text, args.request_id, args.kind)
         elif command == 'lyrics':
-            if args.file.stat().st_size > 1024 * 1024:
-                raise ValueError('Lyrics JSON exceeds 1 MiB')
+            if args.file.stat().st_size > MAX_BODY:
+                raise ValueError('Lyrics JSON exceeds 12 MiB')
             result = client.lyrics(json.loads(args.file.read_text(encoding='utf-8')))
         else:
             result = getattr(client, command)(args.request_id)

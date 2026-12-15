@@ -1,0 +1,917 @@
+{
+  "version": 1,
+  "build": "milky-green-v4-half",
+  "size": [
+    2400,
+    5400
+  ],
+  "layers": {},
+  "eyes": [
+    {
+      "opening": [
+        [
+          783,
+          625
+        ],
+        [
+          795,
+          622
+        ],
+        [
+          810,
+          616
+        ],
+        [
+          829,
+          612
+        ],
+        [
+          845,
+          612
+        ],
+        [
+          865,
+          615
+        ],
+        [
+          882,
+          620
+        ],
+        [
+          900,
+          627
+        ],
+        [
+          895,
+          641
+        ],
+        [
+          885,
+          655
+        ],
+        [
+          874,
+          666
+        ],
+        [
+          859,
+          672
+        ],
+        [
+          841,
+          674
+        ],
+        [
+          823,
+          669
+        ],
+        [
+          809,
+          659
+        ],
+        [
+          798,
+          644
+        ],
+        [
+          789,
+          638
+        ]
+      ],
+      "roi": [
+        [
+          775,
+          592
+        ],
+        [
+          818,
+          584
+        ],
+        [
+          866,
+          589
+        ],
+        [
+          910,
+          612
+        ],
+        [
+          921,
+          636
+        ],
+        [
+          900,
+          665
+        ],
+        [
+          868,
+          682
+        ],
+        [
+          824,
+          683
+        ],
+        [
+          790,
+          660
+        ],
+        [
+          775,
+          635
+        ]
+      ],
+      "x0": 783,
+      "x1": 900,
+      "top": [
+        625.23,
+        623.73,
+        622.46,
+        620.7,
+        618.66,
+        616.63,
+        615.26,
+        614.19,
+        613.12,
+        612.05,
+        612,
+        612,
+        612,
+        612.62,
+        613.38,
+        614.15,
+        614.91,
+        616.32,
+        617.81,
+        619.31,
+        621.07,
+        623.04,
+        625.02,
+        627.28
+      ],
+      "bot": [
+        625.23,
+        636.02,
+        640.78,
+        644.36,
+        651.29,
+        658.23,
+        662.23,
+        665.86,
+        669.19,
+        670.61,
+        672.02,
+        673.43,
+        673.66,
+        673.1,
+        672.53,
+        671.88,
+        669.84,
+        667.81,
+        665.43,
+        660.35,
+        655.26,
+        648.24,
+        641.12,
+        627.28
+      ]
+    },
+    {
+      "opening": [
+        [
+          1007,
+          625
+        ],
+        [
+          1024,
+          616
+        ],
+        [
+          1045,
+          610
+        ],
+        [
+          1064,
+          609
+        ],
+        [
+          1084,
+          609
+        ],
+        [
+          1105,
+          615
+        ],
+        [
+          1120,
+          622
+        ],
+        [
+          1125,
+          630
+        ],
+        [
+          1118,
+          647
+        ],
+        [
+          1104,
+          661
+        ],
+        [
+          1087,
+          670
+        ],
+        [
+          1065,
+          675
+        ],
+        [
+          1045,
+          671
+        ],
+        [
+          1028,
+          660
+        ],
+        [
+          1015,
+          644
+        ]
+      ],
+      "roi": [
+        [
+          994,
+          597
+        ],
+        [
+          1021,
+          586
+        ],
+        [
+          1067,
+          585
+        ],
+        [
+          1108,
+          591
+        ],
+        [
+          1137,
+          609
+        ],
+        [
+          1137,
+          641
+        ],
+        [
+          1121,
+          669
+        ],
+        [
+          1090,
+          683
+        ],
+        [
+          1054,
+          684
+        ],
+        [
+          1022,
+          670
+        ],
+        [
+          1002,
+          647
+        ]
+      ],
+      "x0": 1007,
+      "x1": 1125,
+      "top": [
+        625.22,
+        622.28,
+        619.57,
+        616.85,
+        614.99,
+        613.53,
+        612.06,
+        610.6,
+        609.84,
+        609.57,
+        609.3,
+        609.03,
+        609,
+        609,
+        609,
+        609,
+        610.45,
+        611.92,
+        613.39,
+        614.85,
+        617.15,
+        619.54,
+        621.94,
+        630.1
+      ],
+      "bot": [
+        625.22,
+        637.18,
+        646.78,
+        653.1,
+        659.41,
+        663.01,
+        666.33,
+        669.65,
+        671.61,
+        672.63,
+        673.66,
+        674.69,
+        674.19,
+        673.02,
+        671.86,
+        670.69,
+        668.9,
+        666.18,
+        663.46,
+        660.52,
+        655.39,
+        650.26,
+        642.46,
+        630.1
+      ]
+    }
+  ],
+  "semantic": {
+    "layers": [
+      {
+        "name": "body",
+        "file": "semantic/body.png",
+        "rect": [
+          255,
+          793,
+          1317,
+          1196
+        ],
+        "owner": "body"
+      },
+      {
+        "name": "head",
+        "file": "forelock079/native-head.png",
+        "rect": [
+          600,
+          78,
+          809,
+          956
+        ],
+        "owner": "head"
+      },
+      {
+        "name": "hair-back-left",
+        "file": "hair/back-left.png",
+        "rect": [
+          766,
+          739,
+          128,
+          227
+        ],
+        "owner": "head",
+        "hair": {
+          "rootY": 810,
+          "tipY": 985,
+          "maxX": 4,
+          "maxY": 0.8,
+          "wind": 0.3,
+          "frequency": 12,
+          "phase": 0.2,
+          "anchorX": 820,
+          "damping": 0.7,
+          "airDrag": 0.4,
+          "tipX": 834
+        }
+      },
+      {
+        "name": "hair-back-right",
+        "file": "hair/back-right.png",
+        "rect": [
+          1016,
+          779,
+          144,
+          196
+        ],
+        "owner": "head",
+        "hair": {
+          "rootY": 810,
+          "tipY": 985,
+          "maxX": 4,
+          "maxY": 0.8,
+          "wind": 0.3,
+          "frequency": 12,
+          "phase": 0.65,
+          "anchorX": 1090,
+          "damping": 0.7,
+          "airDrag": 0.4,
+          "tipX": 1100
+        }
+      },
+      {
+        "name": "hair-outer-left",
+        "file": "hair/outer-left.png",
+        "rect": [
+          569,
+          454,
+          149,
+          543
+        ],
+        "owner": "head",
+        "hair": {
+          "rootY": 810,
+          "tipY": 985,
+          "maxX": 8,
+          "maxY": 1.4,
+          "wind": 0.6,
+          "frequency": 10,
+          "phase": 0.4,
+          "seams": [
+            {
+              "points": [
+                [
+                  667,
+                  750
+                ],
+                [
+                  680,
+                  820
+                ],
+                [
+                  704,
+                  905
+                ],
+                [
+                  726,
+                  988
+                ]
+              ],
+              "core": 5,
+              "feather": 28
+            }
+          ],
+          "anchorX": 650,
+          "damping": 0.64,
+          "airDrag": 0.4,
+          "tipX": 677
+        }
+      },
+      {
+        "name": "hair-curl-right",
+        "file": "ribbon-motion/curl-right.png",
+        "rect": [
+          1118,
+          584,
+          234,
+          409
+        ],
+        "owner": "head",
+        "hair": {
+          "rootY": 810,
+          "tipY": 985,
+          "maxX": 8,
+          "maxY": 1.5,
+          "wind": 0.7,
+          "frequency": 9,
+          "phase": 0.8,
+          "protectedRects": [],
+          "anchorX": 1205,
+          "damping": 0.64,
+          "airDrag": 0.4,
+          "tipX": 1241
+        }
+      },
+      {
+        "name": "hair-front-left",
+        "file": "hair/front-left.png",
+        "rect": [
+          660,
+          754,
+          189,
+          520
+        ],
+        "owner": "head",
+        "hair": {
+          "rootY": 810,
+          "tipY": 1265,
+          "maxX": 12,
+          "maxY": 2.3,
+          "wind": 0.9,
+          "frequency": 8,
+          "phase": 0,
+          "seams": [
+            {
+              "points": [
+                [
+                  667,
+                  750
+                ],
+                [
+                  680,
+                  820
+                ],
+                [
+                  704,
+                  905
+                ],
+                [
+                  726,
+                  988
+                ]
+              ],
+              "core": 5,
+              "feather": 28
+            }
+          ],
+          "anchorX": 750,
+          "damping": 0.6,
+          "airDrag": 0.4,
+          "tipX": 687
+        }
+      },
+      {
+        "name": "neck",
+        "file": "semantic/neck.png",
+        "rect": [
+          877,
+          793,
+          158,
+          95
+        ],
+        "owner": "body"
+      },
+      {
+        "name": "jaw",
+        "file": "semantic/jaw.png",
+        "rect": [
+          573,
+          82,
+          832,
+          1188
+        ],
+        "owner": "head"
+      },
+      {
+        "name": "collar",
+        "file": "semantic/collar.png",
+        "rect": [
+          814,
+          840,
+          269,
+          157
+        ],
+        "owner": "fixed"
+      },
+      {
+        "name": "glasses-rim-right",
+        "file": "glasses-rim-right.png",
+        "rect": [
+          982,
+          588,
+          145,
+          50
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "cell": 4,
+        "textureSize": [
+          580,
+          200
+        ]
+      },
+      {
+        "name": "cheek-face-underlay",
+        "file": "cheek-hair/face-underlay.png",
+        "rect": [
+          770,
+          684,
+          368,
+          98
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "moving": false
+      },
+      {
+        "name": "cheek-left",
+        "file": "cheek-hair/cheek-left.png",
+        "rect": [
+          770,
+          684,
+          97,
+          71
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "moving": true,
+        "hair": {
+          "maxY": 0.15,
+          "wind": 0.08,
+          "phase": 0.25,
+          "damping": 0.69,
+          "airDrag": 0.4,
+          "protectionFeather": 10,
+          "protectedRectsOverride": [
+            [
+              748,
+              552,
+              197,
+              136
+            ],
+            [
+              968,
+              552,
+              192,
+              138
+            ]
+          ],
+          "rootY": 696,
+          "tipY": 749,
+          "anchorX": 785,
+          "tipX": 860,
+          "maxX": 2,
+          "frequency": 11.5,
+          "seams": [
+            {
+              "points": [
+                [
+                  778,
+                  689
+                ],
+                [
+                  785,
+                  720
+                ],
+                [
+                  798,
+                  734
+                ]
+              ],
+              "core": 2,
+              "feather": 8
+            }
+          ]
+        }
+      },
+      {
+        "name": "cheek-right",
+        "file": "cheek-hair/cheek-right.png",
+        "rect": [
+          1042,
+          689,
+          96,
+          93
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "moving": true,
+        "hair": {
+          "maxY": 0.15,
+          "wind": 0.11,
+          "phase": 0.65,
+          "damping": 0.69,
+          "airDrag": 0.4,
+          "protectionFeather": 10,
+          "protectedRectsOverride": [
+            [
+              748,
+              552,
+              197,
+              136
+            ],
+            [
+              968,
+              552,
+              192,
+              138
+            ]
+          ],
+          "rootY": 704,
+          "tipY": 777,
+          "anchorX": 1125,
+          "tipX": 1049,
+          "maxX": 3,
+          "frequency": 9
+        }
+      },
+      {
+        "name": "lily",
+        "file": "ribbon-motion/flower.png",
+        "rect": [
+          1208,
+          551,
+          201,
+          298
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "cell": 6
+      },
+      {
+        "name": "ribbon-tail",
+        "file": "ribbon-motion/ribbon-tail.png",
+        "rect": [
+          1230,
+          464,
+          92,
+          528
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "cell": 6,
+        "hair": {
+          "rootY": 580,
+          "tipY": 986,
+          "maxX": 18,
+          "maxY": 3,
+          "wind": 0.85,
+          "frequency": 9.42477796076938,
+          "phase": 0.7,
+          "anchorX": 1270,
+          "tipX": 1256,
+          "damping": 0.62,
+          "airDrag": 0.4,
+          "protectedRectsOverride": []
+        }
+      },
+      {
+        "name": "bow-chain",
+        "file": "ribbon-motion/chain.png",
+        "rect": [
+          1225,
+          445,
+          48,
+          177
+        ],
+        "owner": "head",
+        "drawOrder": "foreground",
+        "cell": 4,
+        "hair": {
+          "rootY": 462,
+          "tipY": 610,
+          "maxX": 3.1,
+          "maxY": 0.7,
+          "anchorX": 1242,
+          "tipX": 1254,
+          "frequency": 16,
+          "damping": 0.76,
+          "wind": 0,
+          "phase": 0,
+          "protectedRectsOverride": []
+        }
+      }
+    ],
+    "hairMask": "semantic/hairmask.png",
+    "eyes": "forelock079/native-eyes/frames.json",
+    "mouth": "mouth-frames/frames.json",
+    "bodyPins": [
+      {
+        "rect": [
+          817,
+          828,
+          292,
+          212
+        ],
+        "feather": 64
+      }
+    ],
+    "companionMotion": {
+      "swayAnchor": [
+        958,
+        1945
+      ],
+      "breath": {
+        "anchor": [
+          1025,
+          1640
+        ],
+        "expansionX": 0.012,
+        "expansionY": 0.003,
+        "lift": -2.5,
+        "bottomFade": [
+          1780,
+          1989
+        ],
+        "topFade": [
+          900,
+          1000
+        ]
+      }
+    },
+    "hairDynamics": {
+      "protectedRects": [
+        [
+          746,
+          556,
+          194,
+          212
+        ],
+        [
+          968,
+          552,
+          192,
+          216
+        ]
+      ]
+    },
+    "cheekHairTrial": true,
+    "companion": true,
+    "sceneOffset": [
+      -160,
+      -20
+    ],
+    "fullbody": false,
+    "ribbonMotion": true,
+    "determined": {
+      "revision": "approved-v22",
+      "eyes": "forelock079/determined-eyes/eyes.json",
+      "mouth": "determined-v22/mouth.json",
+      "surface": "forelock079/surface.json",
+      "correspondence": "determined-v22/correspondence.json"
+    },
+    "forelock079": {
+      "revision": "external-079-forelock-r2.2-small-hook",
+      "ownershipSha256": "37150b871fde7862e5deca5bdecae874730b94ec9c093d98568123c2802b89ae",
+      "native": {
+        "file": "forelock079/native-forelock.png",
+        "coverage": "forelock079/native-coverage.png",
+        "browMask": "forelock079/native-brow.png",
+        "browRect": [
+          840,
+          450,
+          300,
+          250
+        ],
+        "rect": [
+          864,
+          462,
+          192,
+          228
+        ]
+      },
+      "determined": {
+        "file": "forelock079/determined-forelock.png",
+        "coverage": "forelock079/determined-coverage.png",
+        "browMask": "forelock079/determined-brow.png",
+        "browRect": [
+          840,
+          450,
+          300,
+          250
+        ],
+        "rect": [
+          864,
+          462,
+          192,
+          228
+        ]
+      }
+    },
+    "mouthTransition": "mouth-transition082.json",
+    "diagonal083": {
+      "correspondence": "determined-v22/correspondence-fringe083.json",
+      "rows": [
+        {
+          "family": "native",
+          "target": "head",
+          "source": "forelock079/native-head.png",
+          "sourceSha256": "572ed43357d04b9bb56df68aca5a0abf15e735599ce2501afcbd290835d76226",
+          "withoutBrow": "diagonal083/native-without-brow.png",
+          "brow": "diagonal083/native-brow.png",
+          "rect": [
+            990,
+            512,
+            150,
+            76
+          ],
+          "changedPixels": 566,
+          "outsideBrow": 0,
+          "reconstructionMax": 0.49019607843138147,
+          "reconstructionMean": 0.08560705789972074
+        },
+        {
+          "family": "determined",
+          "target": "determined-surface-1",
+          "source": "forelock079/surface1.png",
+          "sourceSha256": "587e6c76e52549a80466ccf731d3c4048dcb2e1e2548cd6719b10cca56c922ae",
+          "withoutBrow": "diagonal083/determined-without-brow.png",
+          "brow": "diagonal083/determined-brow.png",
+          "rect": [
+            990,
+            512,
+            150,
+            76
+          ],
+          "changedPixels": 6124,
+          "outsideBrow": 0,
+          "reconstructionMax": 0.470588235294116,
+          "reconstructionMean": 0.021720682287131036
+        }
+      ]
+    }
+  }
+}

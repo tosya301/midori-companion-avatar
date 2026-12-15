@@ -212,8 +212,9 @@ export class SonnetPixiRuntime {
                 strength: 0,
                 quality: 2,
                 kernelSize: 5,
-                resolution: 0.75,
+                resolution: this.app.renderer.resolution * 0.75,
             });
+            this.outroBlurFilter.antialias = 'inherit';
             // Shares the scene's filter chain with the post-process vignette, so its padding would
             // grow the shared render frame and drift the vignette outward as the outro blur ramps.
             this.outroBlurFilter.repeatEdgePixels = true;

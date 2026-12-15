@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@source "./src/components/visualizer";
+@source "./Shell.jsx";
+
+html, body, #stage {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 600 clamp(19px, 5vmin, 68px)/1.5 system-ui;
+  color: #fff;
+  text-shadow: 0 1px 7px #182839;
+}

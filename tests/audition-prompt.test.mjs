@@ -18,6 +18,13 @@ test('denied storage retains choice for current page without throwing', () => {
   memory.dismiss();
   assert.equal(memory.isDismissed(), true);
 });
+test('repeated connected polls and playback resumes only write dismissal once', () => {
+  let writes = 0;
+  const memory = createAuditionPromptMemory(() => ({setItem: () => { writes++; }}));
+  memory.dismiss();
+  memory.dismiss();
+  assert.equal(writes, 1);
+});
 test('only successful connected music state counts, including paused empty state', () => {
   assert.equal(isConnectedMusicState({ok:true, connection:'connected', track:null}), true);
   for (const state of [null, {}, {ok:false,connection:'connected'}, {ok:true,connection:'offline',track:{}}, {ok:true,connection:'error',track:{}}, {ok:true,connection:'local',source:'local-audition'}, {ok:true,connection:'connected',source:'local-audition'}]) {

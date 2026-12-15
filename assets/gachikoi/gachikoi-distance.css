@@ -18,25 +18,28 @@ body.gachikoi-transitioning .avatar-sway-frame {
   backface-visibility: visible;
   will-change: auto;
 }
-/* Screen-pixel nudges affect artwork only, not the separately sized voice.
-   Counter the shared 1.62x scale; baseline calibration returns on exit. */
+/* Preserve close-up vertical framing independently of the normal dock crop. */
 body.gachikoi-active .avatar[data-sway-mode="green"] .avatar-sway-frame {
+  --frame-y: 10px;
   translate: 0 calc(-10px / 1.62);
 }
 body.gachikoi-active .avatar[data-sway-mode="white"] .avatar-sway-frame,
 body.gachikoi-active .avatar[data-sway-mode="black"] .avatar-sway-frame {
+  --frame-y: 20px;
   translate: 0 calc(-15px / 1.62);
 }
-body.gachikoi-active .avatar[data-sway-mode="white"] .avatar-sway-frame {
-  translate: calc(-15px / 1.62) calc(-15px / 1.62);
-}
-body.gachikoi-active .avatar[data-sway-mode="classic"] .avatar-sway-frame {
-  translate: 0 calc(-40px / 1.62);
-}
 body.gachikoi-active .avatar[data-sway-mode="swim"] .avatar-sway-frame {
+  --frame-scale: 1.01325;
+  --frame-y: 40px;
   --gachikoi-art-scale: 1.05;
   translate: 0 calc(-110px / 1.62);
 }
+body.gachikoi-active .avatar[data-sway-mode^="lil"] .avatar-sway-frame {
+  --frame-scale: 1.03;
+  --frame-y: 40px;
+}
+body.gachikoi-active .avatar[data-sway-mode="lil-casual"] .avatar-sway-frame { --frame-x: calc(-.665% * var(--lil-size)); }
+body.gachikoi-active .avatar[data-sway-mode="lil-maid"] .avatar-sway-frame { --frame-x: .4675%; }
 /* Lil artwork only: keep the shared voice/layer geometry unchanged. */
 body.gachikoi-active .avatar[data-sway-mode="lil"] .avatar-sway-frame,
 body.gachikoi-transitioning .avatar[data-sway-mode="lil"] .avatar-sway-frame {
@@ -58,7 +61,7 @@ body.gachikoi-active .avatar,
 body.gachikoi-transitioning .avatar { will-change: auto; }
 body.gachikoi-active .avatar,
 body.gachikoi-transitioning .avatar {
-  transform: translate(calc(var(--look-x, 0) * 6px - 4.6px), calc(var(--look-y, 0) * 5px));
+  transform: none;
 }
 body.gachikoi-active .avatar,
 body.gachikoi-transitioning .avatar {

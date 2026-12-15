@@ -9,6 +9,7 @@ export function createAuditionPromptMemory(getStorage) {
       return dismissed;
     },
     dismiss() {
+      if (dismissed) return;
       dismissed = true;
       try { getStorage().setItem(AUDITION_PROMPT_KEY, '1'); } catch {}
     },

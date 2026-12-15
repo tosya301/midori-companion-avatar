@@ -1,0 +1,196 @@
+/* Scoped to the right-hand console. The stage keeps its original theme. */
+:is(#controlCard, #connectionsDialog) {
+  --accent: var(--green-deep);
+  --soft: color-mix(in srgb, var(--mint) 44%, transparent);
+  --on-accent: #fff;
+  --panel-shadow: var(--shadow);
+}
+html[data-theme=night] :is(#controlCard, #connectionsDialog) {
+  --accent: #9ddccf; --soft: #84d8cb1a; --on-accent: #102637;
+}
+#controlCard .glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#controlCard button { font-weight: 550; }
+#controlCard .views { display: grid; grid-template-columns: repeat(3,1fr); padding: 3px; background: var(--soft); border-radius: 13px; }
+#controlCard .views button { display: flex; align-items: center; justify-content: center; gap: 5px; background: none; min-height: 32px; font-size: 12px; color: var(--muted); border-radius: 10px; padding: 0; }
+#controlCard .views [aria-pressed=true] { background: var(--surface-strong); box-shadow: 0 2px 7px #182f2110; color: var(--accent); }
+#controlCard .views button:hover { color: var(--accent); transform: none; }
+/* Control shelf */
+html[data-theme] #controlCard {
+  gap: 15px; display: flex; flex-direction: column; background: var(--surface); color: var(--ink);
+  max-height: calc(100dvh - 96px); overflow: auto;
+  overscroll-behavior: contain; padding: 19px 21px; border: 1px solid var(--line);
+  box-shadow: var(--panel-shadow); border-radius: 25px; scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#controlCard > * { flex: none; }
+html[data-theme] #controlCard[aria-hidden=true] { visibility: hidden; transition: visibility 0s .42s,opacity .24s,transform .32s; }
+.shelf-heading, .shelf-shortcuts, .wardrobe-actions, .motion-control { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+:is(#controlCard,#wardrobe) :is(h2,h3) { margin: 0; color: var(--ink); font-weight: 650; letter-spacing: .01em; }
+:is(#controlCard,#wardrobe) h2 { font-size: 19px; }
+:is(#controlCard,#wardrobe) h3, #controlCard .recent-heading h2 { font-size: 14px; }
+#controlCard .round-action, #wardrobe .round-action {
+  display: grid; place-items: center; width: 30px; min-height: 30px; padding: 0; color: var(--muted); background: transparent;
+}
+:is(#wardrobe,#controlCard) .text-action {
+  display: flex; align-items: center; gap: 1px; font-size: 12px; min-height: 28px; padding: 0; background: transparent; color: var(--accent);
+}
+:is(#wardrobe,#controlCard) .text-action svg { width: 14px; }
+.portrait-list { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; margin-top: 9px; }
+.portrait-list button {
+  display: grid; gap: 6px; justify-items: center; min-height: 0; background: transparent;
+  padding: 0; color: var(--muted); font-size: 12px; border-radius: 50%;
+}
+.portrait-list img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--soft); border-radius: 50%;
+  border: 1px solid var(--line); transition: transform .2s;
+}
+.portrait-list button:hover img { transform: translateY(-2px); }
+.portrait-list button[aria-pressed=true] img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.portrait-list button[aria-pressed=true] { color: var(--accent); }
+#controlCard .shelf-shortcuts { margin: 4px 0; }
+.shelf-shortcuts button,.wardrobe-actions button {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px;
+  font-size: 13px; color: var(--ink); background: var(--soft); border-radius: 12px; min-height: 39px;
+}
+.shelf-shortcuts .glyph, .wardrobe-actions .glyph { color: var(--accent); width: 16px; }
+#livePanel, #controlCard .recent-block {
+  padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); background: transparent; border-radius: 0; box-shadow: none;
+}
+#controlCard :is(#generationStatus,.recent-empty,#publicDebug) { color: var(--muted); font-size: 12px; font-weight: 450; line-height: 1.55; }
+#controlCard .controls { display: flex; gap: 7px; }
+#controlCard .controls button { flex: 1; }
+#controlCard .controls:not(:has(button:not([hidden]))), #controlCard #generationStatus:empty,
+#controlCard :is(.controls,.meter-block,#livePanel) [hidden] { display: none !important; }
+#controlCard :is(.controls button,.tiny-btn,.ghost-btn) {
+  border-radius: 11px; border: 1px solid var(--line); min-height: 35px; font-size: 12px; padding: 4px 6px;
+  color: var(--ink); background: var(--surface-strong); min-width: 0; box-shadow: none;
+}
+#controlCard #unlockBtn { background: var(--accent); color: var(--on-accent); border: none; }
+#controlCard .meter-block {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 4.5ch; align-items: center;
+  gap: 8px 14px; font-size: 13px; font-weight: 550; color: var(--ink);
+}
+#controlCard #volumeText { text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#controlCard #volumeSlider {
+  width: 100%; height: 28px; margin: 0; padding: 0; cursor: pointer; appearance: none;
+  background: linear-gradient(to right, var(--accent) var(--level,100%), var(--line) var(--level,100%)) center / 100% 4px no-repeat;
+}
+#volumeSlider::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--accent);
+  background: var(--surface-strong); box-shadow: 0 1px 4px #19382726;
+}
+#volumeSlider::-moz-range-thumb { width: 12px; height: 12px; background: var(--surface-strong); border: 2px solid var(--accent); border-radius: 50%; }
+#controlCard .meter { grid-column: 1/-1; height: 4px; background: var(--line); }
+#meterFill { background: var(--accent); }
+#controlCard .recent-list { max-height: 104px; }
+#controlCard .recent-heading { margin: 0 0 7px; }
+#controlCard .recent-heading .tiny-btn { background: none; border: none; color: var(--muted); min-height: 26px; }
+#controlCard .recent-empty { padding: 4px 0; background: none; border: none; }
+#controlCard #publicDebug { padding: 1px 0; margin: 0; border: 0; }
+#controlCard #publicDebug summary { color: var(--muted); font-size: 12px; font-weight: 500; }
+#controlCard :is(.round-action, .ghost-btn, .tiny-btn):hover, #wardrobe .round-action:hover { background: var(--soft); }
+
+
+#wardrobe[hidden], #controlCard:has(#wardrobe:not([hidden])) > :not(#wardrobe) { display: none; }
+#wardrobe { display: grid; gap: 16px; }
+#wardrobe .gallery { grid-template-columns: repeat(8,minmax(0,1fr)); gap: 16px 1px; margin: 0 0 3px; }
+#wardrobe .gallery button { grid-column: span 2; }
+#wardrobe .gallery button:nth-child(5) { grid-column: 2 / span 2; }
+#controlCard .gallery img { max-width: 54px; }
+#wardrobe .gallery button { border-radius: 12px; font-size: 11px; white-space: nowrap; }
+#wardrobe [hidden] { display: none; }
+#wardrobe .expression-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: -8px; }
+#wardrobe .expression-list button, #wardrobe #glassesBtn {
+  background: none; color: var(--muted); border: 1px solid var(--line); padding: 4px 12px;
+  border-radius: 12px; min-height: 32px; font-size: 12px;
+}
+#wardrobe :is(.expression-list button, #glassesBtn, #zoomPortrait)[aria-pressed=true] {
+  color: var(--on-accent); background: var(--accent); border-color: var(--accent);
+}
+#wardrobe #zoomPortrait[aria-pressed=true] svg { color: inherit; }
+.motion-control { font-size: 13px; gap: 16px; }
+.motion-control output { color: var(--muted); width: 4ch; font-variant-numeric: tabular-nums; }
+#motionStrength { flex: 1; min-width: 0; accent-color: var(--accent); }
+#portraitHint { font-size: 12px; color: var(--muted); }
+
+
+#controlCard .controls button { padding-inline: 3px; justify-content: center; }
+#controlCard .ghost-btn { justify-content: center; }
+#controlCard #livePanel { display: block; min-width: 0; }
+#controlCard #livePanel h3 { margin: 0 0 10px; }
+#controlCard #deck #livePanel { padding-top: 0; border: 0; }
+#deck #livePanel h3 { display: none; }
+#controlCard #errorBox { margin-top: 12px; }
+#controlCard .recent-block:has(.recent-empty) { display: none; }
+#controlCard #publicDebug { padding-top: 12px; border-top: 1px solid var(--line); }
+#controlCard #publicDebug > button { margin: 10px 0; }
+#controlCard:has(#connectionsDialog[open]) > :not(#connectionsDialog) { display: none; }
+#controlCard #pauseBtn[aria-pressed=true] { background: var(--soft); color: var(--accent); }
+#clearContextBtn { all: unset; cursor: pointer; }
+#clearContextBtn:focus-visible { outline: 1px solid currentColor; }
+#spotifyLyricsMenu[data-open=true] { z-index: 80; }
+body:is([data-view=companion],[data-view=immersive]) :is(#midoriPomodoro,#siteIconToggleBtn) { display: none; }
+/* Keep the dock measurable so the first switch to full mode uses its real bounds. */
+body:not([data-view=full]) #siteIconDock,
+body[data-view=immersive] :is(.status-row,#midoriInputDock),
+html[data-bg] .status-row { visibility: hidden; }
+body:not([data-view=full]) :is(#statusText,#bridgeStatus),
+body[data-view=full] #bridgeSummary { display: none; }
+/* Preserve the portrait's grid position when the status moves to the switch. */
+body:not([data-view=full]) .avatar-shell::before { content: ""; height: 38px; }
+.mode-toggle-frame .status-row {
+  position: absolute;
+  right: calc(100% + 10px);
+  bottom: 0;
+  height: 100%;
+  width: max-content;
+  transform: none;
+  padding: 0 11px;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+html[data-theme=night] .mode-toggle-frame .status-row {
+  color: rgba(224,233,252,.84);
+}
+@media (max-width: 480px) {
+  body[data-view=companion] .spotify-lyrics-menu-toggle { width: fit-content; }
+}
+@media (max-width: 360px) {
+  body[data-view=companion] .spotify-lyrics-menu-toggle {
+    padding-inline: 6px;
+    gap: 3px;
+    letter-spacing: .03em;
+  }
+}
+body[data-view=companion] .status-dot { width: 7px; height: 7px; }
+body[data-view=companion] .status-dot::before,
+body[data-view=companion] .status-dot::after { inset: -3px; }
+body[data-view=companion] .status-dot.is-pending {
+  background: #e6a348;
+  box-shadow: 0 0 0 3px rgba(230,163,72,.16);
+}
+body[data-view=companion] .status-dot.is-pending::before,
+body[data-view=companion] .status-dot.is-pending::after { animation: none; }
+body[data-view=immersive].is-quiet :is(.avatar-toolbar,.mode-toggle,.mode-toggle-aura,.mode-toggle-frame,#spotifyLyricsMenu:not([data-active=true]),.audition-bar) {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+@media(max-width:820px) {
+  /* Keep the open console above floating widgets without moving them. */
+  .stage:not(.is-control-panel-collapsed) { z-index: 74; pointer-events: none; }
+  .stage:not(.is-control-panel-collapsed) #controlCard { pointer-events: auto; }
+  html[data-theme=night] #controlCard { background: rgba(13,25,52,.97); }
+  html[data-theme=light] #controlCard { background: rgba(250,253,250,.97); }
+  html[data-theme] #controlCard { position: fixed; right: 14px; top: 64px; width: min(340px,calc(100vw - 28px)); max-height: calc(100dvh - 80px); }
+}
+
+#spotifyLyricsHint:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 12px; line-height: 1.5; margin-bottom: 10px; padding-bottom: 9px;
+  color: inherit; border-bottom: 1px solid var(--line);
+}
+#spotifyLyricsHint button {
+  flex: none; background: rgba(131,216,165,.18); color: inherit;
+  font: inherit; padding: 4px 9px; border-radius: 8px; border: 0; cursor: pointer;
+}

@@ -1,29 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createNewMeshPlayer, meshBlinkNear, meshEngineUrl } from '../src/avatar/new-mesh-player.mjs';
+import { createNewMeshPlayer, meshEngineUrl } from '../src/avatar/new-mesh-player.mjs';
 import { createFrameCadence } from '../src/avatar/frame-cadence.mjs';
 
-const blink = { period: 10.8, onsets: [2.1, 7], close: .09, hold: .035, open: .155 };
-
-test('mesh idle cadence keeps automatic blinks at full rate', () => {
-  // Each window is onset - 0.12 s through onset + 0.28 s + 0.05 s.
-  assert.equal(meshBlinkNear(1.97, blink), false);
-  assert.equal(meshBlinkNear(1.99, blink), true);
-  assert.equal(meshBlinkNear(2.2, blink), true);
-  assert.equal(meshBlinkNear(2.42, blink), true);
-  assert.equal(meshBlinkNear(2.44, blink), false);
-  assert.equal(meshBlinkNear(10.8 * 3 + 7.1, blink), true);
-  assert.equal(meshBlinkNear(10.8 * 3 + 5, blink), false);
-});
-
-test('mesh blink windows wrap across the period and follow the engine default', () => {
-  assert.equal(meshBlinkNear(10.75, { ...blink, onsets: [.02] }), true);
-  // Without onsets the engines blink at 4.75 s of a 5.9 s period for 0.34 s.
-  assert.equal(meshBlinkNear(4.7, undefined), true);
-  assert.equal(meshBlinkNear(5.2, undefined), false);
-  assert.equal(meshBlinkNear(Number.NaN, blink), false);
-  assert.equal(meshBlinkNear(3, { ...blink, onsets: [] }), false);
+test('60 Hz interaction cadence works on high refresh displays', () => {
+  for (const hz of [60, 90, 120, 144, 165]) {
+    const clock = createFrameCadence(60);
+    let count = 0;
+    for (let frame = 0; frame <= hz * 2; frame++) {
+      if (clock.tick(1000 * frame / hz, 60) !== null) count++;
+    }
+    assert.equal(count, 120);
+  }
 });
 
 test('frame cadence drops to 12 fps and returns to 30 fps on the next due vsync', () => {
@@ -44,7 +33,7 @@ test('frame cadence drops to 12 fps and returns to 30 fps on the next due vsync'
   assert.ok(rendered.length >= 29 && rendered.length <= 31, String(rendered.length));
 });
 
-test('mesh idle cadence keeps replies and voice changes at full rate, like the SVG player', async t => {
+test('mesh follows MG 30/60 cadence, pauses while hidden and respects reduced motion', async t => {
   const id = 'lil', load = name => JSON.parse(fs.readFileSync(new URL(`../assets/mesh-characters/${id}/${name}`, import.meta.url)));
   const { createCompanionController } = await import(meshEngineUrl(id).href);
   const keys = ['document', 'matchMedia', 'requestAnimationFrame', 'cancelAnimationFrame'];
@@ -69,13 +58,17 @@ test('mesh idle cadence keeps replies and voice changes at full rate, like the S
   // A 120 Hz display. Windows avoid the automatic blinks (10.8 s period, onsets 2.1 s and 7 s).
   const runTo = ms => { while (now < ms) { now += 1000 / 120; const due = [...frames.values()]; frames.clear(); due.forEach(fn => fn(now)); } };
   const rate = (from, to) => { runTo(from * 1000); renders = 0; runTo(to * 1000); return renders / (to - from); };
-  assert.ok(Math.abs(rate(14, 17) - 12) <= 1, 'idle after the first 12 s');
-  player.setRuntime({ replying: true });
-  assert.ok(Math.abs(rate(30, 33) - 30) <= 1, 'a long reply stays at full rate past the 12 s wake');
-  player.setRuntime({ replying: false });
-  assert.ok(Math.abs(rate(46, 49) - 12) <= 1, 'idle again 12 s after the reply ends');
-  player.setVoice({ phase: 'listening' });
-  assert.ok(Math.abs(rate(49.5, 52.5) - 30) <= 1, 'a voice change wakes the player');
-  runTo(62000); player.setVoice({ phase: 'listening' });
-  assert.ok(Math.abs(rate(62, 65) - 12) <= 1, 'an unchanged voice state does not');
+  assert.ok(Math.abs(rate(14, 17) - 30) <= 1);
+  player.point(.88, -.64);
+  assert.equal(player.getState().scheduler.targetFps, 60);
+  assert.ok(Math.abs(rate(17, 17.5) - 60) <= 3);
+  media.matches = true;
+  media.dispatchEvent(new Event('change'));
+  assert.equal(player.getState().scheduler.targetFps, 30);
+  player.setHidden(true);
+  assert.equal(rate(20, 22), 0);
+  player.setHidden(false);
+  assert.ok(Math.abs(rate(23, 26) - 30) <= 1);
+  player.dispose();
+  assert.equal(frames.size, 0);
 });

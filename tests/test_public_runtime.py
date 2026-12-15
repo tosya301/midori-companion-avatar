@@ -80,7 +80,7 @@ class AdapterFixture(http.server.BaseHTTPRequestHandler):
             data, mime = TONE, 'audio/wav'
         self.send_response(200)
         self.send_header('Content-Type', mime)
-        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Content-Length', str(len(data) + (1 if self.path == '/truncated' else 0)))
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -182,6 +182,30 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue(data['ok'])
             self.assertNotIn(self.token, json.dumps(data))
         self.assertFalse(self.req('GET', '/api/capabilities')[1]['tts']['configured'])
+
+    def test_idle_keepalive_reset_closes_only_that_connection(self):
+        handler = object.__new__(server.Handler)
+        handler.close_connection = False
+        handler.rfile = mock.Mock()
+        handler.rfile.readline.side_effect = ConnectionResetError()
+        handler.handle_one_request()
+        self.assertTrue(handler.close_connection)
+        handler.rfile.readline.side_effect = OSError('unrelated failure')
+        with self.assertRaises(OSError):
+            handler.handle_one_request()
+        self.assertEqual(self.req('GET', '/health')[0], 200)
+
+    def test_cancelled_texture_transfer_does_not_become_a_404(self):
+        handler = object.__new__(server.Handler)
+        handler.server = self.httpd
+        handler.command = 'GET'
+        handler.headers = http.client.HTTPMessage()
+        handler.headers_out = mock.Mock()
+        handler.wfile = mock.Mock()
+        for error in (BrokenPipeError, ConnectionResetError, TimeoutError):
+            handler.wfile.write.side_effect = error()
+            with self.assertRaises(error):
+                handler.static_out('/assets/tone.wav')
 
     def test_loopback_only(self):
         with self.assertRaises(ValueError):
@@ -348,6 +372,23 @@ class RuntimeTests(unittest.TestCase):
         _, _, invalid = self.events('different-runtime:99')
         self.assertEqual(invalid['data']['type'], 'gap')
 
+    def test_subscriber_count_and_replay_after_media_eviction(self):
+        runtime = self.httpd.runtime
+        self.assertEqual(self.req('GET', '/api/capabilities')[1]['event_subscribers'], 0)
+        cursor = runtime.cursor()
+        with mock.patch.object(server, 'MEDIA_LIMIT', 1):
+            body = {'format': 'wav', 'audio_base64': base64.b64encode(TONE).decode()}
+            first = self.req('POST', '/api/audio', body)[1]
+            last = self.req('POST', '/api/audio', body)[1]
+            _, stream, bridge = self.events(cursor)
+            self.assertTrue(bridge['data']['ok'])
+            self.assertEqual(self.req('GET', '/api/capabilities')[1]['event_subscribers'], 1)
+            expired = read_event(stream)
+            self.assertEqual(expired['id'], first['event_id'])
+            self.assertEqual(expired['data']['type'], 'media_expired')
+            self.assertNotIn('audio_url', expired['data'])
+            self.assertEqual(read_event(stream)['data']['audio_url'], last['audio_url'])
+
     def test_media_and_idempotency_memory_caps(self):
         rt = self.httpd.runtime
         with mock.patch.object(server, 'MEDIA_BYTES', len(TONE) * 2), mock.patch.object(server, 'IDEMPOTENCY_LIMIT', 3):
@@ -360,6 +401,143 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(self.req('GET', urls[0])[0], 404)
             self.assertEqual(self.req('GET', urls[-1])[0], 200)
 
+    def test_lyric_notices_do_not_move_chat_cursor_and_reconnect_gets_latest(self):
+        _, stream, hello = self.events()
+        state = {'track': {'id': 'fixture'}, 'playback': {'isPlaying': True},
+                 'lyrics': {'lines': [{'timeMs': 0, 'text': 'test'}]}}
+        for rev in range(1, 4):
+            self.assertEqual(self.req('POST', '/api/lyrics/state', state)[0], 200)
+            self.assertEqual(read_event(stream), {'event': 'lyrics', 'data': {'revision': rev}})
+        self.assertEqual(self.httpd.runtime.sequence, 0)
+        _, second, again = self.events(hello['id'])
+        self.assertEqual(again['id'], hello['id'])
+        self.assertEqual(read_event(second)['data'], {'revision': 3})
+        self.assertEqual(self.req('GET', '/api/lyrics/state')[1],
+                         self.req('GET', '/api/spotify/lyrics-state')[1])
+        self.assertEqual(self.req('POST', '/api/lyrics/state', {'track': None})[0], 200)
+        self.assertEqual(read_event(second)['data'], {'revision': 4})
+        self.req('POST', '/api/message', {'text': 'after seek'})
+        self.assertEqual(read_event(second)['event'], 'message')
+
+    def test_desktop_control_is_opt_in_and_deduplicated(self):
+        run = mock.Mock(side_effect=['paused', 'playing', 'unconfirmed'])
+        self.httpd.runtime.spotify = server.SpotifyDesktop(run)
+        connect, quick = '/api/spotify/connect', '/api/spotify/quick-control'
+        hdr = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+        opts = {'enabled': True, 'request_id': 'enable'}
+        self.assertEqual(self.req('GET', '/api/spotify/status')[1]['spotify']['state'], 'disabled')
+        self.assertEqual(self.req('POST', connect, opts)[0], 403)
+        self.assertEqual(self.req('POST', connect, opts, auth=False)[0], 401)
+        self.assertEqual(self.req('POST', connect, {'enabled': 'yes'}, hdr, False)[0], 400)
+        self.assertFalse(self.req('POST', quick, {'text': '下一首', 'request_id': 'off'})[1]['confirmed'])
+        run.assert_not_called()
+        self.assertTrue(self.req('POST', connect, opts, hdr, False)[1]['spotify']['enabled'])
+        self.assertTrue(self.req('GET', '/api/capabilities')[1]['spotify_control'])
+        run.assert_called_once_with('status', True)
+        for text in ('播放别的音乐', '上一首 和 下一首', 'next; play', None, ['next']):
+            self.assertFalse(self.req('POST', quick, {'text': text})[1]['handled'])
+        self.assertEqual(self.req('POST', quick, {'text': 'play'})[0], 400)
+        for _ in range(2):
+            self.assertTrue(self.req('POST', quick, {'text': ' 下一首！', 'request_id': 'go'})[1]['confirmed'])
+            self.assertFalse(self.req('POST', quick, {'text': 'prev', 'request_id': 'prev'})[1]['confirmed'])
+        self.assertEqual(self.req('POST', quick, {'text': 'play', 'request_id': 'go'})[0], 409)
+        self.assertFalse(self.req('POST', connect, {'enabled': False}, hdr, False)[1]['spotify']['enabled'])
+        self.assertFalse(self.req('GET', '/api/capabilities')[1]['spotify_control'])
+        self.assertEqual(run.call_args_list, [mock.call('status', True), mock.call('next', False),
+                                              mock.call('previous', False)])
+
+    def test_desktop_follow_opt_in_local_only_and_cache(self):
+        reader = mock.Mock(return_value={'state': 'playing', 'id': 'spotify:track:private',
+                           'title': 'Example', 'artist': 'Artist', 'album': 'Recording', 'durationMs': 120000,
+                           'position': 12.345, 'sampledAtMs': int(time.time() * 1000)})
+        provider = mock.Mock(return_value=({'status': 'ready', 'lrc': '[00:00.00]One'}, 0))
+        self.httpd.runtime.spotify = server.SpotifyDesktop(mock.Mock(return_value='playing'), reader, provider)
+        ui = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+        now, lyrics, connect = ('/api/spotify/' + part for part in ['now-playing', 'lyrics', 'connect'])
+        self.assertEqual(self.req('GET', now)[0], 403)
+        self.assertEqual(self.req('GET', now, headers={**ui, 'Sec-Fetch-Site': 'same-site'})[0], 403)
+        self.assertIsNone(self.req('GET', now, headers=ui)[1]['track'])
+        reader.assert_not_called()
+        self.req('POST', connect, {'enabled': True}, ui, False)
+        sample = self.req('GET', now, headers=ui)[1]
+        self.assertNotIn('private', json.dumps(sample))
+        self.assertEqual(sample['playback']['positionMs'], 12345)
+        self.assertEqual(sample, self.req('GET', now, headers=ui)[1])
+        reader.assert_called_once()
+        header = {**ui, 'X-Midori-Track': sample['track']['id']}
+        self.assertEqual(self.req('GET', lyrics, headers=header)[1]['status'], 'disabled')
+        self.assertEqual(self.req('POST', lyrics, {'enabled': True})[0], 403)
+        self.assertEqual(self.req('POST', lyrics, {'enabled': 'yes'}, ui, False)[0], 400)
+        self.assertTrue(self.req('POST', lyrics, {'enabled': True}, ui, False)[1]['spotify']['lyrics_online'])
+        self.assertEqual(self.req('GET', lyrics, headers=ui)[1]['status'], 'changed')
+        provider.assert_not_called()
+        for _ in range(2):
+            self.assertEqual(self.req('GET', lyrics, headers=header)[1]['lrc'], '[00:00.00]One')
+        provider.assert_called_once_with(sample['track'])
+        self.assertIsNone(self.req('GET', '/api/lyrics/state')[1]['track'])
+        self.req('POST', connect, {'enabled': False}, ui, False)
+        self.assertEqual(self.req('GET', lyrics, headers=header)[1]['status'], 'disabled')
+        self.assertIsNone(self.req('GET', now, headers=ui)[1]['track'])
+
+    def test_disconnect_discards_slow_desktop_sample(self):
+        started, release = threading.Event(), threading.Event()
+
+        def reader():
+            started.set()
+            release.wait(timeout=2)
+            return {'state': 'playing', 'id': 'spotify:track:example', 'title': 'Late',
+                    'durationMs': 120000, 'position': 1, 'sampledAtMs': 1000}
+
+        desktop = server.SpotifyDesktop(mock.Mock(return_value='playing'), reader)
+        desktop.request('connect')
+        snapshots = []
+        thread = threading.Thread(target=lambda: snapshots.append(desktop.now_playing()))
+        thread.start()
+        try:
+            self.assertTrue(started.wait(timeout=2))
+            self.assertFalse(desktop.request('disconnect')['enabled'])
+        finally:
+            release.set()
+            thread.join(timeout=3)
+        self.assertIsNone(snapshots[0]['track'])
+        self.assertFalse(snapshots[0]['spotify']['enabled'])
+
+    def test_desktop_lyrics_matching_and_minimal_query(self):
+        import spotify_lyrics
+        song = {'id': 'unshared', 'type': 'track', 'title': 'Example', 'artist': 'Artist',
+                'durationMs': 150000, 'album': 'Album'}
+        record = {'trackName': 'example', 'artistName': ' ARTIST ', 'albumName': 'Album',
+                  'duration': 150.7, 'syncedLyrics': '[00:01]Line'}
+        with mock.patch.object(spotify_lyrics, '_fetch', return_value=([record], 0)) as fetch:
+            self.assertEqual(spotify_lyrics.lookup_lyrics(song)[0]['status'], 'ready')
+            fetch.assert_called_once_with('get', {'track_name': 'Example', 'artist_name': 'Artist',
+                                                  'album_name': 'Album', 'duration': 150})
+        for patch in [{'trackName': 'Other'}, {'duration': 152.01}, {'artistName': 'Guest'}]:
+            self.assertEqual(spotify_lyrics._choose([{**record, **patch}], song)['status'], 'not-found')
+        self.assertEqual(spotify_lyrics._choose([record, dict(record, syncedLyrics='[00:05]New')], song)['status'], 'not-found')
+        self.assertEqual(spotify_lyrics._choose([dict(record, instrumental=True)], song)['status'], 'instrumental')
+        with mock.patch.object(spotify_lyrics, '_fetch', return_value=(None, 60)) as fetch:
+            self.assertEqual(spotify_lyrics.lookup_lyrics(song), ({'status': 'unavailable'}, 60))
+            fetch.assert_called_once()
+
+    def test_spotify_waiting_for_permission_never_queues_controls(self):
+        start, finish = threading.Event(), threading.Event()
+        def blocked(action, authorize):
+            start.set()
+            finish.wait(3)
+            return 'denied'
+        desktop = server.SpotifyDesktop(blocked)
+        worker = threading.Thread(target=desktop.request, args=('connect',))
+        worker.start()
+        try:
+            self.assertTrue(start.wait(2))
+            self.assertEqual(desktop.control('next')['spotify']['state'], 'busy')
+        finally:
+            finish.set()
+            worker.join(3)
+        self.assertFalse(desktop.enabled)
+        self.assertEqual(desktop.state, 'denied')
+
     def test_unconfigured_providers_and_disabled_integrations(self):
         for route, body in (('/api/speak', {'text': 'No paid call'}), ('/api/chat/stream', {'text': 'No fake AI'})):
             status, data, _ = self.req('POST', route, body)
@@ -368,10 +546,11 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('AGENT_INTEGRATION', self.req('POST', '/api/chat/stream', {'text': 'test'})[1]['error'])
         self.assertEqual(self.req('POST', '/api/apps/blender/launch')[0], 501)
         self.assertFalse(self.req('POST', '/api/spotify/quick-control')[1]['handled'])
-        gmail = self.req('GET', '/api/gmail-unread')[1]
-        self.assertTrue(gmail['ok'])
-        self.assertFalse(gmail['configured'])
-        self.assertEqual(gmail['count'], 0)
+
+    def test_removed_gmail_counter_is_not_advertised_or_served(self):
+        self.assertNotIn('gmail', self.req('GET', '/api/capabilities')[1])
+        self.assertEqual(self.req('GET', '/api/gmail-unread')[0], 404)
+        self.assertEqual(self.req('GET', '/api/gmail-unread?force=1')[0], 404)
 
     def test_normalized_lyrics_and_idle_wrapper(self):
         self.assertIsNone(self.req('GET', '/api/spotify/lyrics-state')[1]['track'])
@@ -428,6 +607,137 @@ class RuntimeTests(unittest.TestCase):
                 server.Config(tts_provider='local', tts_url=url)
         self.assertEqual(server.Config(tts_url='http://localhost:8000/tts').tts_url, 'http://127.0.0.1:8000/tts')
 
+    def test_voice_panel_local_is_tab_only_and_requires_a_completed_reply(self):
+        with adapter_fixture() as url:
+            rt = self.httpd.runtime
+            rt.config = server.Config(chat_url=url + '/chat')
+            headers = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+            def ui(path, fields):
+                return self.req('POST', '/api/' + path, fields, auth=False, headers=headers)[:2]
+            for address in ('https://example.org/tts', url + '/tts?api_key=neversend', url + '/tts#key'):
+                self.assertEqual(ui('voice/configure', {'provider': 'local', 'url': address})[0], 400)
+            status, reply = ui('voice/configure', {'provider': 'local', 'url': url + '/tts'})
+            self.assertEqual(status, 200)
+            self.assertEqual(set(reply), {'ok', 'ref'})
+            self.assertFalse(AdapterFixture.calls)
+            rid = 'ui-first'
+            target = {'request_id': 'voice-first', 'reply_to': rid, 'ref': reply['ref'], 'text': 'forged'}
+            self.assertEqual(ui('voice/render', target)[0], 409)
+            self.assertEqual(ui('chat/stream', {'request_id': rid, 'voice': False, 'text': 'Hello'})[0], 200)
+            self.assertEqual(ui('voice/render', {**target, 'request_id': 'forged-again'})[0], 409)
+            target.update(request_id='valid', text='LOCAL FIXTURE RESPONSE: Hello')
+            status, result = ui('voice/render', target)
+            self.assertEqual(status, 200)
+            self.assertEqual(ui('voice/render', target), (status, result))
+            self.assertEqual(self.req('GET', result['audio_url'])[1], TONE)
+            self.assertEqual(ui('voice/render', {**target, 'request_id': 'duplicate'})[0], 409)
+            self.assertEqual([call[0] for call in AdapterFixture.calls], ['/chat', '/tts'])
+            self.assertNotIn('Authorization', AdapterFixture.calls[-1][2])
+            self.assertEqual(list(rt.events), [])
+            self.assertFalse(rt.config.tts_ready())
+
+    def test_voice_panel_online_consent_validation_sample_and_forget(self):
+        secret = 'dummy-test-key'
+        headers = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+        def ui(path, body):
+            return self.req('POST', '/api/voice/' + path, body, auth=False, headers=headers)[:2]
+        fields = {'provider': 'fish', 'voice_id': 'a' * 32, 'model': 's3-pro-free', 'key': secret}
+        with mock.patch.object(server, 'provider_post', return_value=b'\x04\x00'*128) as send:
+            self.assertEqual(self.req('POST', '/api/voice/configure', fields)[0], 403)
+            self.assertEqual(ui('configure', fields)[0], 400)
+            status, setup = ui('configure', {**fields, 'consent': True})
+            self.assertEqual(status, 200)
+            caps = self.req('GET', '/api/capabilities')[1]
+            self.assertNotIn(secret, repr((setup, caps, self.httpd.runtime.voices)))
+            self.assertNotIn(setup['ref'], repr(caps))
+            sample = {'request_id': 'sample', 'ref': setup['ref'], 'sample': True, 'text': 'never read this'}
+            self.assertEqual(ui('render', {**sample, 'request_id': 'denied'})[0], 400)
+            send.assert_not_called()
+            status, result = ui('render', {**sample, 'consent': True})
+            self.assertEqual(status, 200)
+            self.assertEqual(send.call_args.args[1]['text'], server.VOICE_SAMPLE)
+            self.assertEqual(send.call_args.args[2]['model'], 's3-pro-free')
+            self.assertNotIn(secret, repr(result))
+            self.assertEqual(ui('forget', {'ref': setup['ref']})[0], 200)
+            self.assertEqual(ui('render', {**sample, 'request_id': 'forgotten', 'consent': True})[0], 409)
+            send.assert_called_once()
+
+    def test_voice_interrupt_only_affects_a_named_ui_stream(self):
+        rt = self.httpd.runtime
+        headers = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+        path = '/api/voice/cancel'
+        current = {'request_id': 'mine'}
+        self.assertEqual(self.req('POST', path, current)[0], 403)
+        self.assertEqual(self.req('POST', path, current, headers, auth=True)[0], 403)
+        started, release = threading.Event(), threading.Event()
+        responses = []
+        generation = rt.stop_generation
+
+        class DelayedVoice:
+            def synthesize_stream(self, text, emit):
+                started.set()
+                release.wait(3)
+                emit(b'\\x10\\x00' * 256)
+                raise AssertionError('Interrupted voice should have unwound before the next block')
+
+            def close(self):
+                pass
+
+        rt.vox = DelayedVoice()
+        request = dict(current, sample=True, ref='voxcpm2', stream=True)
+        task = threading.Thread(target=lambda: responses.append(self.req(
+            'POST', '/api/voice/render', request, headers, auth=False)))
+        task.start()
+        try:
+            self.assertTrue(started.wait(2))
+            self.assertFalse(self.req('POST', path, {'request_id': 'unrelated'}, headers, auth=False)[1]['cancelled'])
+            self.assertFalse(rt.vox_streams['mine'].is_set())
+            self.assertTrue(self.req('POST', path, current, headers, auth=False)[1]['cancelled'])
+        finally:
+            release.set()
+            task.join(4)
+        self.assertEqual((responses[0][0], responses[0][1]['code']), (409, 'stopped'))
+        self.assertFalse(self.req('POST', path, current, headers, auth=False)[1]['cancelled'])
+        self.assertEqual(rt.stop_generation, generation)
+        self.assertFalse(rt.media or rt.vox_streams or rt.events)
+
+    def test_voice_panel_stop_invalidates_unread_turn_no_automatic_fallback(self):
+        headers = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+        def ui(path, fields):
+            return self.req('POST', '/api/' + path, fields, auth=False, headers=headers)[:2]
+        with adapter_fixture() as url:
+            self.httpd.runtime.config = server.Config(chat_url=url + '/chat')
+            self.assertEqual(ui('chat/stream', {'request_id': 'chat', 'voice': False, 'text': 'X'})[0], 200)
+            self.assertEqual(ui('stop', {})[0], 200)
+            ref = ui('voice/configure', {'provider': 'local', 'url': url + '/tts'})[1]['ref']
+            self.assertEqual(ui('voice/render', {'request_id': 'late', 'ref': ref, 'reply_to': 'chat',
+                                                  'text': 'LOCAL FIXTURE RESPONSE: X'})[0], 409)
+            self.assertEqual([call[0] for call in AdapterFixture.calls], ['/chat'])
+            with mock.patch.object(server, 'provider_post', side_effect=server.APIError(504, 'timeout')) as send:
+                sample = {'request_id': 'late2', 'sample': True, 'ref': ref}
+                self.assertEqual(ui('voice/render', sample)[0], 504)
+                self.assertEqual(ui('voice/render', sample)[0], 504)
+                send.assert_called_once()
+
+    def test_chat_voice_is_opt_in_and_never_implicit_for_agents(self):
+        with adapter_fixture() as url:
+            runtime = self.httpd.runtime
+            runtime.config = server.Config(chat_url=url + '/chat', tts_provider='local', tts_url=url + '/tts')
+            headers = {'Origin': self.url, 'X-Midori-Action': 'public-ui'}
+            def submit(browser, **fields):
+                status, data, _ = self.req('POST', '/api/chat/stream', {'text': 'Voice fixture', **fields},
+                                            headers=headers if browser else None, auth=not browser)
+                self.assertEqual(status, 200)
+                self.assertIn(b'event: assistant.completed', data)
+                return b'event: voice.queued' in data
+            self.assertFalse(submit(True))
+            runtime.config.chat_voice = True
+            self.assertTrue(self.req('GET', '/api/capabilities')[1]['chat']['ui_voice'])
+            self.assertFalse(submit(False))
+            self.assertFalse(submit(True, voice=False))
+            self.assertTrue(submit(True))
+            self.assertEqual(sum(path == '/tts' for path, *_ in AdapterFixture.calls), 1)
+
     def test_chat_local_fixture_sse_context_and_optional_voice(self):
         with adapter_fixture() as url:
             self.httpd.runtime.config = server.Config(chat_url=url + '/chat', tts_provider='local', tts_url=url + '/tts')
@@ -474,7 +784,7 @@ class RuntimeTests(unittest.TestCase):
         tone_path.write_bytes(TONE)
         lyrics_path = self.root / 'lyrics.json'
         lyrics_path.write_text('{"track":null}')
-        commands = [['health'], ['message', 'Real CLI fixture message'], ['audio', str(tone_path), '--text', 'Real CLI tone'],
+        commands = [['health'], ['capabilities'], ['lyrics-state'], ['cancel', 'no-such-chat'], ['message', 'Real CLI fixture message'], ['audio', str(tone_path), '--text', 'Real CLI tone'],
                     ['demo'], ['--demo'], ['lyrics', str(lyrics_path)], ['stop']]
         env = dict(os.environ)
         env.pop('MIDORI_API_TOKEN', None)
@@ -607,6 +917,21 @@ class RuntimeTests(unittest.TestCase):
         sdk = client_module.AvatarClient(self.url, token=self.token)
         self.assertEqual(sdk.demo()['audio_kind'], 'test')
 
+    def test_sdk_interruption_retains_status_lookup_and_never_retries(self):
+        client = client_module.AvatarClient(self.url, token=self.token)
+        with mock.patch.object(client.opener, 'open', side_effect=TimeoutError) as send:
+            with self.assertRaisesRegex(RuntimeError, 'status request-1'):
+                client.speak('fixture', request_id='request-1')
+            send.assert_called_once()
+
+    def test_agpl_license_is_exact_static_exception(self):
+        folder = self.root / 'lyrics-stage' / 'licenses'
+        folder.mkdir(parents=True)
+        for name in ('folia-AGPL-3.0.txt', 'private.txt'):
+            (folder / name).write_text('Routing fixture')
+        self.assertEqual(self.req('GET', '/lyrics-stage/licenses/folia-AGPL-3.0.txt')[0], 200)
+        self.assertEqual(self.req('GET', '/lyrics-stage/licenses/private.txt')[0], 404)
+
     def test_sdk_rejects_url_path_and_identifier_token_injection(self):
         sdk = client_module.AvatarClient(self.url, token=self.token)
         for path in ('@evil.example/', '//evil.example/', '/.local/api-token', '/api/message?token=bad'):
@@ -696,6 +1021,56 @@ class RuntimeTests(unittest.TestCase):
             self.assertIn(b'"code": "stopped"', stream)
             self.assertNotIn(b'event: voice.queued', stream)
             self.assertFalse(self.httpd.runtime.media)
+
+    def test_stop_while_waiting_for_chat_prevents_tts_call(self):
+        with adapter_fixture() as url:
+            self.httpd.runtime.config = server.Config(chat_url=url + '/slow-chat', tts_provider='local', tts_url=url + '/tts')
+            output = {}
+            worker = threading.Thread(target=lambda: output.update(result=self.req('POST', '/api/chat/stream',
+                {'text': 'LOCAL fixture stop before synthesis', 'voice': True, 'request_id': 'stop-early'})))
+            worker.start()
+            self.assertTrue(AdapterFixture.delayed.wait(timeout=2))
+            self.assertEqual(self.req('POST', '/api/stop')[0], 200)
+            AdapterFixture.release.set()
+            worker.join(timeout=2)
+            self.assertFalse(worker.is_alive())
+            stream = output['result'][1]
+            self.assertIn(b'event: assistant.completed', stream)
+            self.assertIn(b'"code": "stopped"', stream)
+            self.assertEqual([call[0] for call in AdapterFixture.calls], ['/slow-chat'])
+
+    def test_truncated_provider_audio_never_published(self):
+        with adapter_fixture() as url:
+            self.httpd.runtime.config = server.Config(tts_provider='local', tts_url=url + '/truncated')
+            status, error, _ = self.req('POST', '/api/speak', {'text': 'local fixture'})
+            self.assertEqual(status, 502)
+            self.assertEqual(error['code'], 'provider_response')
+            self.assertFalse(self.httpd.runtime.media)
+
+    def test_lyrics_poll_validator_changes_on_every_clock_sample(self):
+        route = '/api/spotify/lyrics-state'
+        _, _, headers = self.req('GET', route)
+        conditional = {'If-None-Match': headers['ETag']}
+        for method in ('GET', 'HEAD'):
+            status, body, response = self.req(method, route, headers=conditional)
+            self.assertEqual((status, body, response['ETag']), (304, b'', headers['ETag']))
+        self.assertEqual(self.req('GET', route, headers={**conditional, 'Origin': 'https://example.org'})[0], 403)
+        self.assertEqual(self.req('POST', '/api/lyrics/state', {'track': None})[0], 200)
+        status, _, updated = self.req('GET', route, headers=conditional)
+        self.assertEqual(status, 200)
+        self.assertNotEqual(updated['ETag'], headers['ETag'])
+
+    def test_lyrics_words_roundtrip_and_validation(self):
+        words = [{'text': 'Good ', 'timeMs': 100, 'endMs': 200}, {'text': 'day', 'timeMs': 220, 'endMs': 350}]
+        line = {'text': 'Good day', 'timeMs': 100, 'endMs': 400, 'words': words}
+        state = {'track': {}, 'playback': {}, 'lyrics': {'lines': [line]}}
+        self.assertEqual(self.req('POST', '/api/lyrics/state', state)[0], 200)
+        for patch in ({'text': 'Wrong'}, {'endMs': 340}, {'endMs': 90}, {'words': 'invalid'},
+                      {'words': [words[0], dict(words[1], timeMs=180)]},
+                      {'words': [words[0], dict(words[1], endMs=True)]}):
+            state['lyrics']['lines'] = [dict(line, **patch)]
+            self.assertEqual(self.req('POST', '/api/lyrics/state', state)[0], 400)
+        self.assertEqual(self.req('GET', '/api/spotify/lyrics-state')[1]['lyrics']['lines'], [line])
 
     def test_lyrics_large_integers_are_clamped_not_internal_errors(self):
         state = {'track': {'durationMs': 10 ** 400}, 'playback': {}, 'lyrics': {}}

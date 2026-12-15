@@ -11,17 +11,19 @@ const OUT=process.env.MIDORI_QA_OUT||'/tmp/midori-public-pomodoro';fs.mkdirSync(
   p.on('console',m=>{if(m.type()==='error'&&/pomodoro/i.test(m.text()))report.timerConsoleErrors.push(m.text())});
   p.on('response',r=>{if(r.url().includes('/pomodoro/')&&!r.ok())report.timerHTTPFailures.push({url:r.url(),status:r.status()})});
   await p.route('**/events',r=>r.fulfill({contentType:'text/event-stream',body:': isolated UI test\n\n'}));
-  await p.route('**/api/gmail-unread*',r=>r.fulfill({json:{ok:false}}));
   await p.goto(BASE+'/?theme=light');
   await p.waitForFunction(()=>document.querySelector('#midoriPomodoro')?.shadowRoot?.querySelector('#clock'));
   const host=p.locator('#midoriPomodoro'),clock=host.locator('#clock'),icon=host.locator('#restoreClock');
+  assert.equal(await clock.isVisible(),false);assert.equal(await icon.isVisible(),false);
+  await p.click('#deckNav [data-page=options]');
+  await p.click('#controlCard [data-view="full"]');
   assert(await clock.isVisible());assert.equal(await icon.isVisible(),false);
   await clock.hover();await host.locator('#toggle').click();
   await p.waitForFunction(()=>document.querySelector('#midoriPomodoro').shadowRoot.querySelector('#time').value!=='60:00');
   await host.locator('#toggle').click();assert.equal(await clock.getAttribute('data-running'),'false');
   await host.locator('#reset').click();assert.equal(await host.locator('#time').inputValue(),'60:00');
   await p.screenshot({path:path.join(OUT,'first-open.png')});
-  report.checks.push('fresh origin shows existing timer; real Start/countdown/Pause/Reset works');
+  report.checks.push('companion hides the timer and restore icon; full mode shows the timer; real Start/countdown/Pause/Reset works');
   // Exact persisted hidden state fixture, as produced by closing the timer.
   await p.evaluate(()=>localStorage.setItem('midori-pomodoro-hidden-v1',JSON.stringify({hidden:true,returnPosition:null})));
   await p.reload();await icon.waitFor({state:'visible'});assert.equal(await clock.isVisible(),false);

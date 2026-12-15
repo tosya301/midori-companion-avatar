@@ -10,7 +10,7 @@ export function resolveLyricPresentation(state) {
   const connected = hasPlaybackTrack(state);
   return {
     kind: 'track',
-    title: connected ? (state.track.title || '未知歌曲') : '等待 Spotify',
-    artist: connected ? (state.track.artist || '未知歌手') : '打开 Spotify 播放音乐',
+    title: connected ? (state.track.title || '未知歌曲') : '等一首歌',
+    artist: connected ? (state.track.artist || '未知歌手') : '在音乐软件中播放一首歌。',
   };
 }

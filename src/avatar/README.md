@@ -1,56 +1,43 @@
-# 立绘与动效迁移
+# 网页动态立绘
 
-本次只替换原有五款动态立绘及其动效循环。原界面、按钮、七档顺序与默认 `off` 保持原样；没有新增角色、表情选择界面或角色选择存储。原顺序为 `off → green → white → black → swim → classic → lil → off`。
+内置模型基于 Milky Green 0.7.91，常服发梢和发饰摆动、奶小绿眨眼和眼部图层同步至 0.7.92。七套 Mesh 立绘的日常口型及中日跟唱采用 0.7.94 的时序和 0.7.95 的上齿修正。无偏好时网页默认显示奶白圣诞装，雪花按钮暂停或恢复鼠标跟随，轻摇按钮按下表循环。普通地址记住已选立绘。常服只提供半身。旧版全身预览链接会打开常服半身，且不覆盖已保存的其他立绘选择。
 
-| 原模式 | 渲染内容 | 移植资源 |
+| ID | 立绘 | 说明 |
 | --- | --- | --- |
-| `green` 奶绿 | V4 半身 SVG、R15.7 动作和表情 | `assets/characters/v4/` |
-| `white` 奶白 | 原画纹理 Mesh | `assets/mesh-characters/milky-white/` |
-| `black` 奶黑 | 原画纹理 Mesh | `assets/mesh-characters/milky-black/` |
-| `swim` 泳装奶绿 | 原画纹理 Mesh | `assets/mesh-characters/swimsuit/` |
-| `lil` 奶小绿 | 原画纹理 Mesh | `assets/mesh-characters/lil/` |
-| `classic` 初代奶绿 | 原有 SVG | 原文件保留 |
-| `off` 方向立绘 | 原有方向帧、表情与待机 | 原文件和行为保留 |
+| green | 奶绿常服 V4 半身 | 独立半身裁切、疑惑、捏脸 |
+| white-stage | 奶白新装 | 默认圣诞装，可换常服。使用 `assets/atelier`，与旧版共用奶白入口 |
+| white | 奶白 | 肩颈跟随、布料、捏脸 |
+| black | 奶黑 | 肩颈跟随、布料 |
+| swim | 泳装 | 跟随和轻摇 |
+| lil | 奶小绿 | 猫嘴、嘟嘴、思索及思索猫嘴轮换 |
+| lil-casual | 奶小绿常服 | 沿用奶小绿表情轮换 |
+| lil-maid | 奶小绿女仆装 | 同上，支持眼镜 |
 
-## 来源与修改边界
+## 接入和回退
 
-移植来源是本地 Milky Green personal **0.7.73** 源码中的 `assets/motion-r15/`、`assets/mesh-characters/` 及对应 `src/` 渲染模块。仅移植运行所需的源码、原画纹理、分层素材、配置和网格；不包含原 App 的个人配置、对话、凭据、生成语音或缓存。未重新生成角色原图。
+- `catalog.mjs` 从内置角色能力生成菜单。V4 半身保留原画坐标和引擎目录 `assets/fullbody`，半身补充读取 `assets/motion-r15/mesh-confused`。其他模型按角色载入 `assets/mesh-characters`。纹理、网格及引擎的字节数与 SHA-256 见 `asset-provenance.json`。与来源不一致的引擎文件记录原始散列，主要适配是按实际显示边界和 DPR 计算画布分辨率，DPR 上限为 2。
+- `mesh-playback.mjs` 统一驱动七套立绘。待机目标 30 fps，奶小绿眨眼、跟随、轻触和捏脸等活动目标 60 fps，隐藏时停止绘制。实际帧率取决于设备。V4、奶白、奶黑和泳装默认幅度 80%，奶小绿系列 100%。自动表情、困倦、语音抢占和恢复保留独立时限。网页只采集页面内的指针活动。
+- 按住脸颊拖动，松开后回弹。普通点击、悬停只响应立绘可见像素。页面切换角色或失焦时释放拖动。网页只接入角色操作，桌面窗口移动由浏览器管理。
+- `renderer.mjs` 将浏览器音频分析结果交给当前播放器。异步切换完成前保留原画面，WebGL 上下文恢复后重建播放器并恢复动作、表情与眼镜。无 WebGL2 时常服半身降级至旧版 0.7.73 SVG，其他 Mesh 载入失败则保留当前立绘。
+- 浏览器提供 `window.midoriAvatar` 的 `catalog`、`select(id)`、`setMotion(options)`、`setExpression(key)`、`setAccessories({glasses:true})`、`getState()` 和 `cheekPoint(side)`。眼镜仅适用于女仆装。手动指定表情后，重选角色可恢复自动循环。
 
-`asset-provenance.json` 记录所有移植资源的相对路径、字节数与 SHA-256。两份 V4 rig 文件只移除机器专属来源路径，保留几何；三个 Mesh 引擎的 canvas 尺寸计算改用实际显示边界乘以 DPR（上限 2），包含原近距模式的外层及内层缩放；一处动作源码清理行尾空白。这些少量资源修改同时记录原始哈希和原因。其余移植素材保持原文件字节。
+## 口型与播放
 
-`motion-player.mjs`、`new-mesh-player.mjs`、`presence-state.mjs`、`frame-cadence.mjs`、`avatar-context-recovery.mjs`、`expression-controls.mjs`、`sister-frame.mjs` 沿用成熟实现并适配相对资源路径和网页音频输入。`builtin-characters.mjs` 限于本次五款立绘。`behavior.mjs` 保留来源中的纯 `CompanionBehavior` 实现；网页适配层未接入它的点击或悬停动作，原网页互动保持不变。
+- `web-speech.mjs` 按网页语音元素的播放时间读取音量和元音。带文字的本机媒体在后台解码对齐音节，无对应文字或解码失败则使用实时频谱。切换立绘、暂停或拖动进度不重编整段对白。只有音量分析的旧 SVG 降级视图保持原样。
+- `web-song.mjs` 使用歌词舞台已有的本地试听进度或外部播放时钟，沿用逐词和逐句时间。语音播放及停顿优先于跟唱，明确标为 `music` 的上传不会把歌名当朗读文字。外部歌词时钟不与独立上传的音频片段互相校准。
+- `renderer/articulation/paint.mjs` 把两套原画的曲线绘制在各自脸部网格上。奶小绿三套衣服共用一套口型，V4 半身及其余立绘共用另一套，按原图分别定位。说话只在九种元音和闭口间过渡，歌曲可使用全部十七种口型。
+- 「预览说话」静音展示一轮口型，地址参数 `?voice=preview` 可让预览循环。站点只记住跟唱开关。 `window.midoriAvatar.getState().articulation` 返回当前口型、开合程度、过渡及时间来源，空闲时为空。
+- 中日读音在本地计算。多音字、日语专名和句内无时间标记的长音仍可能有偏差。第三方读音数据和检测器的出处见 [素材说明](../../ASSET_RIGHTS.md)。
 
-## 时间与渲染行为
+## 本机复测
 
-- 自动循环在自然状态下随机等待 30、45 或 60 秒，再咧嘴笑或发呆 16 秒，随后恢复。奶小绿使用原有猫嘴、嘟嘴、思索、思索猫嘴四种 16 秒轮换。日常眨眼、呼吸、头发和视线由各自原动效引擎运行。
-- 连续五分钟没有页面鼠标活动时进入困倦；页面鼠标活动唤醒。浏览器只观察页面内活动，不读取桌面全局鼠标闲置时间。
-- 原有音频元素的实际能量驱动口型；语音暂时占用嘴型，停止后只恢复仍在有效期内的表情。不会延长已经结束的 16 秒动作。
-- 绘制和自动循环共用渲染时钟。稳定待机 12 fps，视线输入、眨眼、表情和语音活动 30 fps。隐藏页面停止绘制；恢复后不补播错过的自动动作。
-- 角色异步切换只提交最后一次选择。WebGL 丢失后用静态快照维持画面，恢复时重建 canvas，保留当前表情和动作设置。
-- 原 Gachi 模式继续使用原几何。奶小绿原有的 0.8 artwork 缩放和底部锚点现在同样作用于 canvas，退出时还原；canvas 像素尺寸跟随实际显示尺寸。
-
-## 复现检查
-
-使用 Python 3.10+，在仓库根目录运行：
-
-```sh
-npm ci
-npm test
-python3 server.py
-```
-
-服务默认位于 `http://127.0.0.1:5178`。在另一个终端执行：
+在仓库根目录运行 `npm ci`、`npm test`、`python3 server.py`。另开终端运行以下命令，默认调用本机 Chrome。
 
 ```sh
-MIDORI_BASE_URL=http://127.0.0.1:5178 node tests/browser/avatar-renewal.cjs
+node tests/browser/avatar-renewal.cjs  # 自动启动隔离的临时服务
+node tests/browser/portrait-input.cjs
 ```
 
-此浏览器测试使用本机 Chrome 和 headless WebGL，输出到 `test-results/avatar-renewal/`。可用 `PLAYWRIGHT_CHANNEL`、`MIDORI_BASE_URL`、`MIDORI_TEST_OUTPUT` 覆盖。测试隔离 SSE 输入，验证原七档按钮顺序、五款立绘及表情、真实本地 WAV 口型、WebGL 实际丢失/重建、切换竞态、12/30 fps，以及奶小绿通过原近距控件进入/退出后的脸部可见、canvas 分辨率和几何还原。Node 测试覆盖精确 16 秒时限、30/45/60 秒等待、语音抢占、隐藏间隔和困倦恢复。
+在项目根目录运行 `node tests/browser/avatar-articulation.cjs` 可单独检查口型。它会启动独立的临时本机服务和无痕 Chrome，使用内置测试音、合成样音、测试歌词及原有 HTTP 和 SSE 接口，拦截外部请求。无需另起常用服务或配置 TTS。
 
-实际录制另以真实墙钟观察了奶绿咧嘴笑与奶白发呆：仅固定随机分支，未加速时间；观察保持分别为 16,083 ms 和 16,061 ms，随后自然恢复。录制也检查了连续眨眼。渲染周期的采样误差在一帧内；本次检查针对网页，不包含安装或重启桌面 App。
-
-## 内部接缝
-
-`renderer.mjs` 创建原 `#avatarSwayFrame` 下的 SVG/canvas，`avatar.css` 只定义绘制表面尺寸；现有页面样式继续负责布局。`app.js` 使用 `catalog.mjs` 和此适配器，保留旧按钮行为。
-
-供浏览器回归使用的 `window.midoriAvatar` 提供 `catalog`、`select(id)`、`setExpression(key)`、`setMotion(options)` 和 `getState()`，没有对应新增界面。手动设置表情会暂时接管本次 renderer 的自动表情，重新选择角色即可恢复自然循环。状态包含 `cycle`、`scheduler`、`recovery` 和原始 `render`；选中角色变化和失败分别发出 `midori:avatar-change` / `midori:avatar-error`。
+截图和状态保存在 `test-results/`。验证范围见 [验证说明](../../docs/VERIFICATION.md)。

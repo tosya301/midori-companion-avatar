@@ -33,7 +33,7 @@ test('context loss allows restoration, suspends rendering, and coalesces duplica
 
 test('an old canvas cannot commit after a different character has been bound', async () => {
   const f = fixture(); lose(f.canvas); restore(f.canvas); await settle();
-  const next = new EventTarget(); f.recovery.watch(next, { sourceId: 'default', builtinView: 'full' });
+  const next = new EventTarget(); f.recovery.watch(next, { sourceId: 'default', builtinView: 'half' });
   const obsolete = {}; f.loads[0].resolve(obsolete); await settle();
   assert.deepEqual(f.disposed, [obsolete]); assert.deepEqual(f.commits, []);
   lose(f.canvas); restore(f.canvas); await settle(); assert.equal(f.loads.length, 1);
@@ -44,7 +44,7 @@ for (const restoredBeforeCommit of [false, true]) test(`a replacement damaged du
   const f = fixture(), next = new EventTarget(); f.recovery.protect(next);
   assert.equal(lose(next).defaultPrevented, true);
   if (restoredBeforeCommit) restore(next);
-  f.recovery.watch(next, { sourceId: 'default', builtinView: 'full' }); await settle();
+  f.recovery.watch(next, { sourceId: 'default', builtinView: 'half' }); await settle();
   assert.equal(f.suspensions, 1);
   if (!restoredBeforeCommit) { assert.equal(f.loads.length, 0); restore(next); await settle(); }
   assert.equal(f.loads.length, 1); f.loads[0].resolve({}); await settle(); assert.equal(f.commits.length, 1);

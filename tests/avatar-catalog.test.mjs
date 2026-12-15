@@ -5,13 +5,19 @@ import { AVATAR_CATALOG, getAvatar, expressionIntent } from '../src/avatar/catal
 import { characterControllerOptions, meshEngineUrl } from '../src/avatar/new-mesh-player.mjs';
 import { getBuiltinCharacter } from '../src/avatar/builtin-characters.mjs';
 
-test('the original seven choices keep their order and complete controller profiles', () => {
-  assert.deepEqual(AVATAR_CATALOG.map(item => item.id), ['green', 'white', 'black', 'swim', 'classic', 'lil', 'off']);
-  assert.equal(getAvatar('lil-maid'), null);
+test('the animated-only portrait choices keep their order and complete controller profiles', () => {
+  assert.deepEqual(AVATAR_CATALOG.map(item => item.id), ['green', 'white', 'black', 'swim', 'lil', 'lil-maid', 'lil-casual']);
+  assert.deepEqual(getAvatar('lil-maid').accessories, ['glasses']);
+  assert.ok(getAvatar('green').expressions.includes('confused'));
+  assert.equal(getAvatar('green').builtinView, 'half');
+  assert.equal(getAvatar('green').fullView, undefined);
+  assert.deepEqual(getBuiltinCharacter('default').views, ['half']);
+  for (const removed of ['classic', 'off', 'green-full']) assert.equal(getAvatar(removed), null);
   assert.equal(getAvatar('../../bad'), null);
   for (const item of AVATAR_CATALOG) {
-    if (item.renderer !== 'mesh') continue;
+    assert.equal(item.renderer, 'mesh');
     const character = getBuiltinCharacter(item.sourceId);
+    if (item.sourceId === 'default') continue;
     assert.ok(existsSync(meshEngineUrl(character.modelId)), item.id + ' engine');
     const profile = JSON.parse(readFileSync(new URL(`../assets/mesh-characters/${character.modelId}/character.json`, import.meta.url)));
     const options = characterControllerOptions(profile, character.modelId);

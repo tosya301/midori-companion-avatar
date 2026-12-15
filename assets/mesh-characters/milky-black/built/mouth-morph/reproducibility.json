@@ -1,0 +1,25 @@
+{
+  "revision": "oct15-soft-smile-removal",
+  "coldRebuildAssets": {
+    "data.json": true,
+    "native.png": true,
+    "clean.png": true,
+    "verification.json": true
+  },
+  "mouthFramesAndManifest": 217,
+  "canonicalFrames": 216,
+  "sourceAndRigUnchanged": true,
+  "characterChange": "Removed only expressions.softSmile; builder default updated.",
+  "mouthMorphChange": "Removed only poses.softSmile and expressionEndpoints.softSmile; other data exactly unchanged.",
+  "remainingExpressionsAndCanonicalGeometryUnchanged": true,
+  "nativeAndCleanUnchanged": true,
+  "metadataRegistrationUnchanged": true,
+  "outputSha256": {
+    "data.json": "360dfddebbded22a11a0dd9d9a2dc52da79fcf2ca096160ccaba10358eac1799",
+    "native.png": "a43de813706c0a3e7eafcc78854218d4a1f208d9a57b54208101b0614fa7595e",
+    "clean.png": "ebb1a68f4d8c1fb2174131e5fb7dd32f85bedc62c2542478abfb768401c0cdba",
+    "verification.json": "d5d28b4a4fd3809b47d000e9bb12c4ec45fe7195098f8f608a6d3dc8a74a3f21"
+  },
+  "builderSha256": "b541a6674bba67ecc0fa15fd83899042470f40c0ca58ad144d2efce1df39c91b",
+  "coldBuildUsesProjectRelativeInputs": true
+}

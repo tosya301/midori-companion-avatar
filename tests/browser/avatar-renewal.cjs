@@ -2,29 +2,31 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const BASE = process.env.MIDORI_BASE_URL || 'http://127.0.0.1:5188';
+const { withAudioServer } = require('./audio-fixtures.cjs');
 const OUT = process.env.MIDORI_TEST_OUTPUT || path.resolve('test-results/avatar-renewal');
 fs.mkdirSync(OUT, { recursive: true });
 const report = { checks: [], portraits: [], pageErrors: [], resourceErrors: [] };
 
-(async () => {
+withAudioServer(async ({ base: BASE, playSample }) => {
   const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.setDefaultTimeout(45000);
     page.on('pageerror', error => report.pageErrors.push(error.message));
-    page.on('response', response => { if (response.status() >= 400 && /\/(src\/avatar|assets\/(characters|mesh-characters))\//.test(response.url())) report.resourceErrors.push({ url: response.url(), status: response.status() }); });
-    await page.route('**/events', route => route.fulfill({ status: 200, contentType: 'text/event-stream', body: ': isolated renderer verification\n\n' }));
+    page.on('response', response => { if (response.status() >= 400 && /\/(src\/avatar|assets\/(characters|mesh-characters|fullbody))\//.test(response.url())) report.resourceErrors.push({ url: response.url(), status: response.status() }); });
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.midoriAvatar?.getState().id === 'off');
+    await page.waitForFunction(() => window.midoriAvatar?.getState().id === 'white-stage');
+    await page.click('#portraitPicker [data-portrait=green]');
+    await page.waitForFunction(() => window.midoriAvatar?.getState().id === 'green' && window.midoriAvatar.getState().scheduler?.renderCount > 1);
     await page.waitForTimeout(250);
-    assert.equal(await page.locator('#avatar').getAttribute('data-sway-mode'), 'off');
-    for (const mode of ['green', 'white', 'black', 'swim', 'classic', 'lil', 'off']) {
+    assert.equal(await page.locator('#avatar').getAttribute('data-sway-mode'), 'green');
+    assert.equal(await page.locator('#avatarFrame, #avatarFrameNext, #cycleDirBtn, #mouth').count(), 0);
+    for (const mode of ['white', 'black', 'swim', 'lil', 'lil-maid', 'lil-casual', 'green']) {
       await page.click('#swayBtn');
       await page.waitForFunction(() => document.querySelector('#swayBtn').getAttribute('aria-busy') === 'false');
       assert.equal(await page.locator('#avatar').getAttribute('data-sway-mode'), mode);
     }
-    report.checks.push('original default off and all seven original button-cycle choices are unchanged');
+    report.checks.push('selects V4 half and cycles through seven animated portraits');
     const catalog = await page.evaluate(() => window.midoriAvatar.catalog);
     for (const item of catalog.filter(value => ['svg', 'mesh'].includes(value.renderer))) {
       console.log('Checking portrait', item.id);
@@ -53,7 +55,7 @@ const report = { checks: [], portraits: [], pageErrors: [], resourceErrors: [] }
       report.portraits.push({ ...loaded, expressions: item.expressions });
     }
     assert.deepEqual(report.resourceErrors, []);
-    report.checks.push('all five renewed dynamic portraits and every advertised expression render; wink returns to its selected base');
+    report.checks.push('all seven dynamic portraits and every advertised expression render; wink returns to its selected base');
 
     await page.evaluate(() => window.midoriAvatar.select('lil'));
     await page.evaluate(() => { window.midoriAvatar.setExpression('cat'); window.midoriAvatar.setMotion({ strength: 73 }); });
@@ -84,7 +86,7 @@ const report = { checks: [], portraits: [], pageErrors: [], resourceErrors: [] }
         layoutHeight: art.clientHeight, width: art.width, height: art.height, dpr: Math.min(devicePixelRatio, 2),
         viewport: { width: innerWidth, height: innerHeight }, landmarks };
     });
-    assert(Math.abs(lilClose.artScale - .8) < .0001, 'Lil retains its original artwork-only 0.8 close-distance scale');
+    assert(Math.abs(lilClose.artScale - .8 * .85) < .0001, 'Lil close-up is 85% of the previous close-up');
     assert(Math.abs(parseFloat(lilClose.origin.split(' ')[1]) - lilClose.layoutHeight) <= 1, 'Lil scale is anchored at its bottom edge');
     for (const feature of Object.values(lilClose.landmarks)) {
       assert(feature.x > 0 && feature.x < lilClose.viewport.width && feature.y > 0
@@ -121,8 +123,9 @@ const report = { checks: [], portraits: [], pageErrors: [], resourceErrors: [] }
     report.recovery = { ...recovered.recovery, expression: recovered.expression, accessories: recovered.accessories, motion: recovered.motion };
     report.checks.push('real WebGL context loss rebuilds the canvas once and retains expression and motion');
 
-    await page.click('#playBtn');
-    await page.waitForFunction(() => !document.querySelector('#audio').paused && document.querySelector('#audio').currentTime > .1);
+    if (await page.locator('#panelToggleBtn').getAttribute('aria-expanded') !== 'true') await page.click('#panelToggleBtn');
+    await page.click('#deckNav [data-page=sound]');
+    await playSample(page, 'tone');
     const audioSamples = await page.evaluate(async () => {
       const samples = [];
       for (let i = 0; i < 15; i++) { const s = window.midoriAvatar.getState(); samples.push({ time: document.querySelector('#audio').currentTime,
@@ -156,16 +159,16 @@ const report = { checks: [], portraits: [], pageErrors: [], resourceErrors: [] }
       for (let i = 0; i < 15; i++) { rates.push(window.midoriAvatar.getState().scheduler.targetFps); await new Promise(resolve => setTimeout(resolve, 100)); }
       return rates;
     });
-    assert(idle.includes(12), 'settled avatar requests 12 fps between automatic blinks');
+    assert(idle.includes(30), 'settled avatar requests 30 fps between automatic blinks');
     await page.mouse.move(700, 300); await page.waitForTimeout(150);
-    assert.equal(await page.evaluate(() => window.midoriAvatar.getState().scheduler.targetFps), 30);
+    assert.equal(await page.evaluate(() => window.midoriAvatar.getState().scheduler.targetFps), 60);
     report.idleRates = idle;
-    report.checks.push('settled renderer switches to 12 fps; real pointer input wakes 30 fps');
+    report.checks.push('settled renderer switches to 30 fps; real pointer input wakes 60 fps');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.midoriAvatar?.getState().id === 'off');
-    report.checks.push('reload retains the original default off without new character preference persistence');
+    await page.waitForFunction(() => window.midoriAvatar?.getState().id === "lil" && window.midoriAvatar.getState().scheduler?.renderCount > 1);
+    report.checks.push('reload restores the selected animated portrait');
     assert.deepEqual(report.pageErrors, []);
     report.status = 'PASS';
   } finally { fs.writeFileSync(path.join(OUT, 'verification.json'), JSON.stringify(report, null, 2)); await browser.close(); }
   console.log(JSON.stringify({ status: report.status, checks: report.checks, portraits: report.portraits.length }));
-})().catch(error => { console.error(error); process.exitCode = 1; });
+}).catch(error => { console.error(error); process.exitCode = 1; });

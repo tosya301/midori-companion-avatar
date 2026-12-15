@@ -1,11 +1,15 @@
+import { setupNightSky } from './assets/night-sky/sky.mjs';
+import { setupPlayerDock } from './assets/media-player/dock.mjs';
 import { publicFetch } from './public-api.js';
+import { initChatHistory } from './assets/companion/chat-history.mjs';
 import { offerLocalAudition, stopLocalAudition } from './assets/local-audition/player.js';
 import { AVATAR_CATALOG, getAvatar } from './src/avatar/catalog.mjs';
 import { createAvatarRenderer } from './src/avatar/renderer.mjs';
-document.querySelector('#localAuditionOpen')?.addEventListener('click', (event) => {
-  setMidoriInputContext('spotify');
+import { createWebSpeech } from './src/avatar/web-speech.mjs';
+import { webSong } from './src/avatar/web-song.mjs';
+document.querySelectorAll('#musicBtn').forEach(button => button.addEventListener('click', (event) => {
   void offerLocalAudition(event.currentTarget, { manual: true });
-});
+}));
 const stage = document.querySelector('.stage');
 const avatar = document.querySelector('#avatar');
 const voiceRingWave = document.querySelector('.voice-ring-wave');
@@ -15,36 +19,26 @@ const controlCard = document.querySelector('.control-card');
 const collapsePanelBtn = document.querySelector('#collapsePanelBtn');
 const panelToggleBtn = document.querySelector('#panelToggleBtn');
 const heartBurstLayer = document.querySelector('#heartBurstLayer');
-const avatarFrame = document.querySelector('#avatarFrame');
-const avatarFrameNext = document.querySelector('#avatarFrameNext');
-const avatarBlinkHalf = document.querySelector('#avatarBlinkHalf');
-const avatarBlinkClosed = document.querySelector('#avatarBlinkClosed');
-const avatarSpecialFrame = document.querySelector('#avatarSpecialFrame');
 const audio = document.querySelector('#audio');
 const playBtn = document.querySelector('#playBtn');
 const pauseBtn = document.querySelector('#pauseBtn');
 const meterFill = document.querySelector('#meterFill');
-const mouth = document.querySelector('#mouth');
-const volumeControl = document.querySelector('#volumeControl');
-const volumeBtn = document.querySelector('#volumeBtn');
-const volumePanel = document.querySelector('#volumePanel');
 const volumeText = document.querySelector('#volumeText');
 const volumeSlider = document.querySelector('#volumeSlider');
 const statusText = document.querySelector('#statusText');
-const audioPath = document.querySelector('#audioPath');
 const unlockBtn = document.querySelector('#unlockBtn');
 const generationStatus = document.querySelector('#generationStatus');
 const errorBox = document.querySelector('#errorBox');
 const recentList = document.querySelector('#recentList');
 const clearRecentBtn = document.querySelector('#clearRecentBtn');
 const bridgeStatus = document.querySelector('#bridgeStatus');
+const bridgeSummary = document.querySelector('#bridgeSummary');
 const statusDot = document.querySelector('.status-dot');
 const siteIconToggleBtn = document.querySelector('#siteIconToggleBtn');
 const swayBtn = document.querySelector('#swayBtn');
 const avatarSwayStatus = document.querySelector('#avatarSwayStatus');
 let avatarSwayFrame = document.querySelector('#avatarSwayFrame');
 const freezeBtn = document.querySelector('#freezeBtn');
-const cycleDirBtn = document.querySelector('#cycleDirBtn');
 const avatarToolbar = document.querySelector('.avatar-toolbar');
 const siteIconDock = document.querySelector('#siteIconDock');
 const siteIconLinks = Array.from(document.querySelectorAll('.site-icon-link'));
@@ -55,7 +49,9 @@ const midoriInputEnter = document.querySelector('#midoriInputEnter');
 const midoriInputStatus = document.querySelector('#midoriInputStatus');
 const midoriInputContextToken = document.querySelector('#midoriInputContextToken');
 const midoriInputContextName = document.querySelector('#midoriInputContextName');
+const clearContextBtn = document.querySelector('#clearContextBtn');
 const midoriReply = document.querySelector('#midoriReply');
+const midoriReplyFloat = midoriReply?.closest('.midori-reply-float');
 const midoriYouTubePlayerDock = document.querySelector('#midoriYouTubePlayerDock');
 const midoriYouTubePlayerDragHandle = document.querySelector('#midoriYouTubePlayerDragHandle');
 const midoriYouTubePlayerTitle = document.querySelector('#midoriYouTubePlayerTitle');
@@ -72,8 +68,6 @@ const nightStarfield = document.querySelector('#nightStarfield');
 const nightMoonLayer = document.querySelector('#nightMoonLayer');
 const nightMoonCanvas = document.querySelector('#nightMoonCanvas');
 const avatarGlow = document.querySelector('.avatar-glow');
-const pragmataDrift = document.querySelector('#pragmataDrift');
-const pragmataDriftArt = document.querySelector('.pragmata-drift-art');
 const nightSpaceship = document.querySelector('#nightSpaceship');
 const nightSpaceshipArt = document.querySelector('.night-spaceship-art');
 
@@ -81,178 +75,38 @@ const RECENT_STORAGE_KEY = 'midoriAvatarRecentAudioV1';
 const THEME_STORAGE_KEY = 'midoriAvatarThemeV1';
 const MIDORI_HERMES_LEGACY_SESSION_STORAGE_KEY = 'midoriHermesSessionV1';
 const MIDORI_HERMES_SESSION_STORAGE_PREFIX = 'midoriHermesSessionV2';
-const MIDORI_YOUTUBE_PLAYER_POSITION_KEY = 'midoriYouTubePlayerPositionV1';
-const MIDORI_YOUTUBE_PLAYER_SIZE_KEY = 'midoriYouTubePlayerSizeV1';
-const MIDORI_BILIBILI_PLAYER_POSITION_KEY = 'midoriBilibiliPlayerPositionV1';
-const MIDORI_BILIBILI_PLAYER_SIZE_KEY = 'midoriBilibiliPlayerSizeV1';
-const MIDORI_YOUTUBE_PLAYER_MIN_WIDTH = 280;
-const MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO = 16 / 9;
-const MIDORI_YOUTUBE_PLAYER_HEADING_HEIGHT = 36;
-const NIGHT_STAR_COUNT = 276;
-const NIGHT_BLUE_STAR_COUNT = 36;
 const NIGHT_MOON_TEXTURE_URL = './assets/moon/midori-night-cel-moon-candidate-02.png';
 const NIGHT_MOON_CYCLE_MS = 150_000;
 const NIGHT_MOON_ROLL_CYCLE_MS = 750_000;
 const NIGHT_MOON_YAW_DEG = 3.5;
 const NIGHT_MOON_PITCH_DEG = 1.2;
 const NIGHT_MOON_MAX_DPR = 1.5;
-const SHOOTING_STAR_MIN_DELAY_MS = 6_000;
-const SHOOTING_STAR_MAX_DELAY_MS = 6_000;
-const SHOOTING_STAR_LENGTH_SCALE = 0.9;
-const SHOOTING_STAR_SPEED_SCALE = 1.1025;
-const PRAGMATA_TILT_MIN_DEG = 0.8;
-const PRAGMATA_TILT_MAX_DEG = 1.2;
-const PRAGMATA_Y_MIN_PX = 9;
-const PRAGMATA_Y_MAX_PX = 13;
-const PRAGMATA_ENTRY_REGION_TOP_VH = 0;
-const PRAGMATA_ENTRY_REGION_BOTTOM_VH = 73;
-const PRAGMATA_ALPHA_CENTER_Y_RATIO = 613 / 1254;
-const PRAGMATA_ALPHA_HALF_WIDTH_RATIO = 1095 / 2508;
-const PRAGMATA_ALPHA_HALF_HEIGHT_RATIO = 269 / 1254;
-const PRAGMATA_GLOW_GUARD_PX = 6;
-const NIGHT_SPACESHIP_FIXED_ROUTE_COUNT = 3;
-const NIGHT_SPACESHIP_RANDOM_ROUTE_COUNT = 2;
-const NIGHT_SPACESHIP_BASE_ROUTE_COUNT = 5;
-const NIGHT_SPACESHIP_DIRECTED_ROUTE_COUNT = 10;
+const NIGHT_SPACESHIP_MAX_SLOPE = Math.tan(12 * Math.PI / 180);
 const NIGHT_SPACESHIP_PREVIOUS_TRAVEL_DURATION_MS = 8_640;
 const NIGHT_SPACESHIP_SPEED_SCALE = 0.3724;
 const NIGHT_SPACESHIP_INTERVAL_MS = 48_000;
 const NIGHT_SPACESHIP_FADE_FRACTION = 0.04;
-const NIGHT_SPACESHIP_FIXED_ROUTES = [
-  {
-    pairId: 'route-1',
-    source: 'reference',
-    start: { x: -0.326, y: 1.034 },
-    end: { x: 0.484, y: -0.213 },
-  },
-  {
-    pairId: 'route-2',
-    source: 'reference',
-    start: { x: 0.339, y: 1.185 },
-    end: { x: 0.684, y: -0.213 },
-  },
-  {
-    pairId: 'route-3',
-    source: 'reference',
-    start: { x: 0.604, y: 1.185 },
-    end: { x: -0.326, y: 0.199 },
-  },
-];
-const NIGHT_SPACESHIP_RANDOM_EDGE_PAIRS = [
-  ['left', 'right'],
-  ['bottom', 'top'],
-];
+// Left and right crossing heights, as fractions of the viewport.
+const NIGHT_SPACESHIP_FIXED_ROUTES = [[.13, .32], [.54, .15], [.61, .72]];
 const RECENT_LIMIT = 8;
-const DIRECTION_SETS = {
-  default: {
-    label: '原来的衣服',
-    base: './assets/directions',
-  },
-  'midori-new-v2': {
-    label: '新衣服',
-    base: './assets/direction-sets/midori-new-v2',
-  },
-};
-const DEFAULT_DIRECTION_SET = 'default';
-const FROZEN_BLINK_SLOT = 'c2_r2';
-const FROZEN_BLINK_FRAMES = {
-  half: avatarBlinkHalf,
-  closed: avatarBlinkClosed,
-};
-const FROZEN_BLINK_WAIT_MIN_MS = 6000;
-const FROZEN_BLINK_WAIT_MAX_MS = 8000;
-const FROZEN_BLINK_HALF_MS = 65;
-const FROZEN_BLINK_CLOSED_MS = 85;
-const FROZEN_BLINK_RETURN_HALF_MS = 65;
-const SPECIAL_VISUAL_STATES = {
-  angry_cute_arms_crossed: {
-    src: './assets/special-poses/default/angry-cute-arms-crossed.png',
-    allowedDirectionSets: [DEFAULT_DIRECTION_SET],
-    calibration: { scale: 0.988, x: '1.67%', y: '0.6%' },
-  },
-};
-const FROZEN_CYCLE_SPECIAL_VISUAL_STATE = 'angry_cute_arms_crossed';
-const DIRECTION_FRAME_CALIBRATION = {
-  // Horizontal alpha-weighted visual centering against the accepted angry pose.
-  // Y, scale, and clip calibration remain untouched.
-  [DEFAULT_DIRECTION_SET]: {
-    c0_r0: { x: '0.294%' }, c0_r1: { x: '-1.852%' }, c0_r2: { x: '0.879%' }, c0_r3: { x: '1.359%' }, c0_r4: { x: '0.688%' },
-    c1_r0: { x: '-0.186%' }, c1_r1: { x: '0.276%' }, c1_r2: { x: '-0.119%' }, c1_r3: { x: '0.749%' }, c1_r4: { x: '1.046%' },
-    c2_r0: { x: '-0.590%' }, c2_r1: { x: '0.426%' }, c2_r2: { x: '0.333%' }, c2_r3: { x: '0.259%' }, c2_r4: { x: '0.250%' },
-    c3_r0: { x: '-0.340%' }, c3_r1: { x: '0.662%' }, c3_r2: { x: '-0.220%' }, c3_r3: { x: '-0.722%' }, c3_r4: { x: '0.780%' },
-    c4_r0: { x: '-0.260%' }, c4_r1: { x: '0.144%' }, c4_r2: { x: '-0.131%' }, c4_r3: { x: '0.313%' }, c4_r4: { x: '-0.688%' },
-  },
-  // Preserve every accepted size/Y/clip tweak while aligning the full new-look pack.
-  'midori-new-v2': {
-    c0_r0: { x: '-1.340%' },
-    c0_r1: { x: '0.376%' },
-    c0_r2: { x: '-0.210%' },
-    c0_r3: { x: '0.465%' },
-    c0_r4: { scale: 0.98, x: '-0.800%', y: '1.0%' },
-    c1_r0: { scale: 1.052, x: '0.431%', y: '-2.7%' },
-    c1_r1: { x: '0.961%' },
-    c1_r2: { x: '-0.054%' },
-    c1_r3: { x: '0.624%' },
-    c1_r4: { x: '0.367%' },
-    c2_r0: { scale: 1.11, x: '0.119%', y: '-3.4%' },
-    c2_r1: { x: '0.548%' },
-    c2_r2: { x: '0.486%' },
-    c2_r3: { x: '0.920%' },
-    c2_r4: { scale: 1.03, x: '1.081%', y: '-1.8%' },
-    c3_r0: { scale: 1.09, x: '0.833%', y: '-4.6%' },
-    c3_r1: { x: '0.739%' },
-    c3_r2: { x: '0.352%' },
-    c3_r3: { scale: 1.06, x: '-0.197%', y: '-1.1%', clipBottom: '2%' },
-    c3_r4: { x: '-0.579%' },
-    c4_r0: { scale: 1.09, x: '0.097%', y: '-4.6%' },
-    c4_r1: { x: '-0.339%' },
-    c4_r2: { x: '-1.327%' },
-    c4_r3: { x: '-0.959%' },
-    c4_r4: { x: '-2.105%' },
-  },
-};
-// Mode is independent of Freeze. Registry insertion order defines the cycle.
-const SWAY_AVATARS = Object.freeze(Object.fromEntries(AVATAR_CATALOG.filter(item => item.id !== 'off').map(item => [item.id, item])));
-const SWAY_MODE_ORDER = Object.freeze(['off', ...Object.keys(SWAY_AVATARS)]);
-let swayMode = 'off';
-let requestedSwayMode = 'off';
+const SWAY_MODE_ORDER = AVATAR_CATALOG.map(item => item.id);
+let swayMode = '';
+let requestedSwayMode = 'green';
 let swaySwapToken = 0;
 let talkingSway = null;
-const DIRECTION_INDEX_MAX = 4;
-const DIRECTION_HYSTERESIS = 0.075;
-const LOOK_SMOOTHING = 0.2;
-const LOOK_SETTLE_EPSILON = 0.002;
-let currentDirectionSet = DEFAULT_DIRECTION_SET;
-let requestedDirectionSet = DEFAULT_DIRECTION_SET;
-let currentDirectionSlot = 'c2_r2';
-let requestedDirectionSlot = 'c2_r2';
-let requestedDirectionCol = 2;
-let requestedDirectionRow = 2;
-let activeFrameIndex = 0;
-let directionSwapToken = 0;
-let targetLookX = 0;
-let targetLookY = 0;
-let renderedLookX = 0;
-let renderedLookY = 0;
-let lookRafId = 0;
-const avatarFrames = [avatarFrame, avatarFrameNext];
-const directionFrameCache = new Map();
 const HEART_GLYPHS = ['❤️', '💛'];
 const HEARTS_PER_CLICK = 2;
 const HEART_INTERACTIVE_SELECTOR = 'button, a, input, textarea, select, summary, details, [role="button"]';
 const SITE_ICON_LAYOUT = {
   youtube: { x: 16, y: 34 },
   x: { x: 18, y: 64 },
-  figma: { x: 16, y: 84 },
   gmail: { x: 84, y: 50 },
   spotify: { x: 84, y: 24 },
   bilibili: { x: 84, y: 76 },
-  blender: { x: 16, y: 14 },
 };
 const MIDORI_INPUT_CONTEXTS = {
   youtube: '搜索、播放或查看 YouTube 内容',
   x: '查看、搜索或发布 X 动态',
-  figma: '打开或处理 Figma 设计',
   gmail: '查看、搜索或处理 Gmail 邮件',
   spotify: '想听什么？也可以让阿绿推荐一首歌',
   bilibili: '查看动态、视频，或让阿绿准备发布和评论',
@@ -273,10 +127,6 @@ const MIDORI_REPLY_WHEEL_SCALE = 0.5625;
 const MIDORI_REPLY_SEGMENTER = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
   : null;
-const SITE_ICON_UNREAD_STORAGE_PREFIX = 'midori.siteIconUnread.';
-const GMAIL_UNREAD_ENDPOINT = '/api/gmail-unread';
-const GMAIL_UNREAD_POLL_MS = 60_000;
-const GMAIL_UNREAD_REQUEST_TIMEOUT_MS = 8_000;
 const SITE_ICON_TEXTURE_GUARD_MARGIN = 18;
 const SITE_ICON_BOUNDARY_GAP_PX = 1;
 const SITE_ICON_TOOLBAR_GUARD_MARGIN = 12;
@@ -328,9 +178,7 @@ const params = new URLSearchParams(window.location.search);
 const bg = params.get('bg');
 const requestedTheme = params.get('theme');
 const liveMode = params.get('live') === '1' || params.get('live') === 'true';
-const mouthMode = params.get('mouth');
 const voiceMode = params.get('voice');
-const shootingStarPreviewMode = params.get('meteor') === 'preview';
 const nightMoonPhaseValue = Number.parseFloat(params.get('moonPhase') ?? '');
 const nightMoonPreviewPhase = Number.isFinite(nightMoonPhaseValue)
   ? clamp(nightMoonPhaseValue, 0, 1)
@@ -339,7 +187,6 @@ const voicePreviewMode = voiceMode === 'preview' || (liveMode && voiceMode === '
 if (bg === 'transparent') document.body.classList.add('transparent');
 if (bg === 'chromakey') document.body.classList.add('chromakey');
 if (liveMode) document.body.classList.add('live-select-mode');
-if (mouthMode === 'overlay') document.body.classList.add('mouth-overlay');
 
 let audioCtx;
 let analyser;
@@ -356,8 +203,37 @@ let voiceCapsulePrevNow = 0;
 let liveAudioUnlocked = false;
 let currentSpeechItem = null;
 let currentPlaybackMeta = null;
+import { preparePCM, createPCM } from './assets/companion/voice-stream.mjs';
+let pcmPlayback = null;
+const webSpeech = createWebSpeech();
+const mouthInput = {
+  previewSince: voicePreviewMode ? Date.now() : null,
+  song: () => webSong.read(),
+  streamPlaying: () => !!pcmPlayback?.playing,
+  voice: () => webSpeech.read(pcmPlayback?.ms ?? audio.currentTime * 1000, data, audioCtx?.sampleRate),
+};
+let speechSource = null;
+for (const event of ['pause', 'waiting', 'seeking', 'ended', 'error']) {
+  audio.addEventListener(event, webSpeech.pause);
+}
+let previewTimer;
+function setSpeechPreview(enabled, continuous = false) {
+  clearTimeout(previewTimer);
+  mouthInput.previewSince = enabled ? Date.now() : null;
+  if (enabled && !continuous) previewTimer = setTimeout(() => setSpeechPreview(false), 4800);
+  const button = document.querySelector('#previewSpeech');
+  button.setAttribute('aria-pressed', String(enabled));
+  button.textContent = enabled ? '结束预览' : '预览说话';
+}
+setSpeechPreview(voicePreviewMode, voicePreviewMode);
+document.querySelector('#previewSpeech').addEventListener('click', () => {
+  const enabled = mouthInput.previewSince === null;
+  setSpeechPreview(enabled);
+});
 let midoriChatBusy = false;
 let activeMidoriRequest = null;
+const chatHistory = initChatHistory();
+let replyReader;
 let midoriYouTubeApiPromise = null;
 let midoriYouTubePlayer = null;
 let midoriMediaGeneration = 0;
@@ -368,16 +244,16 @@ let midoriReplyTargetText = '';
 let midoriReplyTargetUnits = [];
 let midoriReplyRenderedUnits = 0;
 let midoriReplyTypingTimer = 0;
+let midoriReplyStreamOpen = false;
 let midoriReplyThinkingTimer = 0;
 let midoriReplyThinkingDots = 0;
 let midoriReplySubmittedPreview = '';
 let midoriReplyRetentionTimer = 0;
 let midoriReplyFadeTimer = 0;
 let midoriReplySelectionScrollLock = null;
-let activeSpecialVisualState = '';
-let frozenCycleSpecialVisualState = '';
-let visualActivationArmed = false;
-let speechQueue = [];
+const speechQueue = [];
+let runtimeCapabilities = null;
+let speechQueueLimit = 128;
 let speechQueueStarting = false;
 let speechPlaybackGeneration = 0;
 let recentItems = loadRecentItems();
@@ -389,17 +265,12 @@ let eventBridgeRetryTimer = 0;
 let eventBridgeRetryAttempt = 0;
 let eventBridgeCursor = '';
 let activeErrorOwner = null;
+let voiceWarningTimer, voiceWarningText;
 const voiceCapsuleCtx = voiceVisualizer?.getContext('2d') || null;
 const voiceCapsuleTargets = new Float32Array(VOICE_CAPSULE_BAR_COUNT);
 const voiceCapsuleLevels = new Float32Array(VOICE_CAPSULE_BAR_COUNT);
 let isAvatarFrozen = false;
-let blinkScheduleTimer = 0;
-let blinkSequenceTimers = [];
-let blinkSequenceToken = 0;
-let frozenC2R2ReturnFadeCleanup = null;
-let isControlPanelCollapsed = false;
-let frozenDirectionCol = 2;
-let frozenDirectionRow = 2;
+let isControlPanelCollapsed = stage.classList.contains('is-control-panel-collapsed');
 let siteIconDragState = null;
 let siteIconStates = [];
 let siteIconRaf = 0;
@@ -407,13 +278,10 @@ let siteIconLastTs = 0;
 let siteIconTransitionTimer = 0;
 let areSiteIconsCollapsed = false;
 let siteIconForbiddenRect = null;
-const siteIconAvatarBoundsCache = new Map();
+const siteIconAvatarBoundsCache = new WeakMap();
 let siteIconForbiddenRefreshPromise = null;
-let siteIconLastForbiddenRefresh = 0;
-let gmailUnreadPollTimer = 0;
-let gmailUnreadInFlight = false;
-let shootingStarTimer = 0;
-let shootingStarPreviewConsumed = false;
+let iconLayout = null;
+let iconRefreshQueued = false;
 let nightMoonGpu = null;
 let nightMoonRaf = 0;
 let nightMoonReady = false;
@@ -436,14 +304,6 @@ let nightSpaceshipReducedMotionMedia = null;
 let nightSpaceshipPreviewActive = false;
 let nightSpaceshipHistory = [];
 let nightSpaceshipInitialized = false;
-const CYCLE_DIR_SLOTS = [
-  [0, 0], [0, 1], [0, 2], [0, 3], [0, 4],
-  [1, 0], [1, 1], [1, 2], [1, 3], [1, 4],
-  [2, 0], [2, 1], [2, 2], [2, 3], [2, 4],
-  [3, 0], [3, 1], [3, 2], [3, 3], [3, 4],
-  [4, 0], [4, 1], [4, 2], [4, 3], [4, 4],
-];
-let cycleDirIndex = CYCLE_DIR_SLOTS.findIndex(([c, r]) => c === 2 && r === 2);
 
 function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
@@ -453,173 +313,36 @@ function randomBetween(min, max) {
   return min + Math.random() * (max - min);
 }
 
-function randomizePragmataTiltAmplitude() {
-  if (!pragmataDriftArt) return;
-  const amplitude = randomBetween(PRAGMATA_TILT_MIN_DEG, PRAGMATA_TILT_MAX_DEG);
-  const formattedAmplitude = amplitude.toFixed(3);
-  pragmataDriftArt.style.setProperty('--pragmata-tilt-amplitude', `${formattedAmplitude}deg`);
-  pragmataDriftArt.dataset.tiltAmplitudeDeg = formattedAmplitude;
-}
-
-function randomizePragmataYAmplitude() {
-  if (!pragmataDriftArt) return;
-  const amplitude = randomBetween(PRAGMATA_Y_MIN_PX, PRAGMATA_Y_MAX_PX);
-  const formattedAmplitude = amplitude.toFixed(3);
-  pragmataDriftArt.style.setProperty('--pragmata-y-amplitude', `${formattedAmplitude}px`);
-  pragmataDriftArt.dataset.yAmplitudePx = formattedAmplitude;
-}
-
-function pragmataSafeEntryCenterRange() {
-  if (!avatar || !pragmataDrift) return;
-  const artWidth = Number.parseFloat(getComputedStyle(pragmataDrift).width);
-  if (!Number.isFinite(artWidth) || artWidth <= 0) return;
-
-  const maxTiltRadians = PRAGMATA_TILT_MAX_DEG * Math.PI / 180;
-  const alphaHalfWidth = artWidth * PRAGMATA_ALPHA_HALF_WIDTH_RATIO;
-  const alphaHalfHeight = artWidth * PRAGMATA_ALPHA_HALF_HEIGHT_RATIO;
-  const rotatedHalfHeight = alphaHalfWidth * Math.sin(maxTiltRadians)
-    + alphaHalfHeight * Math.cos(maxTiltRadians);
-  const motionGuard = rotatedHalfHeight + PRAGMATA_Y_MAX_PX + PRAGMATA_GLOW_GUARD_PX;
-  const regionTopPx = window.innerHeight * PRAGMATA_ENTRY_REGION_TOP_VH / 100;
-  const regionBottomPx = window.innerHeight * PRAGMATA_ENTRY_REGION_BOTTOM_VH / 100;
-  const safeMinPx = regionTopPx + motionGuard;
-  const safeMaxPx = regionBottomPx - motionGuard;
-  const midpointPx = (regionTopPx + regionBottomPx) / 2;
-  const hasRoom = safeMinPx <= safeMaxPx;
-
-  return {
-    artWidth,
-    safeMinVh: (hasRoom ? safeMinPx : midpointPx) / window.innerHeight * 100,
-    safeMaxVh: (hasRoom ? safeMaxPx : midpointPx) / window.innerHeight * 100,
-    fallbackVh: midpointPx / window.innerHeight * 100,
-  };
-}
-
-function setPragmataEntryY(targetVh) {
-  const safeRange = pragmataSafeEntryCenterRange();
-  if (!safeRange) return;
-  const avatarRect = avatar.getBoundingClientRect();
-  const avatarTransform = new DOMMatrixReadOnly(getComputedStyle(avatar).transform);
-  const avatarLayoutTop = avatarRect.top - avatarTransform.f;
-  const clampedTargetVh = clamp(targetVh, safeRange.safeMinVh, safeRange.safeMaxVh);
-
-  const targetViewportY = window.innerHeight * clampedTargetVh / 100;
-  const alphaCenterY = safeRange.artWidth * PRAGMATA_ALPHA_CENTER_Y_RATIO;
-  const entryTop = targetViewportY - avatarLayoutTop - alphaCenterY;
-  pragmataDrift.style.setProperty('--pragmata-entry-top', `${entryTop.toFixed(3)}px`);
-  pragmataDrift.dataset.entryYVh = clampedTargetVh.toFixed(3);
-  pragmataDrift.dataset.entryTopPx = entryTop.toFixed(3);
-  pragmataDrift.dataset.entrySafeMinVh = safeRange.safeMinVh.toFixed(3);
-  pragmataDrift.dataset.entrySafeMaxVh = safeRange.safeMaxVh.toFixed(3);
-}
-
-function randomizePragmataEntryY() {
-  const safeRange = pragmataSafeEntryCenterRange();
-  if (!safeRange) return;
-  const targetVh = safeRange.safeMaxVh > safeRange.safeMinVh
-    ? randomBetween(safeRange.safeMinVh, safeRange.safeMaxVh)
-    : safeRange.fallbackVh;
-  setPragmataEntryY(targetVh);
-}
-
-function syncPragmataEntryY() {
-  const targetVh = Number.parseFloat(pragmataDrift?.dataset.entryYVh || '');
-  if (Number.isFinite(targetVh)) setPragmataEntryY(targetVh);
-}
-
-function setupPragmataDriftMotion() {
-  if (!pragmataDrift || !pragmataDriftArt) return;
-  randomizePragmataTiltAmplitude();
-  randomizePragmataYAmplitude();
-  randomizePragmataEntryY();
-  pragmataDrift.addEventListener('animationiteration', (event) => {
-    if (event.animationName === 'pragmata-zero-g-crossing') randomizePragmataEntryY();
-  });
-  pragmataDriftArt.addEventListener('animationiteration', (event) => {
-    if (event.animationName === 'pragmata-zero-g-phase') {
-      randomizePragmataTiltAmplitude();
-    } else if (event.animationName === 'pragmata-zero-g-y-amplitude-cue') {
-      randomizePragmataYAmplitude();
-    }
-  });
-}
-
-function randomNightSpaceshipEdgePoint(edge) {
-  if (edge === 'left') return { x: -0.20, y: randomBetween(0.12, 0.88) };
-  if (edge === 'right') return { x: 1.20, y: randomBetween(0.12, 0.88) };
-  if (edge === 'top') return { x: randomBetween(0.12, 0.88), y: -0.24 };
-  return { x: randomBetween(0.12, 0.88), y: 1.24 };
-}
-
 function generateNightSpaceshipBaseRoutes() {
-  const fixedRoutes = NIGHT_SPACESHIP_FIXED_ROUTES.map((route) => ({
-    ...route,
-    start: { ...route.start },
-    end: { ...route.end },
+  const level = randomBetween(.24, .43);
+  return [
+    ...NIGHT_SPACESHIP_FIXED_ROUTES,
+    [level, level + randomBetween(-.05, .05)],
+    [randomBetween(.36, .46), randomBetween(.62, .76)],
+  ].map(([left, right], index) => ({
+    pairId: `route-${index + 1}`,
+    source: index < NIGHT_SPACESHIP_FIXED_ROUTES.length ? 'reference' : 'generated',
+    startEdge: 'left', endEdge: 'right',
+    start: { x: 0, y: left }, end: { x: 1, y: right },
   }));
-  const randomRoutes = NIGHT_SPACESHIP_RANDOM_EDGE_PAIRS.map(([startEdge, endEdge], index) => ({
-    pairId: `route-${NIGHT_SPACESHIP_FIXED_ROUTE_COUNT + index + 1}`,
-    source: 'generated',
-    startEdge,
-    endEdge,
-    start: randomNightSpaceshipEdgePoint(startEdge),
-    end: randomNightSpaceshipEdgePoint(endEdge),
-  }));
-  const routes = [...fixedRoutes, ...randomRoutes];
-  if (routes.length !== NIGHT_SPACESHIP_BASE_ROUTE_COUNT
-      || randomRoutes.length !== NIGHT_SPACESHIP_RANDOM_ROUTE_COUNT) {
-    throw new Error('Night spaceship route-count invariant failed');
-  }
-  return routes;
-}
-
-function shuffleNightSpaceshipValues(values) {
-  const shuffled = [...values];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-  return shuffled;
-}
-
-function shuffledNightSpaceshipPairOrder(disallowedFirst = null) {
-  const pairIds = nightSpaceshipBaseRoutes.map((route) => route.pairId);
-  for (let attempt = 0; attempt < 64; attempt += 1) {
-    const shuffled = shuffleNightSpaceshipValues(pairIds);
-    if (!disallowedFirst || shuffled[0] !== disallowedFirst) return shuffled;
-  }
-  const fallback = [...pairIds];
-  if (disallowedFirst && fallback[0] === disallowedFirst) {
-    [fallback[0], fallback[1]] = [fallback[1], fallback[0]];
-  }
-  return fallback;
 }
 
 function buildNightSpaceshipRouteDeck(previousPairId = null) {
-  if (!nightSpaceshipBaseRoutes.length) {
-    nightSpaceshipBaseRoutes = generateNightSpaceshipBaseRoutes();
+  const pairs = nightSpaceshipBaseRoutes.map(route => route.pairId);
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
   }
-  const firstPairOrder = shuffledNightSpaceshipPairOrder(previousPairId);
-  const secondPairOrder = shuffledNightSpaceshipPairOrder(firstPairOrder[firstPairOrder.length - 1]);
-  const firstDirectionByPair = new Map(
-    firstPairOrder.map((pairId) => [pairId, Math.random() < 0.5 ? 'forward' : 'reverse']),
-  );
-  const toEntry = (pairId, direction) => ({
-    pairId,
-    direction,
-    reverse: direction === 'reverse',
-    directedId: `${pairId}-${direction}`,
+  if (pairs[0] === previousPairId) [pairs[0], pairs[1]] = [pairs[1], pairs[0]];
+  // Five lanes make the second pass traverse each lane in the opposite direction.
+  const last = nightSpaceshipHistory.at(-1);
+  let reverse = last ? last.endsWith('-forward') : Math.random() < .5;
+  return [...pairs, ...pairs].map(pairId => {
+    const direction = reverse ? 'reverse' : 'forward';
+    const entry = { pairId, direction, reverse, directedId: `${pairId}-${direction}` };
+    reverse = !reverse;
+    return entry;
   });
-  const firstHalf = firstPairOrder.map((pairId) => toEntry(pairId, firstDirectionByPair.get(pairId)));
-  const secondHalf = secondPairOrder.map((pairId) => {
-    const firstDirection = firstDirectionByPair.get(pairId);
-    return toEntry(pairId, firstDirection === 'forward' ? 'reverse' : 'forward');
-  });
-  const deck = [...firstHalf, ...secondHalf];
-  if (deck.length !== NIGHT_SPACESHIP_DIRECTED_ROUTE_COUNT) {
-    throw new Error('Night spaceship directed-route invariant failed');
-  }
-  return deck;
 }
 
 function nightSpaceshipMotionEnabled() {
@@ -638,6 +361,7 @@ function nightSpaceshipMotionEnabled() {
 
 function nextNightSpaceshipRouteEntry() {
   if (!nightSpaceshipRouteDeck.length) {
+    if (nightSpaceshipLastPairId) nightSpaceshipBaseRoutes = generateNightSpaceshipBaseRoutes();
     nightSpaceshipRouteDeck = buildNightSpaceshipRouteDeck(nightSpaceshipLastPairId);
   }
   const entry = nightSpaceshipRouteDeck.shift();
@@ -648,22 +372,42 @@ function nextNightSpaceshipRouteEntry() {
 function resolveNightSpaceshipRoute(entry) {
   const route = nightSpaceshipBaseRoutes.find((candidate) => candidate.pairId === entry.pairId);
   if (!route || !nightSpaceship) return null;
-  const startNorm = entry.reverse ? route.end : route.start;
-  const endNorm = entry.reverse ? route.start : route.end;
-  const start = { x: startNorm.x * window.innerWidth, y: startNorm.y * window.innerHeight };
-  const end = { x: endNorm.x * window.innerWidth, y: endNorm.y * window.innerHeight };
-  const deltaX = end.x - start.x;
-  const deltaY = end.y - start.y;
-  const rawAngle = Math.atan2(deltaY, deltaX) * 180 / Math.PI + 90;
-  const angle = ((rawAngle + 180) % 360 + 360) % 360 - 180;
-  const distance = Math.hypot(deltaX, deltaY);
-  return { route, start, end, angle, distance };
+  const width = innerWidth, height = innerHeight;
+  const margin = nightSpaceship.offsetWidth + 20; // Clear the tail and sparks.
+  const span = width + 2 * margin;
+  const midY = (route.start.y + route.end.y) * height / 2;
+  // Limit the actual pixel angle, especially on tall windows.
+  const maxRise = Math.min(span * NIGHT_SPACESHIP_MAX_SLOPE, Math.max(0, 2 * (Math.min(midY, height - midY) - margin / 2)));
+  const rise = clamp((route.end.y - route.start.y) * height, -maxRise, maxRise);
+  const left = { x: -margin, y: midY - rise / 2 };
+  const right = { x: width + margin, y: midY + rise / 2 };
+  const [start, end] = entry.reverse ? [right, left] : [left, right];
+  // Artwork points up at zero; rotate the nose toward the opposite edge.
+  const angle = (entry.reverse ? -90 : 90) + Math.atan2(rise, span) * 180 / Math.PI;
+  // Keep the original speed independent of which lane happens to be first.
+  const referenceDistance = Math.hypot(width * .81, height * 1.247);
+  const speedPxPerSecond = referenceDistance * NIGHT_SPACESHIP_SPEED_SCALE * 1000 / NIGHT_SPACESHIP_PREVIOUS_TRAVEL_DURATION_MS;
+  const duration = Math.hypot(span, rise) / speedPxPerSecond * 1000;
+  const keyframe = (offset, opacity) => {
+    const x = start.x + (end.x - start.x) * offset;
+    const y = start.y + (end.y - start.y) * offset;
+    return { offset, opacity, transform: `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)` };
+  };
+  const fade = Math.min(NIGHT_SPACESHIP_FADE_FRACTION, margin / span);
+  const keyframes = [keyframe(0, 0), keyframe(fade, 1), keyframe(1 - fade, 1), keyframe(1, 0)];
+  return { route, start, end, angle, duration, speedPxPerSecond, keyframes };
 }
 
-function nightSpaceshipTransformForPoint(point, baseCenter, angle) {
-  const deltaX = point.x - baseCenter.x;
-  const deltaY = point.y - baseCenter.y;
-  return `translate3d(${deltaX.toFixed(3)}px, ${deltaY.toFixed(3)}px, 0) rotate(${angle.toFixed(3)}deg)`;
+function resizeNightSpaceshipFlight() {
+  if (!nightSpaceshipAnimation || !nightSpaceshipCurrentEntry) return;
+  const { effect, currentTime } = nightSpaceshipAnimation;
+  const progress = currentTime / effect.getTiming().duration;
+  const { keyframes, duration, speedPxPerSecond } = resolveNightSpaceshipRoute(nightSpaceshipCurrentEntry);
+  effect.setKeyframes(keyframes);
+  effect.updateTiming({ duration });
+  nightSpaceshipAnimation.currentTime = duration * progress;
+  nightSpaceship.dataset.routeDurationMs = duration.toFixed(3);
+  nightSpaceship.dataset.routeSpeedPxPerSecond = speedPxPerSecond.toFixed(3);
 }
 
 function stopNightSpaceshipMotion() {
@@ -699,27 +443,8 @@ function startNightSpaceshipFlight(entry, { previewProgress = null } = {}) {
   nightSpaceship.style.opacity = '0';
 
   const resolved = resolveNightSpaceshipRoute(entry);
-  const referenceResolved = resolveNightSpaceshipRoute({ pairId: 'route-1', reverse: false });
-  if (!resolved || !referenceResolved) return null;
-  const baseRect = nightSpaceship.getBoundingClientRect();
-  const baseCenter = {
-    x: baseRect.left + baseRect.width / 2,
-    y: baseRect.top + baseRect.height / 2,
-  };
-  const previousReferenceSpeed = referenceResolved.distance
-    / (NIGHT_SPACESHIP_PREVIOUS_TRAVEL_DURATION_MS / 1000);
-  const speedPxPerSecond = previousReferenceSpeed * NIGHT_SPACESHIP_SPEED_SCALE;
-  const duration = resolved.distance / speedPxPerSecond * 1000;
-  const pointAt = (progress) => ({
-    x: resolved.start.x + (resolved.end.x - resolved.start.x) * progress,
-    y: resolved.start.y + (resolved.end.y - resolved.start.y) * progress,
-  });
-  const keyframeAt = (progress, opacity, offset) => ({
-    offset,
-    opacity,
-    transform: nightSpaceshipTransformForPoint(pointAt(progress), baseCenter, resolved.angle),
-  });
-
+  if (!resolved) return null;
+  const { duration, speedPxPerSecond, keyframes } = resolved;
   nightSpaceshipCurrentEntry = entry;
   nightSpaceship.dataset.routePairId = entry.pairId;
   nightSpaceship.dataset.routeDirection = entry.direction;
@@ -730,16 +455,7 @@ function startNightSpaceshipFlight(entry, { previewProgress = null } = {}) {
   nightSpaceship.dataset.deckRemaining = String(nightSpaceshipRouteDeck.length);
   nightSpaceship.dataset.motionState = previewProgress == null ? 'flying' : 'preview';
 
-  nightSpaceshipAnimation = nightSpaceship.animate([
-    keyframeAt(0, 0, 0),
-    keyframeAt(NIGHT_SPACESHIP_FADE_FRACTION, 1, NIGHT_SPACESHIP_FADE_FRACTION),
-    keyframeAt(1 - NIGHT_SPACESHIP_FADE_FRACTION, 1, 1 - NIGHT_SPACESHIP_FADE_FRACTION),
-    keyframeAt(1, 0, 1),
-  ], {
-    duration,
-    easing: 'linear',
-    fill: 'both',
-  });
+  nightSpaceshipAnimation = nightSpaceship.animate(keyframes, { duration, easing: 'linear', fill: 'both' });
 
   const result = {
     ...entry,
@@ -815,14 +531,14 @@ function setupNightSpaceshipMotion() {
   nightSpaceshipReducedMotionMedia = window.matchMedia?.('(prefers-reduced-motion: reduce)') || null;
   const handleReducedMotionChange = () => syncNightSpaceshipMotion();
   nightSpaceshipReducedMotionMedia?.addEventListener?.('change', handleReducedMotionChange);
-  nightSpaceshipReducedMotionMedia?.addListener?.(handleReducedMotionChange);
+  window.addEventListener('resize', resizeNightSpaceshipFlight);
 
   window.__midoriNightSpaceship = {
     getState: () => ({
       baseRouteCount: nightSpaceshipBaseRoutes.length,
-      directedRouteCount: NIGHT_SPACESHIP_DIRECTED_ROUTE_COUNT,
-      fixedRouteCount: NIGHT_SPACESHIP_FIXED_ROUTE_COUNT,
-      randomRouteCount: NIGHT_SPACESHIP_RANDOM_ROUTE_COUNT,
+      directedRouteCount: nightSpaceshipBaseRoutes.length * 2,
+      fixedRouteCount: NIGHT_SPACESHIP_FIXED_ROUTES.length,
+      randomRouteCount: nightSpaceshipBaseRoutes.length - NIGHT_SPACESHIP_FIXED_ROUTES.length,
       speedScale: NIGHT_SPACESHIP_SPEED_SCALE,
       intervalMs: NIGHT_SPACESHIP_INTERVAL_MS,
       previousTravelDurationMs: NIGHT_SPACESHIP_PREVIOUS_TRAVEL_DURATION_MS,
@@ -862,153 +578,6 @@ function setupNightSpaceshipMotion() {
   syncNightSpaceshipMotion();
 }
 
-function themeSeededRandom(seed) {
-  return function nextRandom() {
-    let value = seed += 0x6d2b79f5;
-    value = Math.imul(value ^ value >>> 15, value | 1);
-    value ^= value + Math.imul(value ^ value >>> 7, value | 61);
-    return ((value ^ value >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function buildNightStarfield() {
-  if (!nightStarfield || nightStarfield.childElementCount) return;
-  const random = themeSeededRandom(0x4d49444f);
-  const fragment = document.createDocumentFragment();
-
-  for (let index = 0; index < NIGHT_STAR_COUNT; index += 1) {
-    const star = document.createElement('span');
-    const isBlueStar = index >= NIGHT_STAR_COUNT - NIGHT_BLUE_STAR_COUNT;
-    const scaleRoll = random();
-    const tintRoll = random();
-    const size = isBlueStar
-      ? 0.58 + random() * 0.76
-      : scaleRoll < 0.70
-        ? 0.65 + random() * 0.48
-        : scaleRoll < 0.94
-          ? 1.15 + random() * 0.58
-          : 1.78 + random() * 0.62;
-    const opacity = isBlueStar
-      ? 0.10 + random() * 0.18
-      : 0.18 + random() * (size > 1.75 ? 0.66 : 0.48);
-    const duration = 4.6 + random() * 5.4;
-
-    star.className = 'night-star';
-    if (isBlueStar) star.classList.add('is-blue');
-    else if (tintRoll < 0.09) star.classList.add('is-warm');
-    else if (tintRoll < 0.15) star.classList.add('is-mint');
-    if (!isBlueStar && size > 1.72 && random() < 0.68) star.classList.add('is-focus');
-    if (random() < 0.34) star.classList.add('is-twinkling');
-
-    star.style.setProperty('--star-x', `${1.2 + random() * 97.6}%`);
-    star.style.setProperty('--star-y', `${1.5 + random() * 95.5}%`);
-    star.style.setProperty('--star-size', `${size.toFixed(2)}px`);
-    star.style.setProperty('--star-opacity', opacity.toFixed(2));
-    star.style.setProperty('--star-duration', `${duration.toFixed(2)}s`);
-    star.style.setProperty('--star-delay', `${(-random() * duration).toFixed(2)}s`);
-    fragment.append(star);
-  }
-
-  nightStarfield.replaceChildren(fragment);
-}
-
-function shootingStarsEnabled() {
-  const captureMode = document.documentElement.dataset.bg === 'transparent'
-    || document.documentElement.dataset.bg === 'chromakey';
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  return Boolean(
-    nightStarfield
-    && document.documentElement.dataset.theme === 'night'
-    && !captureMode
-    && !document.hidden
-    && !reducedMotion
-  );
-}
-
-function spawnShootingStar() {
-  if (!shootingStarsEnabled() || nightStarfield.querySelector('.shooting-star')) return null;
-
-  const svgNamespace = 'http://www.w3.org/2000/svg';
-  const meteor = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const pathSoft = document.createElementNS(svgNamespace, 'path');
-  const path = document.createElementNS(svgNamespace, 'path');
-  const origin = document.createElementNS(svgNamespace, 'circle');
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  const startX = width * randomBetween(0.18, 1.05);
-  const startY = height * randomBetween(-0.08, 0.72);
-  const travelX = width * randomBetween(0.276, 0.468) * SHOOTING_STAR_LENGTH_SCALE;
-  const travelY = height * randomBetween(0.161, 0.306) * SHOOTING_STAR_LENGTH_SCALE;
-  const endX = startX - travelX;
-  const endY = startY + travelY;
-  const controlX = (startX + endX) / 2;
-  const controlY = (startY + endY) / 2 - randomBetween(16, 28);
-  const drawDuration = randomBetween(700, 1_050) / SHOOTING_STAR_SPEED_SCALE;
-  const eraseDuration = drawDuration * 0.55;
-  const totalDuration = drawDuration + eraseDuration;
-  const tintRoll = Math.random();
-  const pathData = `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
-  const removeMeteor = () => meteor.remove();
-  const handleMeteorAnimationEnd = (event) => {
-    if (event.animationName !== 'shooting-star-erase') return;
-    removeMeteor();
-  };
-
-  meteor.classList.add('shooting-star');
-  if (tintRoll < 0.09) meteor.classList.add('is-warm');
-  else if (tintRoll < 0.15) meteor.classList.add('is-mint');
-  meteor.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  meteor.setAttribute('preserveAspectRatio', 'none');
-  meteor.setAttribute('aria-hidden', 'true');
-  meteor.style.setProperty('--meteor-draw-duration', `${drawDuration.toFixed(0)}ms`);
-  meteor.style.setProperty('--meteor-erase-duration', `${eraseDuration.toFixed(0)}ms`);
-
-  origin.classList.add('shooting-star-origin');
-  origin.setAttribute('cx', startX.toFixed(1));
-  origin.setAttribute('cy', startY.toFixed(1));
-  origin.setAttribute('r', '0.85');
-  pathSoft.classList.add('shooting-star-soft');
-  pathSoft.setAttribute('d', pathData);
-  path.classList.add('shooting-star-core');
-  path.setAttribute('d', pathData);
-  const pathLength = path.getTotalLength();
-  meteor.style.setProperty('--meteor-path-length', `${pathLength.toFixed(1)}px`);
-  meteor.style.setProperty('--meteor-path-exit', `${(-pathLength).toFixed(1)}px`);
-  meteor.append(origin, pathSoft, path);
-  path.addEventListener('animationend', handleMeteorAnimationEnd);
-  window.setTimeout(removeMeteor, totalDuration + 250);
-  nightStarfield.append(meteor);
-  return meteor;
-}
-
-function scheduleShootingStar({ immediate = false } = {}) {
-  window.clearTimeout(shootingStarTimer);
-  shootingStarTimer = 0;
-  if (!shootingStarsEnabled()) return;
-
-  const delay = immediate
-    ? 180
-    : randomBetween(SHOOTING_STAR_MIN_DELAY_MS, SHOOTING_STAR_MAX_DELAY_MS);
-  shootingStarTimer = window.setTimeout(() => {
-    shootingStarTimer = 0;
-    spawnShootingStar();
-    scheduleShootingStar();
-  }, delay);
-}
-
-function syncShootingStarScheduler() {
-  window.clearTimeout(shootingStarTimer);
-  shootingStarTimer = 0;
-  if (!shootingStarsEnabled()) {
-    nightStarfield?.querySelector('.shooting-star')?.remove();
-    return;
-  }
-
-  const immediate = shootingStarPreviewMode && !shootingStarPreviewConsumed;
-  if (immediate) shootingStarPreviewConsumed = true;
-  scheduleShootingStar({ immediate });
-}
-
 function compileNightMoonShader(gl, type, source) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
@@ -1025,11 +594,9 @@ function syncNightMoonLayerLayout() {
   if (!nightMoonLayer || !avatarGlow) return;
   const rect = avatarGlow.getBoundingClientRect();
   if (rect.width <= 0 || rect.height <= 0) return;
-  // Remove the avatar's actual interpolated gaze transform, retaining its
-  // neutral -4.6px alignment. Moon layout belongs to the shell, not the pointer.
-  const gazeTransform = new DOMMatrixReadOnly(getComputedStyle(avatar).transform);
-  nightMoonLayer.style.left = `${rect.left - gazeTransform.m41 - 4.6}px`;
-  nightMoonLayer.style.top = `${rect.top - gazeTransform.m42}px`;
+  // The daylight disc and night renderer share the same anchor.
+  nightMoonLayer.style.left = `${rect.left}px`;
+  nightMoonLayer.style.top = `${rect.top}px`;
   nightMoonLayer.style.width = `${rect.width}px`;
   nightMoonLayer.style.height = `${rect.height}px`;
   nightMoonLayer.dataset.positioned = 'true';
@@ -1317,7 +884,7 @@ function setTheme(theme, { persist = true } = {}) {
   }
 
   drawVoiceCapsule();
-  syncShootingStarScheduler();
+  syncNightSky();
   syncNightMoon2p5d();
   scheduleNightMoonLayerLayoutSync();
   syncNightSpaceshipMotion();
@@ -1328,144 +895,31 @@ function toggleTheme() {
   setTheme(current === 'night' ? 'light' : 'night');
 }
 
-function parseSiteIconUnreadCount(value) {
-  if (value == null || value === '') return 0;
-  const count = Number.parseInt(String(value), 10);
-  if (!Number.isFinite(count) || count <= 0) return 0;
-  return clamp(count, 0, 999);
-}
+// Retire the old mail badge without touching chat, playback or icon preferences.
+try { localStorage.removeItem('midori.siteIconUnread.gmail'); } catch { /* Storage may be unavailable. */ }
 
-function formatSiteIconUnreadCount(count) {
-  if (count <= 0) return '';
-  return count > 99 ? '99+' : String(count);
-}
-
-function initialSiteIconUnreadCount(site) {
-  const queryKeys = [`${site}Unread`, `${site}_unread`, `${site}-unread`];
-  for (const key of queryKeys) {
-    if (params.has(key)) return parseSiteIconUnreadCount(params.get(key));
-  }
-
-  try {
-    return parseSiteIconUnreadCount(localStorage.getItem(`${SITE_ICON_UNREAD_STORAGE_PREFIX}${site}`));
-  } catch {
-    return 0;
-  }
-}
-
-function setSiteIconUnreadBadge(link, count, { persist = false } = {}) {
-  const site = link.dataset.site || '';
-  const badge = link.querySelector('.site-icon-badge');
-  const nextCount = parseSiteIconUnreadCount(count);
-  if (!badge) return nextCount;
-
-  if (!link.dataset.baseAriaLabel) {
-    link.dataset.baseAriaLabel = link.getAttribute('aria-label') || link.textContent.trim() || site;
-  }
-  const displaying = !link.dataset.familyCurrent || link.dataset.familyCurrent === site;
-  const baseLabel = link.dataset.baseAriaLabel;
-  const badgeText = formatSiteIconUnreadCount(nextCount);
-
-  if (badgeText) {
-    badge.textContent = badgeText;
-    badge.hidden = !displaying;
-    link.classList.toggle('has-unread', displaying);
-    link.dataset.unread = String(nextCount);
-    const unit = site === 'gmail' ? '封未读邮件' : '条未读消息';
-    link.setAttribute('aria-label', displaying ? `${baseLabel}，${nextCount} ${unit}` : link.querySelector('.site-icon-label').textContent);
-  } else {
-    badge.textContent = '';
-    badge.hidden = true;
-    link.classList.remove('has-unread');
-    delete link.dataset.unread;
-    link.setAttribute('aria-label', displaying ? baseLabel : link.querySelector('.site-icon-label').textContent);
-  }
-
-  if (persist && site) {
-    try {
-      const key = `${SITE_ICON_UNREAD_STORAGE_PREFIX}${site}`;
-      if (nextCount > 0) localStorage.setItem(key, String(nextCount));
-      else localStorage.removeItem(key);
-    } catch {
-      // localStorage can be unavailable in restrictive/private contexts.
-    }
-  }
-
-  return nextCount;
-}
-
-function setupSiteIconUnreadBadge(link) {
-  const site = link.dataset.site || '';
-  setSiteIconUnreadBadge(link, initialSiteIconUnreadCount(site));
-}
-
-window.setMidoriSiteIconUnread = (site, count, options = {}) => {
-  const normalizedSite = String(site);
-  const link = siteIconLinks.find((candidate) => candidate.dataset.site === normalizedSite);
-  if (!link) return 0;
-  return setSiteIconUnreadBadge(link, count, { persist: options.persist !== false });
-};
-window.setGmailUnread = (count, options = {}) => window.setMidoriSiteIconUnread('gmail', count, options);
-
-function gmailIconLink() {
-  return siteIconLinks.find((candidate) => candidate.dataset.site === 'gmail') || null;
-}
-
-function setGmailUnreadUnavailable(link, payload = null) {
-  setSiteIconUnreadBadge(link, 0, { persist: true });
-  link.dataset.gmailUnreadStatus = 'unavailable';
-  link.dataset.gmailUnreadSource = 'gmail-api-error';
-  const errorCode = String(payload?.error_code || '').trim();
-  if (errorCode) link.dataset.gmailUnreadError = errorCode;
-  else delete link.dataset.gmailUnreadError;
-}
-
-async function refreshGmailUnreadBadge({ force = false } = {}) {
-  const link = gmailIconLink();
-  if (!link || gmailUnreadInFlight) return null;
-
-  gmailUnreadInFlight = true;
+let capabilityRevision = 0;
+async function refreshRuntimeCapabilities(events) {
+  const revision = ++capabilityRevision;
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), GMAIL_UNREAD_REQUEST_TIMEOUT_MS);
-
+  const timer = window.setTimeout(() => controller.abort(), 5000);
   try {
-    const url = force ? `${GMAIL_UNREAD_ENDPOINT}?force=1` : GMAIL_UNREAD_ENDPOINT;
-    const response = await publicFetch(url, {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    const payload = await response.json().catch(() => null);
-    if (!response.ok || !payload?.ok) {
-      setGmailUnreadUnavailable(link, payload);
-      return payload;
-    }
-    if (payload.configured && Number.isFinite(payload.count)) {
-      setSiteIconUnreadBadge(link, payload.count, { persist: true });
-      delete link.dataset.gmailUnreadStatus;
-      delete link.dataset.gmailUnreadError;
-      link.dataset.gmailUnreadSource = payload.cached ? 'gmail-api-cache' : 'gmail-api';
-    }
-    return payload;
+    const response = await publicFetch('/api/capabilities', { cache: 'no-store', signal: controller.signal });
+    const capabilities = response.ok && await response.json();
+    if (revision !== capabilityRevision || events !== eventBridge || !capabilities?.ok) return;
+    const changed = runtimeCapabilities?.chat?.binding !== capabilities.chat?.binding;
+    runtimeCapabilities = capabilities;
+    window.dispatchEvent(new CustomEvent('midori:spotify-status', { detail: capabilities.spotify_desktop }));
+    if (changed) window.dispatchEvent(new CustomEvent('midori:binding', { detail: capabilities.chat }));
+    const limit = capabilities.limits?.media_entries;
+    if (Number.isInteger(limit) && limit > 0) speechQueueLimit = Math.min(limit, 128);
+    replyReader?.update(capabilities);
   } catch {
-    setGmailUnreadUnavailable(link);
-    return null;
+    // Capability discovery is optional. Keep the live event stream usable.
   } finally {
-    window.clearTimeout(timeout);
-    gmailUnreadInFlight = false;
+    window.clearTimeout(timer);
   }
 }
-
-function setupGmailUnreadPolling() {
-  if (!gmailIconLink() || gmailUnreadPollTimer) return;
-  refreshGmailUnreadBadge({ force: true });
-  gmailUnreadPollTimer = window.setInterval(() => refreshGmailUnreadBadge(), GMAIL_UNREAD_POLL_MS);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refreshGmailUnreadBadge({ force: true });
-  });
-}
-
-window.refreshGmailUnread = () => refreshGmailUnreadBadge({ force: true });
 
 function updateMidoriInputFilled() {
   if (!midoriInputDock || !midoriInput) return;
@@ -1487,11 +941,10 @@ function resizeMidoriInput() {
 }
 
 function setMidoriInputContext(site) {
-  if (!midoriInputDock || !midoriInput) return;
-  if (midoriChatBusy) return;
+  if (!midoriInputDock || !midoriInput || midoriChatBusy || midoriInputDock.dataset.context === site) return;
   const context = MIDORI_INPUT_CONTEXTS[site];
   if (!context) return;
-  clearStoredMidoriHermesSession(site);
+  // Selecting a scope resumes its conversation, even after a visit to another app.
   midoriInputDock.dataset.context = site;
   midoriInput.placeholder = context;
   let contextName = site;
@@ -1506,7 +959,12 @@ function setMidoriInputContext(site) {
     midoriInputContextToken.classList.add('is-visible');
     midoriInputContextToken.setAttribute('aria-hidden', 'false');
   }
-  if (midoriInputStatus) midoriInputStatus.textContent = `已选择 ${site} 上下文`;
+  if (clearContextBtn) {
+    clearContextBtn.disabled = false;
+    clearContextBtn.setAttribute('aria-label', `清除 ${contextName} 聊天上下文`);
+  }
+  if (midoriInputStatus) midoriInputStatus.textContent = `正在使用 ${contextName} 聊天上下文`;
+  resizeMidoriInput();
   if (site === 'youtube') {
     ensureMidoriYouTubeIframeApi().catch(() => {
       // The visible play request reports API load failures; context selection stays non-blocking.
@@ -1515,7 +973,7 @@ function setMidoriInputContext(site) {
 }
 
 function clearMidoriInputContext() {
-  if (!midoriInputDock || !midoriInput || !midoriInputDock.dataset.context) return;
+  if (!midoriInputDock || !midoriInput || !midoriInputDock.dataset.context || midoriChatBusy) return;
   midoriInputDock.dataset.context = '';
   midoriInput.placeholder = MIDORI_INPUT_DEFAULT_PLACEHOLDER;
   document.querySelectorAll('.site-icon-context').forEach((button) => {
@@ -1526,7 +984,9 @@ function clearMidoriInputContext() {
     midoriInputContextToken.setAttribute('aria-hidden', 'true');
     midoriInputContextName.textContent = '';
   }
-  if (midoriInputStatus) midoriInputStatus.textContent = '已清除 App Context';
+  if (clearContextBtn) clearContextBtn.disabled = true;
+  if (midoriInputStatus) midoriInputStatus.textContent = '已清除聊天上下文';
+  resizeMidoriInput();
 }
 
 function midoriToolProgressText(toolName, context, phase = 'started') {
@@ -1670,6 +1130,23 @@ function midoriHermesSessionStorageKey(context) {
   return `${MIDORI_HERMES_SESSION_STORAGE_PREFIX}:${scope}`;
 }
 
+window.addEventListener('midori:spotify-status', ({ detail }) => {
+  // A just-paired page may submit its first command before the capability
+  // refresh completes. The server still enforces the current opt-in.
+  if (runtimeCapabilities && typeof detail?.enabled === 'boolean') runtimeCapabilities.spotify_control = detail.enabled;
+});
+window.addEventListener('midori:refresh-agent', () => { void refreshRuntimeCapabilities(eventBridge); });
+
+const tabSessions = new Map();
+function tabSessionId(context, value) {
+  const key = 'midori.pi.session:' + context;
+  if (value) tabSessions.set(key, value);
+  try {
+    if (value) sessionStorage.setItem(key, value);
+    return tabSessions.get(key) || sessionStorage.getItem(key) || '';
+  } catch { return tabSessions.get(key) || ''; }
+}
+
 function readStoredMidoriHermesSession(context) {
   try {
     return localStorage.getItem(midoriHermesSessionStorageKey(context)) || '';
@@ -1712,12 +1189,12 @@ function formatMidoriReplySubmittedPreview(value) {
   return `${units.slice(0, MIDORI_REPLY_INPUT_PREVIEW_MAX_GRAPHEMES).join('').trimEnd()}…`;
 }
 
-function clearMidoriReplyTimers({ typing = true } = {}) {
-  if (typing && midoriReplyTypingTimer) window.clearTimeout(midoriReplyTypingTimer);
+function clearMidoriReplyTimers() {
+  if (midoriReplyTypingTimer) window.clearTimeout(midoriReplyTypingTimer);
   if (midoriReplyThinkingTimer) window.clearTimeout(midoriReplyThinkingTimer);
   if (midoriReplyRetentionTimer) window.clearTimeout(midoriReplyRetentionTimer);
   if (midoriReplyFadeTimer) window.clearTimeout(midoriReplyFadeTimer);
-  if (typing) midoriReplyTypingTimer = 0;
+  midoriReplyTypingTimer = 0;
   midoriReplyThinkingTimer = 0;
   midoriReplyRetentionTimer = 0;
   midoriReplyFadeTimer = 0;
@@ -1772,12 +1249,15 @@ function handleMidoriReplyWheel(event) {
 
 function resetMidoriReplyForTurn() {
   clearMidoriReplyTimers();
+  replyReader?.clearReadout();
+  midoriReplyStreamOpen = false;
   midoriReplyTargetText = '';
   midoriReplyTargetUnits = [];
   midoriReplyRenderedUnits = 0;
   midoriReplyThinkingDots = 0;
   midoriReplySubmittedPreview = '';
   if (midoriReply) {
+    delete midoriReply.dataset.chatText;
     midoriReply.textContent = '';
     midoriReply.scrollTop = 0;
     midoriReply.classList.remove('is-visible', 'is-fading');
@@ -1788,7 +1268,9 @@ function resetMidoriReplyForTurn() {
 function renderMidoriReplyThinking() {
   if (!midoriReply) return;
   const submittedPrefix = midoriReplySubmittedPreview ? `${midoriReplySubmittedPreview} · ` : '';
-  midoriReply.textContent = `${submittedPrefix}${MIDORI_REPLY_THINKING_TEXT}${'.'.repeat(midoriReplyThinkingDots)}`;
+  const label = activeMidoriRequest?.loading ? '正在载入本机模型' : MIDORI_REPLY_THINKING_TEXT;
+  delete midoriReply.dataset.chatText;
+  midoriReply.textContent = `${submittedPrefix}${label}${'.'.repeat(midoriReplyThinkingDots)}`;
   midoriReply.classList.remove('is-fading');
   midoriReply.classList.add('is-visible');
   if (midoriInputDock) midoriInputDock.dataset.reply = 'true';
@@ -1817,30 +1299,21 @@ function startMidoriReplyThinking() {
   );
 }
 
-function stopMidoriReplyThinking({ clear = false } = {}) {
-  if (midoriReplyThinkingTimer) window.clearTimeout(midoriReplyThinkingTimer);
-  midoriReplyThinkingTimer = 0;
-  midoriReplyThinkingDots = 0;
-  midoriReplySubmittedPreview = '';
-  if (clear && midoriReply) midoriReply.textContent = '';
-}
-
 function scheduleMidoriReplyExpiry() {
   if (!midoriReply || !midoriReply.textContent) return;
   if (midoriReplyRetentionTimer) window.clearTimeout(midoriReplyRetentionTimer);
   if (midoriReplyFadeTimer) window.clearTimeout(midoriReplyFadeTimer);
-  midoriReplyRetentionTimer = window.setTimeout(() => {
+  midoriReplyRetentionTimer = window.setTimeout(function expire() {
+    // Keep controls attached while a long reply or a late manual replay is audible.
+    if (replyReader?.reading()) {
+      midoriReplyRetentionTimer = window.setTimeout(expire, 5000);
+      return;
+    }
     midoriReplyRetentionTimer = 0;
     midoriReply.classList.add('is-fading');
-    midoriReplyFadeTimer = window.setTimeout(() => {
-      midoriReplyFadeTimer = 0;
-      midoriReply.textContent = '';
-      midoriReplyTargetText = '';
-      midoriReplyTargetUnits = [];
-      midoriReplyRenderedUnits = 0;
-      midoriReply.classList.remove('is-visible', 'is-fading');
-      if (midoriInputDock) midoriInputDock.dataset.reply = 'false';
-    }, MIDORI_REPLY_FADE_MS);
+    // The transition starts on the next painted frame. The timer only covers
+    // hidden tabs and reduced-motion settings that skip transitionend.
+    midoriReplyFadeTimer = window.setTimeout(resetMidoriReplyForTurn, MIDORI_REPLY_FADE_MS + 180);
   }, MIDORI_REPLY_RETENTION_MS);
 }
 
@@ -1856,43 +1329,66 @@ function typeNextMidoriReplyGrapheme() {
   midoriReplyTypingTimer = 0;
   if (!midoriReply) return;
   if (midoriReplyRenderedUnits >= midoriReplyTargetUnits.length) {
-    scheduleMidoriReplyExpiry();
+    if (!midoriReplyStreamOpen) scheduleMidoriReplyExpiry();
     return;
   }
 
+  const follow = midoriReply.scrollHeight - midoriReply.scrollTop - midoriReply.clientHeight < 4;
   appendMidoriReplyGrapheme(midoriReplyTargetUnits[midoriReplyRenderedUnits]);
   midoriReplyRenderedUnits += 1;
-  midoriReply.scrollTop = midoriReply.scrollHeight;
+  if (follow && !midoriReplySelectionScrollLock) midoriReply.scrollTop = midoriReply.scrollHeight;
   midoriReplyTypingTimer = window.setTimeout(typeNextMidoriReplyGrapheme, MIDORI_REPLY_TYPE_INTERVAL_MS);
 }
 
-function playMidoriReplyText(value) {
+function playMidoriReplyText(value, { chat = false, complete = true, notice = false } = {}) {
   if (!midoriReply) return;
   const text = String(value || '').trim();
   if (!text) return;
+  const append = chat && !notice && midoriReply.dataset.chatText && text.startsWith(midoriReplyTargetText);
+  if (!append) {
+    resetMidoriReplyForTurn();
+    midoriReply.classList.add('is-visible');
+    if (chat) midoriReply.dataset.chatText = 'true';
+    if (midoriInputDock) midoriInputDock.dataset.reply = 'true';
+  }
 
-  stopMidoriReplyThinking({ clear: true });
-
-  if (midoriReplyTypingTimer) window.clearTimeout(midoriReplyTypingTimer);
-  if (midoriReplyRetentionTimer) window.clearTimeout(midoriReplyRetentionTimer);
-  if (midoriReplyFadeTimer) window.clearTimeout(midoriReplyFadeTimer);
-  midoriReplyTypingTimer = 0;
-  midoriReplyRetentionTimer = 0;
-  midoriReplyFadeTimer = 0;
-  midoriReply.textContent = '';
-  midoriReply.scrollTop = 0;
-  midoriReplyRenderedUnits = 0;
-  midoriReply.classList.remove('is-fading');
-  midoriReply.classList.add('is-visible');
-  if (midoriInputDock) midoriInputDock.dataset.reply = 'true';
-
+  midoriReplyStreamOpen = !complete;
+  const tail = text.slice(midoriReplyTargetText.length);
   midoriReplyTargetText = text;
-  midoriReplyTargetUnits = midoriReplyGraphemes(midoriReplyTargetText);
-  typeNextMidoriReplyGrapheme();
+  if (notice || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (midoriReplyTypingTimer) window.clearTimeout(midoriReplyTypingTimer);
+    midoriReplyTypingTimer = 0;
+    midoriReplyTargetUnits = [];
+    midoriReplyRenderedUnits = 0;
+    const follow = midoriReply.scrollHeight - midoriReply.scrollTop - midoriReply.clientHeight < 4;
+    if (append && midoriReply.firstChild?.nodeType === Node.TEXT_NODE) midoriReply.firstChild.appendData(tail);
+    else midoriReply.textContent = text;
+    if (follow && !midoriReplySelectionScrollLock) midoriReply.scrollTop = midoriReply.scrollHeight;
+    if (complete) scheduleMidoriReplyExpiry();
+    return;
+  }
+
+  if (tail) {
+    // A chunk can split one emoji or a base letter and its combining mark.
+    // Re-segment only the boundary, preserving already animated DOM nodes.
+    const last = midoriReplyTargetUnits.pop() || '';
+    const units = midoriReplyGraphemes(last + tail);
+    if (last && units[0] !== last && midoriReplyRenderedUnits > midoriReplyTargetUnits.length) {
+      midoriReply.lastChild.textContent = units[0];
+    }
+    midoriReplyTargetUnits.push(...units);
+  }
+  if (!midoriReplyTypingTimer) typeNextMidoriReplyGrapheme();
 }
 
 async function trySubmitSpotifyQuickControl(text, context, signal, requestId) {
-  if (context !== 'spotify') return { handled: false };
+  if (runtimeCapabilities?.spotify_control !== true) return { handled: false };
+  // A named transport request in ordinary chat is unambiguous. Keep song
+  // searches, playlists, questions and unrelated uses of “播放” with the Agent.
+  if (context && context !== 'spotify') return { handled: false };
+  const command = namedSpotifyCommand(text);
+  if (!command && context !== 'spotify') return { handled: false };
+  text = command || text;
   const response = await awaitMidoriRequest(publicFetch('/api/spotify/quick-control', {
     method: 'POST',
     cache: 'no-store',
@@ -1904,17 +1400,10 @@ async function trySubmitSpotifyQuickControl(text, context, signal, requestId) {
   if (response.status === 422 && payload.error_code === 'spotify_quick_control_not_matched') {
     return { handled: false };
   }
-  if (!response.ok || !payload.ok) {
-    const error = new Error(payload.error || `Spotify 快控 HTTP ${response.status}`);
-    error.spotifyQuickControl = true;
-    throw error;
-  }
-  if (
-    typeof window !== 'undefined'
-    && typeof window.dispatchEvent === 'function'
-    && typeof CustomEvent === 'function'
-  ) {
-    window.dispatchEvent(new CustomEvent('midori:spotify-control'));
+  if (response.ok && payload.ok && payload.handled === false) return { handled: false };
+  if (payload.spotify) window.dispatchEvent(new CustomEvent('midori:spotify-status', { detail: payload.spotify }));
+  if (!response.ok || !payload.ok || !payload.handled || payload.confirmed !== true) {
+    throw new Error(spotifyMessage(payload.spotify?.state));
   }
   return {
     handled: true,
@@ -1989,65 +1478,6 @@ function syncMidoriYouTubePlayerTitle(player) {
     midoriYouTubePlayerTitle.title = resolvedTitle;
   }
   return resolvedTitle || 'YouTube 视频';
-}
-
-function setMidoriMediaPlayerMinimized({
-  dock,
-  toggle,
-  platform,
-  minimized,
-  place,
-  setWidth,
-}) {
-  if (!dock || !toggle) return;
-  if (minimized) {
-    dock.dataset.minimized = 'true';
-    delete dock.dataset.dragging;
-    delete dock.dataset.resizing;
-    const rect = dock.getBoundingClientRect();
-    const rightInset = window.innerWidth <= 520
-      ? 10
-      : Math.min(24, Math.max(14, window.innerWidth * 0.02));
-    const left = Math.max(0, window.innerWidth - rect.width - rightInset);
-    const top = Math.max(0, window.innerHeight - rect.height);
-    place(left, top);
-  } else {
-    delete dock.dataset.minimized;
-  }
-  toggle.setAttribute('aria-pressed', String(minimized));
-  const action = minimized ? '恢复' : '最小化';
-  toggle.setAttribute('aria-label', `${action} ${platform} 播放器`);
-  toggle.title = `${action}播放器`;
-
-  if (!minimized && !dock.hidden) {
-    const rect = dock.getBoundingClientRect();
-    const width = rect.width || Number.parseFloat(dock.style.width) || 420;
-    setWidth(width, { persist: true });
-    const restoredRect = dock.getBoundingClientRect();
-    place(restoredRect.left, restoredRect.top, { persist: true });
-  }
-}
-
-function setMidoriYouTubePlayerMinimized(minimized) {
-  setMidoriMediaPlayerMinimized({
-    dock: midoriYouTubePlayerDock,
-    toggle: midoriYouTubePlayerMinimize,
-    platform: 'YouTube',
-    minimized,
-    place: placeMidoriYouTubePlayer,
-    setWidth: setMidoriYouTubePlayerWidth,
-  });
-}
-
-function setMidoriBilibiliPlayerMinimized(minimized) {
-  setMidoriMediaPlayerMinimized({
-    dock: midoriBilibiliPlayerDock,
-    toggle: midoriBilibiliPlayerMinimize,
-    platform: 'Bilibili',
-    minimized,
-    place: placeMidoriBilibiliPlayer,
-    setWidth: setMidoriBilibiliPlayerWidth,
-  });
 }
 
 async function playResolvedMidoriYouTube(payload, YT, generation = midoriMediaGeneration) {
@@ -2211,374 +1641,46 @@ async function handleMidoriBilibiliPlayEvent(payload) {
   }
 }
 
-function clampMidoriYouTubePlayerPosition(left, top) {
-  if (!midoriYouTubePlayerDock) return { left: 0, top: 0 };
-  const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-  const styledWidth = Number.parseFloat(midoriYouTubePlayerDock.style.width);
-  const width = rect.width || midoriYouTubePlayerDock.offsetWidth || styledWidth || 420;
-  const estimatedHeight = MIDORI_YOUTUBE_PLAYER_HEADING_HEIGHT
-    + 2
-    + Math.max(0, width - 2) / MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO;
-  const height = rect.height || midoriYouTubePlayerDock.offsetHeight || estimatedHeight;
-  return {
-    left: Math.max(0, Math.min(left, Math.max(0, window.innerWidth - width))),
-    top: Math.max(0, Math.min(top, Math.max(0, window.innerHeight - height))),
-  };
+function toggleReplyCancel(busy) {
+  if (!midoriInputEnter) return;
+  midoriInputEnter.type = busy ? 'button' : 'submit';
+  midoriInputEnter.setAttribute('aria-label', busy ? '取消回复' : '发送信息');
+  if (busy) midoriInputEnter.title = '取消回复（Esc）';
+  else midoriInputEnter.removeAttribute('title');
 }
 
-function placeMidoriYouTubePlayer(left, top, { persist = false } = {}) {
-  if (!midoriYouTubePlayerDock) return;
-  const clamped = clampMidoriYouTubePlayerPosition(left, top);
-  midoriYouTubePlayerDock.style.left = `${Math.round(clamped.left)}px`;
-  midoriYouTubePlayerDock.style.top = `${Math.round(clamped.top)}px`;
-  midoriYouTubePlayerDock.style.right = 'auto';
-  midoriYouTubePlayerDock.style.bottom = 'auto';
-  if (persist) {
-    try {
-      localStorage.setItem(MIDORI_YOUTUBE_PLAYER_POSITION_KEY, JSON.stringify(clamped));
-    } catch (_) {}
-  }
+function chatProblem(code, fallback) {
+  return ({
+    busy: '本机 Agent 正在处理其他请求，请稍后再试。',
+    model_offline: '本机模型未就绪，请到连接状态检查 oMLX。',
+    model_mismatch: '模型或端口与 Pi 设置不符，请检查 oMLX。',
+    pi_unavailable: 'Pi 未响应，请在连接状态中重新连接。',
+    agent_auth: '网关密钥未通过验证。请在「连接设置」核对网关和密钥。',
+    codex_auth: '请在当前 Agent 中重新登录 Codex。网关密钥无需更换。',
+    model_auth: '请在当前 Agent 中检查模型账号的登录状态。',
+    model_failure: '模型请求失败，请检查 Agent 中的模型服务。',
+    agent_approval: '请到 Agent 确认操作，奶绿不会代为批准。',
+    connection_changed: '当前 Agent 已更改，请先核对连接状态。',
+    pi_failed: 'Pi 没有返回完整回答，请检查本机模型。',
+    provider_timeout: '等待回复超时，请检查本机服务。',
+    provider_failure: '聊天连接中断，请检查本机适配器。',
+    provider_response: '未收到完整的公开回复。请检查模型服务和网络。',
+    provider_redirect: '本机适配器发生重定向，已停止连接。',
+    duplicate_request: '这条消息已提交，请先核对上一轮结果。',
+  })[code] || fallback;
 }
 
-function setupMidoriYouTubePlayerDrag() {
-  if (!midoriYouTubePlayerDock || !midoriYouTubePlayerDragHandle) return;
-  try {
-    const stored = JSON.parse(localStorage.getItem(MIDORI_YOUTUBE_PLAYER_POSITION_KEY) || 'null');
-    if (Number.isFinite(stored?.left) && Number.isFinite(stored?.top)) {
-      placeMidoriYouTubePlayer(stored.left, stored.top);
-    }
-  } catch (_) {}
-
-  const drag = { active: false, pointerId: null, dx: 0, dy: 0 };
-  midoriYouTubePlayerDragHandle.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('button')) return;
-    const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-    drag.active = true;
-    drag.pointerId = event.pointerId;
-    drag.dx = event.clientX - rect.left;
-    drag.dy = event.clientY - rect.top;
-    midoriYouTubePlayerDock.dataset.dragging = 'true';
-    placeMidoriYouTubePlayer(rect.left, rect.top);
-    event.preventDefault();
-  });
-  document.addEventListener('pointermove', (event) => {
-    if (!drag.active || event.pointerId !== drag.pointerId) return;
-    placeMidoriYouTubePlayer(event.clientX - drag.dx, event.clientY - drag.dy);
-    event.preventDefault();
-  });
-  const finishDrag = (event) => {
-    if (!drag.active || event.pointerId !== drag.pointerId) return;
-    drag.active = false;
-    drag.pointerId = null;
-    delete midoriYouTubePlayerDock.dataset.dragging;
-    const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-    const persist = midoriYouTubePlayerDock.dataset.minimized !== 'true';
-    placeMidoriYouTubePlayer(rect.left, rect.top, { persist });
-  };
-  document.addEventListener('pointerup', finishDrag);
-  document.addEventListener('pointercancel', finishDrag);
-  window.addEventListener('resize', () => {
-    if (midoriYouTubePlayerDock.hidden) return;
-    const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-    const persist = midoriYouTubePlayerDock.dataset.minimized !== 'true';
-    placeMidoriYouTubePlayer(rect.left, rect.top, { persist });
-  });
-}
-
-function getMidoriYouTubePlayerWidthBounds() {
-  const viewportWidth = Math.max(0, Number(window.innerWidth) || 0);
-  const viewportHeight = Math.max(0, Number(window.innerHeight) || 0);
-  const widthByHeight = Math.max(
-    0,
-    (viewportHeight - MIDORI_YOUTUBE_PLAYER_HEADING_HEIGHT - 2)
-      * MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO
-      + 2,
-  );
-  const max = Math.max(1, Math.min(viewportWidth || 420, widthByHeight || 420));
-  return { min: Math.min(MIDORI_YOUTUBE_PLAYER_MIN_WIDTH, max), max };
-}
-
-function setMidoriYouTubePlayerWidth(width, { persist = false } = {}) {
-  if (!midoriYouTubePlayerDock) return 0;
-  const bounds = getMidoriYouTubePlayerWidthBounds();
-  const clamped = Math.max(bounds.min, Math.min(Number(width) || 420, bounds.max));
-  midoriYouTubePlayerDock.style.width = `${Math.round(clamped)}px`;
-  if (persist) {
-    try {
-      localStorage.setItem(MIDORI_YOUTUBE_PLAYER_SIZE_KEY, JSON.stringify({ width: clamped }));
-    } catch (_) {}
-  }
-  return clamped;
-}
-
-function setupMidoriYouTubePlayerResize() {
-  if (!midoriYouTubePlayerDock) return;
-  const handles = [...midoriYouTubePlayerDock.querySelectorAll('[data-youtube-resize]')];
-  if (!handles.length) return;
-
-  try {
-    const stored = JSON.parse(localStorage.getItem(MIDORI_YOUTUBE_PLAYER_SIZE_KEY) || 'null');
-    if (Number.isFinite(stored?.width)) setMidoriYouTubePlayerWidth(stored.width);
-  } catch (_) {}
-
-  const resize = {
-    active: false,
-    pointerId: null,
-    direction: '',
-    startX: 0,
-    startY: 0,
-    startRect: null,
-    previousCursor: '',
-  };
-
-  handles.forEach((handle) => {
-    handle.addEventListener('pointerdown', (event) => {
-      if (midoriYouTubePlayerDock.dataset.minimized === 'true' || event.button !== 0) return;
-      resize.active = true;
-      resize.pointerId = event.pointerId;
-      resize.direction = String(handle.dataset.youtubeResize || '');
-      resize.startX = event.clientX;
-      resize.startY = event.clientY;
-      resize.startRect = midoriYouTubePlayerDock.getBoundingClientRect();
-      resize.previousCursor = document.documentElement.style.cursor;
-      document.documentElement.style.cursor = getComputedStyle(handle).cursor;
-      midoriYouTubePlayerDock.dataset.resizing = 'true';
-      placeMidoriYouTubePlayer(resize.startRect.left, resize.startRect.top);
-      event.preventDefault();
-      event.stopPropagation();
-    });
-  });
-
-  document.addEventListener('pointermove', (event) => {
-    if (!resize.active || event.pointerId !== resize.pointerId || !resize.startRect) return;
-    const dx = event.clientX - resize.startX;
-    const dy = event.clientY - resize.startY;
-    const horizontalDelta = resize.direction.includes('e')
-      ? dx
-      : resize.direction.includes('w')
-        ? -dx
-        : 0;
-    const verticalDelta = resize.direction.includes('s')
-      ? dy * MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO
-      : resize.direction.includes('n')
-        ? -dy * MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO
-        : 0;
-    const widthDelta = horizontalDelta && verticalDelta
-      ? (Math.abs(horizontalDelta) >= Math.abs(verticalDelta) ? horizontalDelta : verticalDelta)
-      : horizontalDelta || verticalDelta;
-
-    setMidoriYouTubePlayerWidth(resize.startRect.width + widthDelta);
-    const resizedRect = midoriYouTubePlayerDock.getBoundingClientRect();
-    const left = resize.direction.includes('w')
-      ? resize.startRect.right - resizedRect.width
-      : resize.startRect.left;
-    const top = resize.direction.includes('n')
-      ? resize.startRect.bottom - resizedRect.height
-      : resize.startRect.top;
-    placeMidoriYouTubePlayer(left, top);
-    event.preventDefault();
-  });
-
-  const finishResize = (event) => {
-    if (!resize.active || event.pointerId !== resize.pointerId) return;
-    resize.active = false;
-    resize.pointerId = null;
-    resize.direction = '';
-    resize.startRect = null;
-    delete midoriYouTubePlayerDock.dataset.resizing;
-    document.documentElement.style.cursor = resize.previousCursor;
-    const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-    setMidoriYouTubePlayerWidth(rect.width, { persist: true });
-    placeMidoriYouTubePlayer(rect.left, rect.top, { persist: true });
-  };
-  document.addEventListener('pointerup', finishResize);
-  document.addEventListener('pointercancel', finishResize);
-  window.addEventListener('resize', () => {
-    if (midoriYouTubePlayerDock.dataset.minimized === 'true') return;
-    const currentWidth = midoriYouTubePlayerDock.getBoundingClientRect().width
-      || Number.parseFloat(midoriYouTubePlayerDock.style.width)
-      || 420;
-    setMidoriYouTubePlayerWidth(currentWidth, { persist: true });
-    if (midoriYouTubePlayerDock.hidden) return;
-    const rect = midoriYouTubePlayerDock.getBoundingClientRect();
-    placeMidoriYouTubePlayer(rect.left, rect.top, { persist: true });
-  });
-}
-
-function clampMidoriBilibiliPlayerPosition(left, top) {
-  if (!midoriBilibiliPlayerDock) return { left: 0, top: 0 };
-  const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-  const styledWidth = Number.parseFloat(midoriBilibiliPlayerDock.style.width);
-  const width = rect.width || midoriBilibiliPlayerDock.offsetWidth || styledWidth || 420;
-  const estimatedHeight = MIDORI_YOUTUBE_PLAYER_HEADING_HEIGHT
-    + 2
-    + Math.max(0, width - 2) / MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO;
-  const height = rect.height || midoriBilibiliPlayerDock.offsetHeight || estimatedHeight;
-  return {
-    left: Math.max(0, Math.min(left, Math.max(0, window.innerWidth - width))),
-    top: Math.max(0, Math.min(top, Math.max(0, window.innerHeight - height))),
-  };
-}
-
-function placeMidoriBilibiliPlayer(left, top, { persist = false } = {}) {
-  if (!midoriBilibiliPlayerDock) return;
-  const clamped = clampMidoriBilibiliPlayerPosition(left, top);
-  midoriBilibiliPlayerDock.style.left = `${Math.round(clamped.left)}px`;
-  midoriBilibiliPlayerDock.style.top = `${Math.round(clamped.top)}px`;
-  midoriBilibiliPlayerDock.style.right = 'auto';
-  midoriBilibiliPlayerDock.style.bottom = 'auto';
-  if (persist) {
-    try {
-      localStorage.setItem(MIDORI_BILIBILI_PLAYER_POSITION_KEY, JSON.stringify(clamped));
-    } catch (_) {}
-  }
-}
-
-function setMidoriBilibiliPlayerWidth(width, { persist = false } = {}) {
-  if (!midoriBilibiliPlayerDock) return 0;
-  const bounds = getMidoriYouTubePlayerWidthBounds();
-  const clamped = Math.max(bounds.min, Math.min(Number(width) || 420, bounds.max));
-  midoriBilibiliPlayerDock.style.width = `${Math.round(clamped)}px`;
-  if (persist) {
-    try {
-      localStorage.setItem(MIDORI_BILIBILI_PLAYER_SIZE_KEY, JSON.stringify({ width: clamped }));
-    } catch (_) {}
-  }
-  return clamped;
-}
-
-function setupMidoriBilibiliPlayerDrag() {
-  if (!midoriBilibiliPlayerDock || !midoriBilibiliPlayerDragHandle) return;
-  try {
-    const stored = JSON.parse(localStorage.getItem(MIDORI_BILIBILI_PLAYER_POSITION_KEY) || 'null');
-    if (Number.isFinite(stored?.left) && Number.isFinite(stored?.top)) {
-      placeMidoriBilibiliPlayer(stored.left, stored.top);
-    }
-  } catch (_) {}
-
-  const drag = { active: false, pointerId: null, dx: 0, dy: 0 };
-  midoriBilibiliPlayerDragHandle.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('button')) return;
-    const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    drag.active = true;
-    drag.pointerId = event.pointerId;
-    drag.dx = event.clientX - rect.left;
-    drag.dy = event.clientY - rect.top;
-    midoriBilibiliPlayerDock.dataset.dragging = 'true';
-    placeMidoriBilibiliPlayer(rect.left, rect.top);
-    event.preventDefault();
-  });
-  document.addEventListener('pointermove', (event) => {
-    if (!drag.active || event.pointerId !== drag.pointerId) return;
-    placeMidoriBilibiliPlayer(event.clientX - drag.dx, event.clientY - drag.dy);
-    event.preventDefault();
-  });
-  const finishDrag = (event) => {
-    if (!drag.active || event.pointerId !== drag.pointerId) return;
-    drag.active = false;
-    drag.pointerId = null;
-    delete midoriBilibiliPlayerDock.dataset.dragging;
-    const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    const persist = midoriBilibiliPlayerDock.dataset.minimized !== 'true';
-    placeMidoriBilibiliPlayer(rect.left, rect.top, { persist });
-  };
-  document.addEventListener('pointerup', finishDrag);
-  document.addEventListener('pointercancel', finishDrag);
-  window.addEventListener('resize', () => {
-    if (midoriBilibiliPlayerDock.hidden) return;
-    const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    const persist = midoriBilibiliPlayerDock.dataset.minimized !== 'true';
-    placeMidoriBilibiliPlayer(rect.left, rect.top, { persist });
-  });
-}
-
-function setupMidoriBilibiliPlayerResize() {
-  if (!midoriBilibiliPlayerDock) return;
-  const handles = [...midoriBilibiliPlayerDock.querySelectorAll('[data-bilibili-resize]')];
-  if (!handles.length) return;
-  try {
-    const stored = JSON.parse(localStorage.getItem(MIDORI_BILIBILI_PLAYER_SIZE_KEY) || 'null');
-    if (Number.isFinite(stored?.width)) setMidoriBilibiliPlayerWidth(stored.width);
-  } catch (_) {}
-
-  const resize = {
-    active: false,
-    pointerId: null,
-    direction: '',
-    startX: 0,
-    startY: 0,
-    startRect: null,
-    previousCursor: '',
-  };
-  handles.forEach((handle) => {
-    handle.addEventListener('pointerdown', (event) => {
-      if (midoriBilibiliPlayerDock.dataset.minimized === 'true' || event.button !== 0) return;
-      resize.active = true;
-      resize.pointerId = event.pointerId;
-      resize.direction = String(handle.dataset.bilibiliResize || '');
-      resize.startX = event.clientX;
-      resize.startY = event.clientY;
-      resize.startRect = midoriBilibiliPlayerDock.getBoundingClientRect();
-      resize.previousCursor = document.documentElement.style.cursor;
-      document.documentElement.style.cursor = getComputedStyle(handle).cursor;
-      midoriBilibiliPlayerDock.dataset.resizing = 'true';
-      placeMidoriBilibiliPlayer(resize.startRect.left, resize.startRect.top);
-      event.preventDefault();
-      event.stopPropagation();
-    });
-  });
-  document.addEventListener('pointermove', (event) => {
-    if (!resize.active || event.pointerId !== resize.pointerId || !resize.startRect) return;
-    const dx = event.clientX - resize.startX;
-    const dy = event.clientY - resize.startY;
-    const horizontalDelta = resize.direction.includes('e')
-      ? dx
-      : resize.direction.includes('w') ? -dx : 0;
-    const verticalDelta = resize.direction.includes('s')
-      ? dy * MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO
-      : resize.direction.includes('n') ? -dy * MIDORI_YOUTUBE_PLAYER_ASPECT_RATIO : 0;
-    const widthDelta = horizontalDelta && verticalDelta
-      ? (Math.abs(horizontalDelta) >= Math.abs(verticalDelta) ? horizontalDelta : verticalDelta)
-      : horizontalDelta || verticalDelta;
-    setMidoriBilibiliPlayerWidth(resize.startRect.width + widthDelta);
-    const resizedRect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    const left = resize.direction.includes('w')
-      ? resize.startRect.right - resizedRect.width
-      : resize.startRect.left;
-    const top = resize.direction.includes('n')
-      ? resize.startRect.bottom - resizedRect.height
-      : resize.startRect.top;
-    placeMidoriBilibiliPlayer(left, top);
-    event.preventDefault();
-  });
-  const finishResize = (event) => {
-    if (!resize.active || event.pointerId !== resize.pointerId) return;
-    resize.active = false;
-    resize.pointerId = null;
-    resize.direction = '';
-    resize.startRect = null;
-    delete midoriBilibiliPlayerDock.dataset.resizing;
-    document.documentElement.style.cursor = resize.previousCursor;
-    const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    setMidoriBilibiliPlayerWidth(rect.width, { persist: true });
-    placeMidoriBilibiliPlayer(rect.left, rect.top, { persist: true });
-  };
-  document.addEventListener('pointerup', finishResize);
-  document.addEventListener('pointercancel', finishResize);
-  window.addEventListener('resize', () => {
-    if (midoriBilibiliPlayerDock.dataset.minimized === 'true') return;
-    const currentWidth = midoriBilibiliPlayerDock.getBoundingClientRect().width
-      || Number.parseFloat(midoriBilibiliPlayerDock.style.width)
-      || 420;
-    setMidoriBilibiliPlayerWidth(currentWidth, { persist: true });
-    if (midoriBilibiliPlayerDock.hidden) return;
-    const rect = midoriBilibiliPlayerDock.getBoundingClientRect();
-    placeMidoriBilibiliPlayer(rect.left, rect.top, { persist: true });
-  });
+// The request can finish before the final glyph. Completion extends the
+// same queue and leaves the animations on the first chunk intact.
+function renderChatText(request, text, { complete = false, notice = false } = {}) {
+  if (!midoriReply || activeMidoriRequest !== request) return;
+  if (!request.rendered) request.firstMs = Math.round(performance.now() - request.started);
+  playMidoriReplyText(text, { chat: true, complete: complete || notice, notice });
+  request.rendered = text;
 }
 
 function cancelMidoriRequest(request) {
-  if (!request || request.completed || request.cancelSent) return;
+  if (!request || request.completed || request.cancelSent || request.checkingSpotify) return;
   request.cancelSent = true;
   try {
     // Do not reuse the aborted submit signal or retry an uncertain write.
@@ -2598,12 +1700,19 @@ function abandonActiveMidoriRequest() {
 
 async function submitMidoriInput() {
   if (!midoriInputDock || !midoriInput || midoriChatBusy) return;
-  const draft = midoriInput.value.trim();
+  const originalDraft = midoriInput.value;
+  const draft = originalDraft.trim();
   if (!draft) {
     midoriInput.focus({ preventScroll: true });
     return;
   }
   const submittedContext = midoriInputDock.dataset.context || '';
+  // Keep the exact text in this turn only. Recovery never sends a second request.
+  const restoreDraft = () => {
+    midoriInput.value = originalDraft;
+    updateMidoriInputFilled();
+    resizeMidoriInput();
+  };
 
   midoriChatBusy = true;
   midoriInputDock.dataset.busy = 'true';
@@ -2612,7 +1721,8 @@ async function submitMidoriInput() {
   updateMidoriInputFilled();
   resizeMidoriInput();
   midoriInput.readOnly = true;
-  if (midoriInputEnter) midoriInputEnter.disabled = true;
+  toggleReplyCancel(true);
+  if (clearContextBtn) clearContextBtn.disabled = true;
   if (midoriInputStatus) {
     midoriInputStatus.textContent = submittedContext === 'spotify'
       ? 'Spotify · 正在检查快捷控制'
@@ -2624,13 +1734,16 @@ async function submitMidoriInput() {
   }
 
   let finalText = '';
-  let streamedText = '';
   let sawAssistantCompleted = false;
   let streamStarted = false;
   let voiceWarning = '';
   const chatAbortController = new AbortController();
   const request = {
     id: globalThis.crypto?.randomUUID?.() || `web_${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}`,
+    pi: runtimeCapabilities?.chat?.mode === 'pi', started: performance.now(),
+    legacyHermes: runtimeCapabilities?.chat?.mode === 'hermes' && !runtimeCapabilities?.chat?.model_errors,
+    binding: runtimeCapabilities?.chat?.binding || '',
+    partial: '', frame: 0, sessionId: '', narration: replyReader?.capture(),
     controller: chatAbortController, completed: false, cancelSent: false, timedOut: false,
   };
   activeMidoriRequest = request;
@@ -2638,9 +1751,13 @@ async function submitMidoriInput() {
     () => { request.timedOut = true; cancelMidoriRequest(request); chatAbortController.abort(); }, MIDORI_CHAT_REQUEST_TIMEOUT_MS,
   );
   try {
+    request.checkingSpotify = runtimeCapabilities?.spotify_control === true
+      && (submittedContext === 'spotify' || (!submittedContext && !!namedSpotifyCommand(draft)));
     const quickResult = await trySubmitSpotifyQuickControl(draft, submittedContext, chatAbortController.signal, request.id);
+    request.checkingSpotify = false;
     if (quickResult.handled) {
       request.completed = true;
+      renderChatText(request, quickResult.message, { notice: true });
       if (midoriInputStatus) midoriInputStatus.textContent = quickResult.message;
       return;
     }
@@ -2648,7 +1765,8 @@ async function submitMidoriInput() {
     midoriReplySubmittedPreview = formatMidoriReplySubmittedPreview(draft);
     startMidoriReplyThinking();
     if (midoriInputStatus) midoriInputStatus.textContent = '消息已发送，等待阿绿回复';
-    if (!liveAudioUnlocked) unlockLiveAudio({ playQueued: false }).catch(() => {});
+    if (!liveAudioUnlocked && !speechQueue.length) unlockLiveAudio({ playQueued: false }).catch(() => {});
+    const sessionScope = request.binding ? request.binding + ':' + submittedContext : submittedContext;
     const response = await awaitMidoriRequest(publicFetch('/api/chat/stream', {
       method: 'POST',
       cache: 'no-store',
@@ -2657,32 +1775,71 @@ async function submitMidoriInput() {
       body: JSON.stringify({
         text: draft,
         request_id: request.id,
-        session_id: readStoredMidoriHermesSession(submittedContext),
+        ...(request.binding && { binding: request.binding }),
+        voice: request.narration?.voice,
+        session_id: request.pi || request.binding ? tabSessionId(sessionScope) : readStoredMidoriHermesSession(submittedContext),
         context: submittedContext,
       }),
     }), chatAbortController.signal);
     if (!response.ok || !response.body) {
       const errorPayload = await awaitMidoriRequest(response.json().catch(() => null), chatAbortController.signal);
-      throw new Error(errorPayload?.error || `聊天服务 HTTP ${response.status}`);
+      if (response.status === 503 && errorPayload?.code === 'chat_not_configured') {
+        request.completed = true;
+        restoreDraft();
+        renderChatText(request, '尚未连接聊天。请打开「连接设置」，点击「连接 Agent」。', { notice: true });
+        if (midoriInputStatus) midoriInputStatus.textContent = '聊天未连接，已保留输入';
+        return;
+      }
+      request.completed = true;
+      if (errorPayload?.code === 'connection_changed') void refreshRuntimeCapabilities(eventBridge);
+      throw new Error(chatProblem(errorPayload?.code, `聊天服务 HTTP ${response.status}`));
     }
 
     streamStarted = true;
     await consumeMidoriChatStream(response, (eventName, payload) => {
       if (chatAbortController.signal.aborted) return;
+      if (payload.request_id && payload.request_id !== request.id) throw new Error('本轮回复编号不匹配。');
       if (eventName === 'session.ready') {
-        const sessionId = String(payload.session_id || '');
-        storeMidoriHermesSession(submittedContext, sessionId);
-      } else if (eventName === 'assistant.delta') {
-        streamedText += String(payload.delta || '');
+        if (payload.mode) request.pi = payload.mode === 'pi';
+        request.sessionId = String(payload.session_id || '');
+      } else if (eventName === 'agent.status' && !request.rendered) {
+        request.loading = payload.state === 'loading';
+        renderMidoriReplyThinking();
+        window.dispatchEvent(new Event('midori:chat-state'));
+      } else if (eventName === 'assistant.delta' && !sawAssistantCompleted) {
+        if (typeof payload.content !== 'string' || request.partial.length + payload.content.length > 40000) {
+          throw new Error('回复片段格式有误。');
+        }
+        const first = !request.partial;
+        request.partial += payload.content;
+        // A still-running older runtime may forward a single Hermes error fallback.
+        if (first && request.legacyHermes) return;
+        if (!request.rendered && request.partial.trim()) {
+          renderChatText(request, request.partial);
+        } else if (request.rendered && !request.frame) {
+          request.frame = requestAnimationFrame(() => {
+            request.frame = 0;
+            if (!request.controller.signal.aborted) renderChatText(request, request.partial);
+          });
+        }
       } else if (eventName === 'assistant.completed') {
         if (!sawAssistantCompleted) {
           if (typeof payload.content !== 'string' || !payload.content.trim()) {
             throw new Error('回复完成事件缺少有效正文；本轮结果不完整。');
           }
           finalText = payload.content.trim();
+          sawAssistantCompleted = true;
+          if (request.frame) cancelAnimationFrame(request.frame);
+          request.frame = 0;
+          if (request.pi || request.binding) tabSessionId(sessionScope, request.sessionId);
+          else storeMidoriHermesSession(submittedContext, request.sessionId);
+          renderChatText(request, finalText, { complete: true });
+          chatHistory.add(draft, finalText);
+          request.narration?.complete?.(finalText, request.id);
+          window.dispatchEvent(new CustomEvent('midori:chat-state', { detail: {
+            firstMs: request.firstMs, streamed: !!request.partial, pi: request.pi, binding: request.binding,
+          } }));
         }
-        sawAssistantCompleted = true;
-        request.completed = true;
       } else if (eventName === 'youtube.play') {
         handleMidoriYouTubePlayEvent(payload);
       } else if (eventName === 'bilibili.play') {
@@ -2702,61 +1859,121 @@ async function submitMidoriInput() {
           midoriInputStatus.textContent = midoriToolProgressText(payload.tool_name, submittedContext, 'failed');
         }
       } else if (eventName === 'voice.queued') {
-        if (sawAssistantCompleted && midoriInputStatus) midoriInputStatus.textContent = '阿绿回复完成，语音分段生成中';
+        if (sawAssistantCompleted && midoriInputStatus) midoriInputStatus.textContent = '阿绿回复完成，语音已排队';
       } else if (eventName === 'voice.error') {
+        if (payload.code === 'stopped') return;
         voiceWarning = payload.message || '语音生成或交付失败';
         showMidoriVoiceWarning(payload);
+      } else if (eventName === 'request.cancelled') {
+        request.cancelSent = true;
+        throw new Error('本轮请求已取消。');
       } else if (eventName === 'error') {
-        throw new Error(payload.message || 'Midori Agent 流式响应失败');
+        request.completed = true;
+        request.problem = payload.code;
+        if (request.legacyHermes && payload.code === 'provider_response' &&
+            /\b(?:401|token_revoked|AuthenticationError)\b/i.test(request.partial)) {
+          request.problem = /\bcodex\b/i.test(request.partial) ? 'codex_auth' : 'model_auth';
+        }
+        throw new Error(chatProblem(request.problem, '本机 Agent 未能完成回复。'));
       }
     }, chatAbortController.signal);
 
     if (!sawAssistantCompleted) throw new Error('回复流已中断，未收到完成确认；本轮结果不完整。');
-    if (!finalText) throw new Error('阿绿这次没有返回可显示的回复');
-    playMidoriReplyText(finalText);
+    request.completed = true;
     if (midoriInputStatus) midoriInputStatus.textContent = voiceWarning ? `阿绿回复完成，语音异常：${voiceWarning}` : '阿绿回复完成';
   } catch (err) {
     cancelMidoriRequest(request);
     const chatTimedOut = request.timedOut;
-    const chatAbandoned = chatAbortController.signal.aborted && !chatTimedOut;
-    if (chatAbortController.signal.aborted || (streamStarted && !sawAssistantCompleted)) clearStoredMidoriHermesSession(submittedContext);
-    const errorLabel = err.spotifyQuickControl
+    const chatAbandoned = (chatAbortController.signal.aborted || err.message === '本轮请求已取消。') && !chatTimedOut;
+    if (!request.checkingSpotify && !request.pi && !request.binding && !sawAssistantCompleted && (chatAbortController.signal.aborted || streamStarted)) clearStoredMidoriHermesSession(submittedContext);
+    const modelAuth = ['codex_auth', 'model_auth'].includes(request.problem);
+    const errorLabel = modelAuth ? '模型授权失败' : request.checkingSpotify
       ? 'Spotify 控制失败'
       : chatTimedOut
         ? '连接超时'
         : '连接失败';
     const errorMessage = chatTimedOut
-      ? '本轮请求超过 120 秒，已解锁输入框；操作结果不明，未自动重试。下次发送会使用新会话，避免续接旧请求。'
-      : chatAbandoned ? '本轮请求已取消，操作结果不明，未自动重试。' : friendlyError(err.message);
+      ? '等待超过 120 秒，请检查连接状态。'
+      : chatAbandoned ? '本轮请求已取消。' : friendlyError(err.message);
     if (sawAssistantCompleted && finalText) {
-      // Keep the confirmed answer even if a trailing voice/media event fails.
-      playMidoriReplyText(finalText);
+      // The answer is already visible. Do not restart its animation.
       if (midoriInputStatus) midoriInputStatus.textContent = `阿绿回复已完成，后续连接异常：${errorMessage}`;
       return;
     }
-    playMidoriReplyText(`${errorLabel}：${errorMessage}`);
-    if (midoriInputStatus) {
-      midoriInputStatus.textContent = chatTimedOut
-        ? '发送超时，输入框已恢复'
-        : err.spotifyQuickControl
-        ? 'Spotify · 操作失败，输入未自动恢复'
-        : '发送失败，输入未自动恢复';
-    }
+    restoreDraft();
+    const recovery = chatAbandoned ? '已取消回复，草稿已恢复。'
+      : `${errorLabel} · ${errorMessage}\n草稿已恢复，未自动重发。${request.checkingSpotify || request.pi || modelAuth ? '' : '请先核对操作结果。'}`;
+    renderChatText(request, recovery, { notice: true });
+    if (midoriInputStatus) midoriInputStatus.textContent = recovery;
+    window.dispatchEvent(new CustomEvent('midori:chat-state', {
+      detail: { problem: request.problem, binding: request.binding },
+    }));
   } finally {
+    if (request.frame) cancelAnimationFrame(request.frame);
     if (chatTimeout) globalThis.clearTimeout(chatTimeout);
     if (activeMidoriRequest === request) activeMidoriRequest = null;
     midoriChatBusy = false;
     midoriInputDock.dataset.busy = 'false';
     midoriInput.readOnly = false;
-    if (midoriInputEnter) midoriInputEnter.disabled = false;
+    toggleReplyCancel(false);
+    if (clearContextBtn) clearContextBtn.disabled = !midoriInputDock.dataset.context;
     midoriInput.focus({ preventScroll: true });
   }
+}
+
+// Use the portrait's layout box so head motion never moves the text.
+function layoutMidoriReply() {
+  if (!midoriReplyFloat) return;
+  const shell = avatar.parentElement;
+  const center = isControlPanelCollapsed
+    ? document.documentElement.clientWidth / 2
+    : shell.offsetLeft + shell.offsetWidth / 2;
+  // Keep the same reading column when the theme changes.
+  const edge = avatar.offsetWidth * .33;
+  const compact = center - edge < 212;
+  const inset = Math.ceil(edge) + (compact ? 6 : 18);
+  const room = Math.floor(center - inset - (compact ? 10 : 18));
+  const shellBox = shell.getBoundingClientRect();
+  const topRoom = shellBox.top - (isControlPanelCollapsed ? 68 : 16);
+  const above = topRoom >= 56 && (isControlPanelCollapsed ? compact : room < 80);
+  // Anchor the first line beside the hat brim. Only scroll after filling the
+  // space alongside the portrait, keeping the first and last lines whole.
+  const height = avatar.offsetHeight;
+  const lift = Math.round(height * .725);
+  const viewportRoom = document.documentElement.clientHeight - shellBox.bottom + lift - 12;
+  const available = above ? topRoom : Math.min(height * .59, viewportRoom);
+  const line = parseFloat(getComputedStyle(midoriReply).lineHeight);
+  const limit = Math.max(1, Math.floor(available / line)) * line;
+  const follow = midoriReply.classList.contains('is-visible') &&
+    midoriReply.scrollHeight - midoriReply.scrollTop - midoriReply.clientHeight < 4;
+  midoriReplyFloat.dataset.placement = above ? 'above' : compact ? 'compact' : 'side';
+  const style = midoriReplyFloat.style;
+  style.setProperty('--reply-lift', (above ? shell.offsetHeight + limit : lift) + 'px');
+  style.setProperty('--reply-limit', limit + 'px');
+  style.setProperty('--portrait-inset', Math.min(inset, center - 92) + 'px');
+  style.setProperty('--side-room', Math.max(82, room) + 'px');
+  if (follow && !midoriReplySelectionScrollLock) midoriReply.scrollTop = midoriReply.scrollHeight;
 }
 
 function setupMidoriInputDock() {
   if (!midoriInputDock || !midoriInput) return;
   window.addEventListener('pagehide', abandonActiveMidoriRequest);
+  midoriInputEnter?.addEventListener('click', event => {
+    if (event.detail > 1 || midoriChatBusy) event.preventDefault();
+    if (midoriChatBusy && event.detail <= 1) abandonActiveMidoriRequest();
+  });
   discardLegacyMidoriHermesSession();
+  clearContextBtn?.addEventListener('click', event => {
+    event.preventDefault();
+    midoriInput.focus({ preventScroll: true });
+    clearMidoriInputContext();
+  });
+  midoriReplyFloat?.addEventListener('transitionend', event => {
+    if (event.target === midoriReplyFloat && event.propertyName === 'opacity' &&
+        midoriReply.classList.contains('is-fading')) resetMidoriReplyForTurn();
+  });
+  const replyLayout = new ResizeObserver(layoutMidoriReply);
+  for (const node of [stage, avatar.parentElement, avatar]) replyLayout.observe(node);
   midoriReply?.addEventListener('wheel', handleMidoriReplyWheel, { passive: false });
   midoriReply?.addEventListener('pointerdown', startMidoriReplySelectionScrollLock);
   document.addEventListener('pointerup', stopMidoriReplySelectionScrollLock);
@@ -2769,6 +1986,11 @@ function setupMidoriInputDock() {
   });
   midoriInput.addEventListener('keydown', (event) => {
     if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === 'Escape' && midoriChatBusy) {
+      event.preventDefault();
+      abandonActiveMidoriRequest();
+      return;
+    }
     const shouldRemoveContext =
       event.key === 'Backspace' &&
       Boolean(midoriInputDock.dataset.context) &&
@@ -2781,7 +2003,7 @@ function setupMidoriInputDock() {
     }
     if (event.key !== 'Enter' || event.shiftKey) return;
     event.preventDefault();
-    submitMidoriInput();
+    if (!event.repeat) submitMidoriInput();
   });
   midoriInputDock.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -2817,16 +2039,26 @@ function setupFloatingSiteIcons() {
       pausedRotate: null,
       ignoreHoverPauseUntilLeave: false,
     };
-    setupSiteIconUnreadBadge(link);
     setSiteIconRandomVelocity(state, index);
     resolveSiteIconPosition(state);
     applySiteIconPosition(state);
     bindSiteIconDragHandlers(state);
     return state;
   });
-  refreshSiteIconForbiddenRect(true);
-  setupGmailUnreadPolling();
-  if (!siteIconRaf) siteIconRaf = requestAnimationFrame(tickSiteIcons);
+  // Layout changes are rare. Between them motion uses dock-local coordinates.
+  const resize = new ResizeObserver(invalidateSiteIcons);
+  resize.observe(document.getElementById('spotifyLyricsMenuToggle'));
+  for (const node of [siteIconDock, avatarToolbar, ...siteIconLinks]) resize.observe(node);
+  const shell = avatar.closest('.avatar-shell');
+  shell.addEventListener('transitionend', e => {
+    if (e.target === shell && e.propertyName === 'transform') invalidateSiteIcons();
+  });
+  shell.addEventListener('transitionrun', e => {
+    if (e.target === shell && e.propertyName === 'transform') scheduleNightMoonLayerLayoutSync();
+  });
+  window.addEventListener('resize', invalidateSiteIcons);
+  document.addEventListener('visibilitychange', invalidateSiteIcons);
+  invalidateSiteIcons();
 }
 
 function setSiteIconRandomVelocity(state, seed = 0) {
@@ -2916,8 +2148,7 @@ function projectSiteIconToAppearanceBounds(state, point, dockRect) {
   };
 }
 
-function siteIconRectAt(state, x = state.x, y = state.y) {
-  const half = siteIconHalfSize(state);
+function siteIconRectAt(state, x = state.x, y = state.y, half = siteIconHalfSize(state)) {
   return {
     left: x - half.x,
     right: x + half.x,
@@ -2939,9 +2170,8 @@ function inflateRect(rect, margin) {
   };
 }
 
-function avatarToolbarGuardRect() {
-  if (!siteIconDock || !avatarToolbar) return null;
-  const dockRect = siteIconDock.getBoundingClientRect();
+function avatarToolbarGuardRect(dockRect) {
+  if (!dockRect || !avatarToolbar) return null;
   const toolbarRect = avatarToolbar.getBoundingClientRect();
   if (toolbarRect.width <= 0 || toolbarRect.height <= 0) return null;
 
@@ -2953,18 +2183,26 @@ function avatarToolbarGuardRect() {
   }, SITE_ICON_TOOLBAR_GUARD_MARGIN);
 }
 
-function siteIconBlockingRects({ avoidTexture = true, avoidToolbar = true } = {}) {
+function siteIconBlockingRects({ avoidTexture = true, avoidToolbar = true, dockRect = siteIconDock?.getBoundingClientRect() } = {}) {
   const rects = [];
   if (avoidTexture && siteIconForbiddenRect) {
     rects.push(inflateRect(siteIconForbiddenRect, SITE_ICON_BOUNDARY_GAP_PX));
   }
-  const toolbarRect = avoidToolbar ? avatarToolbarGuardRect() : null;
+  const toolbarRect = avoidToolbar ? avatarToolbarGuardRect(dockRect) : null;
   if (toolbarRect) rects.push(toolbarRect);
   // The accepted floating timer can otherwise cover a family's side control.
   // Extend existing blockers without changing the accepted timer geometry.
+  const menu = document.getElementById('spotifyLyricsMenu');
+  if (avoidToolbar && menu.dataset.active === 'true') {
+    const rect = document.getElementById('spotifyLyricsMenuToggle').getBoundingClientRect();
+    rects.push(inflateRect({
+      left: rect.left - dockRect.left, right: rect.right - dockRect.left,
+      top: rect.top - dockRect.top, bottom: rect.bottom - dockRect.top,
+    }, SITE_ICON_TOOLBAR_GUARD_MARGIN));
+  }
   const timer = avoidToolbar ? document.getElementById('midoriPomodoro')?.shadowRoot?.getElementById('clock') : null;
   if (timer && siteIconDock) {
-    const box = timer.getBoundingClientRect(), dock = siteIconDock.getBoundingClientRect();
+    const box = timer.getBoundingClientRect(), dock = dockRect;
     if (box.width && box.height) rects.push(inflateRect({
       left: box.left - dock.left, right: box.right - dock.left,
       top: box.top - dock.top, bottom: box.bottom - dock.top,
@@ -2978,7 +2216,7 @@ function rectOverlapsAny(rect, candidates) {
 }
 
 function resolveSiteIconAgainstRect(state, forbidden, bounds) {
-  const rect = siteIconRectAt(state);
+  const rect = siteIconRectAt(state, state.x, state.y, bounds.half);
   if (!rectsOverlap(rect, forbidden)) return '';
 
   const pushes = [
@@ -2995,7 +2233,7 @@ function resolveSiteIconAgainstRect(state, forbidden, bounds) {
   state.y = clamp(state.y, bounds.minY, bounds.maxY);
   let bouncedAxis = push.axis;
 
-  if (rectsOverlap(siteIconRectAt(state), forbidden)) {
+  if (rectsOverlap(siteIconRectAt(state, state.x, state.y, bounds.half), forbidden)) {
     const { half, dockWidth, dockHeight, minX, maxX, minY, maxY } = bounds;
     const spaces = [
       { side: 'left', size: forbidden.left, x: Math.max(minX, forbidden.left - half.x), y: state.y, axis: 'x' },
@@ -3012,10 +2250,18 @@ function resolveSiteIconAgainstRect(state, forbidden, bounds) {
   return bouncedAxis;
 }
 
-function resolveSiteIconPosition(state, { avoidTexture = true, reflect = true, avoidToolbar = true } = {}) {
-  if (!siteIconDock) return;
+// Positions change during collision resolution. Sizes and blockers stay
+// fixed until the next DOM write, so measure them once per animation frame.
+function measureSiteIconLayout() {
   const dockRect = siteIconDock.getBoundingClientRect();
-  const half = siteIconHalfSize(state);
+  const sizes = new Map(siteIconStates.map(state => [state, siteIconHalfSize(state)]));
+  return { dockRect, sizes, blockers: siteIconBlockingRects({ dockRect }) };
+}
+
+function resolveSiteIconPosition(state, { avoidTexture = true, reflect = true, avoidToolbar = true, layout } = {}) {
+  if (!siteIconDock) return;
+  const dockRect = layout?.dockRect ?? siteIconDock.getBoundingClientRect();
+  const half = layout?.sizes.get(state) ?? siteIconHalfSize(state);
   let bouncedAxis = '';
 
   const minX = half.x + SITE_ICON_BOUNDARY_GAP_PX;
@@ -3033,7 +2279,7 @@ function resolveSiteIconPosition(state, { avoidTexture = true, reflect = true, a
   }
 
   const bounds = { half, minX, maxX, minY, maxY, dockWidth: dockRect.width, dockHeight: dockRect.height };
-  const blockingRects = siteIconBlockingRects({ avoidTexture, avoidToolbar });
+  const blockingRects = layout?.blockers ?? siteIconBlockingRects({ avoidTexture, avoidToolbar, dockRect });
   for (let pass = 0; pass < 2; pass += 1) {
     for (const forbidden of blockingRects) {
       const axis = resolveSiteIconAgainstRect(state, forbidden, bounds);
@@ -3142,7 +2388,7 @@ function respawnSiteIcon(state) {
   }, SITE_ICON_RESPAWN_FADE_MS);
 }
 
-function resolveSiteIconPairCollisions() {
+function resolveSiteIconPairCollisions(layout) {
   for (let pass = 0; pass < 3; pass += 1) {
     let changed = false;
 
@@ -3151,8 +2397,8 @@ function resolveSiteIconPairCollisions() {
         const a = siteIconStates[i];
         const b = siteIconStates[j];
         if (a.respawning || b.respawning) continue;
-        const rectA = siteIconRectAt(a);
-        const rectB = siteIconRectAt(b);
+        const rectA = siteIconRectAt(a, a.x, a.y, layout.sizes.get(a));
+        const rectB = siteIconRectAt(b, b.x, b.y, layout.sizes.get(b));
         if (!rectsOverlap(rectA, rectB)) continue;
 
         const protectedA = a.dragging || a.hoverPaused;
@@ -3204,8 +2450,8 @@ function resolveSiteIconPairCollisions() {
           if (!protectedB && bTowardA < -0.01) reflectSiteIconVelocityOnNormal(b, nx, ny, 1);
         }
 
-        if (!protectedA) resolveSiteIconPosition(a, { avoidTexture: true, reflect: false });
-        if (!protectedB) resolveSiteIconPosition(b, { avoidTexture: true, reflect: false });
+        if (!protectedA) resolveSiteIconPosition(a, { layout, reflect: false });
+        if (!protectedB) resolveSiteIconPosition(b, { layout, reflect: false });
         changed = true;
       }
     }
@@ -3223,18 +2469,10 @@ function applySiteIconPosition(state) {
   state.link.style.setProperty('--icon-rotate', `${wobble.toFixed(2)}deg`);
 }
 
-function currentSiteIconAvatarFrame() {
-  if (swayMode !== 'off') return avatarSwayFrame;
-  if (avatar.classList.contains('special-visual-active') && avatarSpecialFrame?.classList.contains('is-active')) {
-    return avatarSpecialFrame;
-  }
-  return avatarFrames[activeFrameIndex] || document.querySelector('.avatar-frame.is-active');
-}
-
 async function loadSiteIconAvatarBounds(frame) {
-  await frame.decode?.();
-  const src = frame.dataset?.boundsSrc || frame.currentSrc || frame.src;
-  const cached = siteIconAvatarBoundsCache.get(src);
+  const src = frame.dataset.boundsSrc;
+  if (!src) return null;
+  const cached = siteIconAvatarBoundsCache.get(frame);
   if (cached) return cached;
 
   const img = new Image();
@@ -3261,12 +2499,11 @@ async function loadSiteIconAvatarBounds(frame) {
 
   const bbox = maxX >= minX ? { minX, maxX } : null;
   const bounds = {
-    src: img.currentSrc || img.src,
     width: canvas.width,
     height: canvas.height,
     bbox,
   };
-  siteIconAvatarBoundsCache.set(src, bounds);
+  siteIconAvatarBoundsCache.set(frame, bounds);
   return bounds;
 }
 
@@ -3275,16 +2512,15 @@ function siteIconAvatarBoundsTransform(bounds, frame) {
   const avatarRect = avatar.getBoundingClientRect();
   const fitScale = Math.min(avatarRect.width / bounds.width, avatarRect.height / bounds.height);
   const contentWidth = bounds.width * fitScale;
-  const style = getComputedStyle(frame);
-  const frameScale = Number.parseFloat(style.getPropertyValue('--frame-scale')) || 1;
-  const xPct = Number.parseFloat(style.getPropertyValue('--frame-x')) || 0;
+  // Read resolved pixels and scale, including the portrait's CSS calculations.
+  const transform = new DOMMatrix(getComputedStyle(frame).transform);
   return {
     dockRect,
     avatarRect,
     fitScale,
     contentLeft: avatarRect.left + (avatarRect.width - contentWidth) / 2,
-    frameScale,
-    tx: avatarRect.width * (xPct / 100),
+    frameScale: transform.a,
+    tx: transform.e,
     cx: avatarRect.left + avatarRect.width / 2,
   };
 }
@@ -3308,7 +2544,7 @@ function fallbackAvatarTextureGuardRect() {
 
 async function measureAvatarTextureGuardRect() {
   if (!siteIconDock || !avatar) return null;
-  const frame = currentSiteIconAvatarFrame();
+  const frame = avatarSwayFrame;
   if (!frame) return fallbackAvatarTextureGuardRect();
 
   const fallback = fallbackAvatarTextureGuardRect();
@@ -3330,52 +2566,53 @@ async function measureAvatarTextureGuardRect() {
   }
 }
 
-function refreshSiteIconForbiddenRect(force = false) {
-  const now = performance.now();
-  if (!force && now - siteIconLastForbiddenRefresh < 1200) return;
-  if (siteIconForbiddenRefreshPromise) return;
+function iconsPaused() {
+  return document.hidden || areSiteIconsCollapsed;
+}
 
-  siteIconLastForbiddenRefresh = now;
+function invalidateSiteIcons() {
+  iconLayout = null;
+  if (iconsPaused()) return;
+  if (!siteIconRaf) siteIconRaf = requestAnimationFrame(tickSiteIcons);
+  if (siteIconForbiddenRefreshPromise) {
+    iconRefreshQueued = true;
+    return;
+  }
   siteIconForbiddenRefreshPromise = measureAvatarTextureGuardRect()
-    .then((rect) => {
-      siteIconForbiddenRect = rect;
-      siteIconStates.forEach((state) => {
-        // Pointer drag and respawn own the icon position exclusively. An async
-        // avatar-boundary refresh can finish during either state; moving the
-        // icon here would make it jump while held or before its fade-out ends.
-        if (state.dragging || state.respawning || state.link.dataset.familyOpen === 'true') return;
-        resolveSiteIconPosition(state, { avoidTexture: !state.dragging });
-        applySiteIconPosition(state);
-      });
-    })
+    .then(rect => { siteIconForbiddenRect = rect; iconLayout = null; })
     .finally(() => {
       siteIconForbiddenRefreshPromise = null;
+      if (iconRefreshQueued) {
+        iconRefreshQueued = false;
+        invalidateSiteIcons();
+      }
     });
 }
 
 function tickSiteIcons(ts) {
   siteIconRaf = 0;
-  if (areSiteIconsCollapsed) {
+  if (iconsPaused()) {
     siteIconLastTs = 0;
     return;
   }
   siteIconRaf = requestAnimationFrame(tickSiteIcons);
+  if (siteIconLastTs && ts - siteIconLastTs < 32 && iconLayout) return;
   if (!siteIconLastTs) siteIconLastTs = ts;
   const dt = Math.min(0.05, Math.max(0, (ts - siteIconLastTs) / 1000));
   siteIconLastTs = ts;
-  refreshSiteIconForbiddenRect(false);
+  const layout = iconLayout ??= measureSiteIconLayout();
 
   siteIconStates.forEach((state) => {
     if (!state.dragging && !state.respawning && !state.hoverPaused) {
       // Keep the current drift vector until a boundary or icon collision reflects it.
       state.x += state.vx * dt;
       state.y += state.vy * dt;
-      resolveSiteIconPosition(state);
+      resolveSiteIconPosition(state, { layout });
     } else if (state.hoverPaused && !state.dragging && !state.respawning && state.link.dataset.familyOpen !== 'true') {
-      resolveSiteIconPosition(state, { reflect: false });
+      resolveSiteIconPosition(state, { layout, reflect: false });
     }
   });
-  resolveSiteIconPairCollisions();
+  resolveSiteIconPairCollisions(layout);
   siteIconStates.forEach(applySiteIconPosition);
 }
 
@@ -3416,8 +2653,8 @@ function setSiteIconsCollapsed(collapsed) {
   if (nextState) {
     if (siteIconRaf) cancelAnimationFrame(siteIconRaf);
     siteIconRaf = 0;
-  } else if (!siteIconRaf) {
-    siteIconRaf = requestAnimationFrame(tickSiteIcons);
+  } else {
+    invalidateSiteIcons();
   }
 
   window.clearTimeout(siteIconTransitionTimer);
@@ -3427,80 +2664,18 @@ function setSiteIconsCollapsed(collapsed) {
   }, 680);
 }
 
-async function launchLocalBlender(state) {
-  if (state.launchPending || (state.link.dataset.familyCurrent || state.link.dataset.site) !== 'blender') return;
-  const target = state.link.querySelector('.site-icon-target');
-  const label = state.link.querySelector('.site-icon-label');
-  const status = document.querySelector('#blenderLaunchStatus');
-  if (!target || !label) return;
-  window.clearTimeout(state.launchLabelTimer);
-  state.launchPending = true;
-  state.link.dataset.launchState = 'pending';
-  target.disabled = true;
-  label.disabled = true;
-  target.setAttribute('aria-busy', 'true');
-  target.setAttribute('aria-disabled', 'true');
-  label.textContent = '启动中…';
-  if (status) status.textContent = '正在启动本地 Blender';
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 20_000);
-  try {
-    const response = await publicFetch('/api/apps/blender/launch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Midori-Action': 'launch-blender' },
-      body: '{}',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      signal: controller.signal,
-    });
-    const result = await response.json();
-    if (!response.ok || result.ok !== true || result.app !== 'blender'
-        || !Number.isInteger(result.pid) || result.pid <= 0
-        || typeof result.already_running !== 'boolean') {
-      const error = new Error('Blender launch was not confirmed');
-      error.code = result.error_code || 'unconfirmed';
-      throw error;
-    }
-    const message = result.already_running ? 'Blender 已在运行' : 'Blender 已启动';
-    state.link.dataset.launchState = 'success';
-    label.textContent = result.already_running ? '已在运行' : '已打开';
-    target.title = label.title = message;
-    if (status) status.textContent = message;
-  } catch (error) {
-    // An interrupted POST may already have launched the app. Never retry it automatically.
-    const uncertain = !error.code || ['unconfirmed', 'blender_launch_timeout', 'blender_launch_failed', 'launch_in_progress'].includes(error.code);
-    const message = uncertain
-      ? '未能确认 Blender 启动结果，请先检查本地窗口；不会自动重试'
-      : 'Blender 启动失败，请检查本地安装或 Avatar 服务后再试';
-    state.link.dataset.launchState = 'error';
-    label.textContent = uncertain ? '请检查窗口' : '启动失败';
-    target.title = label.title = message;
-    if (status) status.textContent = message;
-  } finally {
-    window.clearTimeout(timeout);
-    state.launchPending = false;
-    target.disabled = false;
-    label.disabled = false;
-    target.removeAttribute('aria-busy');
-    target.removeAttribute('aria-disabled');
-    state.launchLabelTimer = window.setTimeout(() => {
-      if ((state.link.dataset.familyCurrent || state.link.dataset.site) === 'blender' && !state.launchPending) label.textContent = 'Blender';
-    }, 5_000);
-  }
-}
-
-window.midoriFamilyCanSwitch = (group) => !midoriChatBusy && group?.dataset.launchState !== 'pending';
+window.midoriFamilyCanSwitch = () => !midoriChatBusy;
 
 function bindSiteIconDragHandlers(state) {
   const { link } = state;
-  const contextButton = link.querySelector('.site-icon-context, .site-icon-launch-label');
+  const contextButton = link.querySelector('.site-icon-context');
 
   link.addEventListener('dragstart', (event) => event.preventDefault());
   link.querySelectorAll('img').forEach((img) => {
     img.addEventListener('dragstart', (event) => event.preventDefault());
   });
   contextButton?.addEventListener('pointerdown', (event) => {
-    // Labels are independent context/launch actions, not drag handles.
+    // Labels are independent context actions, not drag handles.
     event.stopPropagation();
   });
 
@@ -3517,10 +2692,7 @@ function bindSiteIconDragHandlers(state) {
 
   link.addEventListener('family-state', (event) => setHoverPaused(event.detail.open || link.matches(':hover')));
   link.addEventListener('family-changed', (event) => {
-    window.clearTimeout(state.launchLabelTimer);
-    delete link.dataset.launchState;
     if (midoriInputDock?.dataset.context === event.detail.previous) clearMidoriInputContext();
-    if (link.dataset.site === 'gmail') setSiteIconUnreadBadge(link, link.dataset.unread || 0);
   });
   link.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') setHoverPaused(true);
@@ -3622,16 +2794,10 @@ function bindSiteIconDragHandlers(state) {
       event.stopPropagation();
       return;
     }
-    if ((link.dataset.familyCurrent || link.dataset.site) === 'blender'
-        && event.target.closest('.site-icon-target, .site-icon-label')) {
-      event.preventDefault();
-      event.stopPropagation();
-      launchLocalBlender(state);
-      return;
-    }
     if (event.target.closest('.site-icon-context')) {
       event.preventDefault();
       event.stopPropagation();
+      if (midoriChatBusy) return;
       setMidoriInputContext(link.dataset.familyCurrent || link.dataset.site || '');
       midoriInput?.focus({ preventScroll: true });
       if ((link.dataset.familyCurrent || link.dataset.site) === 'spotify') void offerLocalAudition(contextButton);
@@ -3786,7 +2952,7 @@ function refreshVoiceCapsuleTargets(now, active, previewLevel = 0) {
 function updateVoiceCapsuleVisualizer(level, forceActive = false) {
   if (!voiceVisualizer || !voiceCapsuleCtx) return;
   setupVoiceCapsuleCanvas();
-  const active = forceActive || voicePreviewMode || (!audio.paused && !audio.ended);
+  const active = forceActive || voicePreviewMode || pcmPlayback?.playing || (!audio.paused && !audio.ended);
   voiceVisualizer.classList.toggle('is-active', active);
 
   const now = performance.now();
@@ -3806,7 +2972,7 @@ function updateVoiceCapsuleVisualizer(level, forceActive = false) {
 
 function updateVoiceRing(level) {
   const visual = clamp(level, 0, 1);
-  const active = voicePreviewMode || (visual > VOICE_RING_SPEAK_THRESHOLD && !audio.paused && !audio.ended);
+  const active = voicePreviewMode || (visual > VOICE_RING_SPEAK_THRESHOLD && (pcmPlayback?.playing || (!audio.paused && !audio.ended)));
   const displayLevel = active ? visual : 0;
   const energy = Math.pow(displayLevel, 0.72);
   const now = performance.now() / 1000;
@@ -3836,41 +3002,12 @@ function tickVoicePreview() {
   voicePreviewRaf = requestAnimationFrame(tickVoicePreview);
 }
 
-function updateVolumeButton() {
-  if (!volumeControl || !volumeBtn || !volumeText) return;
-  const effectiveVolume = audio.muted ? 0 : audio.volume;
-  const level = clamp(effectiveVolume, 0, 1);
-  const pct = Math.round(level * 100);
-
-  volumeText.textContent = `${pct}%`;
-  volumeControl.style.setProperty('--volume-level', level.toFixed(3));
-  volumeControl.classList.toggle('is-muted', pct === 0);
-  volumeControl.classList.toggle('is-low', pct > 0 && pct <= 40);
-  volumeBtn.setAttribute('aria-label', `${volumeControl.classList.contains('is-expanded') ? '关闭' : '打开'}音量控制，当前音量 ${pct}%`);
-  volumeBtn.title = `${pct}% · 点击${volumeControl.classList.contains('is-expanded') ? '收起' : '打开'}音量控制`;
-
-  if (volumeSlider) {
-    volumeSlider.value = String(pct);
-    volumeSlider.setAttribute('aria-valuetext', `${pct}%`);
-  }
-}
-
-function setVolumeExpanded(expanded, { focusSlider = false } = {}) {
-  if (!volumeControl || !volumeBtn) return;
-  volumeControl.classList.toggle('is-expanded', expanded);
-  volumeBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-  volumePanel?.setAttribute('aria-hidden', expanded ? 'false' : 'true');
-
-  if (volumeSlider) {
-    volumeSlider.tabIndex = expanded ? 0 : -1;
-    if (expanded && focusSlider) volumeSlider.focus({ preventScroll: true });
-  }
-
-  updateVolumeButton();
-}
-
-function toggleVolumeExpanded({ focusSlider = false } = {}) {
-  setVolumeExpanded(!volumeControl?.classList.contains('is-expanded'), { focusSlider });
+function updateVolumeDisplay() {
+  const pct = audio.muted ? 0 : Math.round(audio.volume * 100);
+  volumeText.textContent = pct + '%';
+  volumeSlider.value = String(pct);
+  volumeSlider.setAttribute('aria-valuetext', pct + '%');
+  volumeSlider.style.setProperty('--level', pct + '%');
 }
 
 function isModifiedActivation(event) {
@@ -3885,6 +3022,7 @@ function setControlPanelCollapsed(collapsed) {
   const focusWasInsidePanel = document.activeElement instanceof Node && controlCard.contains(document.activeElement);
   isControlPanelCollapsed = nextState;
   stage.classList.toggle('is-control-panel-collapsed', nextState);
+  layoutMidoriReply();
   scheduleNightMoonLayerLayoutSync();
   window.setTimeout(scheduleNightMoonLayerLayoutSync, 450);
   if (nextState) controlCard.setAttribute('aria-hidden', 'true');
@@ -3896,12 +3034,13 @@ function setControlPanelCollapsed(collapsed) {
   panelToggleBtn.removeAttribute('aria-hidden');
   panelToggleBtn.setAttribute('aria-expanded', nextState ? 'false' : 'true');
   panelToggleBtn.classList.toggle('is-active', !nextState);
-  const panelToggleLabel = nextState ? '展开语音控制面板' : '收起语音控制面板';
+  const panelToggleLabel = nextState ? '展开控制台' : '收起控制台';
   panelToggleBtn.setAttribute('aria-label', panelToggleLabel);
   panelToggleBtn.dataset.tooltip = panelToggleLabel;
 
   if (nextState) {
-    setVolumeExpanded(false);
+    chatHistory.close();
+    replyReader?.leave();
     if (focusWasInsidePanel) {
       window.requestAnimationFrame(() => panelToggleBtn.focus({ preventScroll: true }));
     }
@@ -3915,293 +3054,11 @@ function setVolumeFromSlider() {
   const level = clamp(Number(volumeSlider.value) / 100, 0, 1);
   audio.volume = level;
   audio.muted = level === 0;
-  updateVolumeButton();
+  updateVolumeDisplay();
 }
 
 function axisBoundaryBetween(lowerIndex) {
   return ((lowerIndex + 0.5) / 2) - 1;
-}
-
-function axisToDirectionIndex(value, previousIndex = null) {
-  const rawIndex = clamp(Math.round((value + 1) * 2), 0, DIRECTION_INDEX_MAX);
-  if (previousIndex === null || rawIndex === previousIndex) return rawIndex;
-
-  if (rawIndex > previousIndex) {
-    const boundary = axisBoundaryBetween(previousIndex);
-    return value > boundary + DIRECTION_HYSTERESIS ? rawIndex : previousIndex;
-  }
-
-  const boundary = axisBoundaryBetween(previousIndex - 1);
-  return value < boundary - DIRECTION_HYSTERESIS ? rawIndex : previousIndex;
-}
-
-function directionSetConfig(setId = requestedDirectionSet) {
-  return DIRECTION_SETS[setId] || DIRECTION_SETS[DEFAULT_DIRECTION_SET];
-}
-
-function directionFrameUrl(col, row, setId = requestedDirectionSet) {
-  return `${directionSetConfig(setId).base}/c${col}_r${row}.png`;
-}
-
-function specialVisualStateConfig(stateId) {
-  return SPECIAL_VISUAL_STATES[stateId] || null;
-}
-
-function displayedSpecialVisualState() {
-  return activeSpecialVisualState || frozenCycleSpecialVisualState;
-}
-
-function isFrozenC2R2ReturnFadeEligible() {
-  return Boolean(
-    isAvatarFrozen
-    && !document.hidden
-    && requestedDirectionSet === DEFAULT_DIRECTION_SET
-    && currentDirectionSet === DEFAULT_DIRECTION_SET
-    && requestedDirectionSlot === FROZEN_BLINK_SLOT
-    && currentDirectionSlot === FROZEN_BLINK_SLOT
-  );
-}
-
-function clearFrozenC2R2ReturnFade() {
-  frozenC2R2ReturnFadeCleanup?.();
-}
-
-function playFrozenC2R2ReturnFade() {
-  clearFrozenC2R2ReturnFade();
-  if (!isFrozenC2R2ReturnFadeEligible()) return;
-
-  const frame = avatarFrames[activeFrameIndex];
-  if (!frame?.classList.contains('is-active')) return;
-
-  let fallbackTimer = 0;
-  const cleanup = () => {
-    if (fallbackTimer) window.clearTimeout(fallbackTimer);
-    frame.removeEventListener('animationend', handleFinish);
-    frame.removeEventListener('animationcancel', handleFinish);
-    frame.classList.remove('special-visual-return-fade-in');
-    if (frozenC2R2ReturnFadeCleanup === cleanup) frozenC2R2ReturnFadeCleanup = null;
-  };
-  const handleFinish = (event) => {
-    if (event.target !== frame || event.animationName !== 'special-visual-fade-in') return;
-    cleanup();
-  };
-
-  frame.addEventListener('animationend', handleFinish);
-  frame.addEventListener('animationcancel', handleFinish);
-  frozenC2R2ReturnFadeCleanup = cleanup;
-  void frame.offsetWidth;
-  frame.classList.add('special-visual-return-fade-in');
-  fallbackTimer = window.setTimeout(cleanup, 300);
-}
-
-function syncSpecialVisualState() {
-  const displayedState = displayedSpecialVisualState();
-  const config = specialVisualStateConfig(displayedState);
-  const visible = Boolean(
-    avatarSpecialFrame
-    && config
-    && swayMode === 'off'
-    && config.allowedDirectionSets.includes(requestedDirectionSet)
-  );
-
-  if (config && avatarSpecialFrame && avatarSpecialFrame.getAttribute('src') !== config.src) {
-    avatarSpecialFrame.setAttribute('src', config.src);
-  }
-  if (avatarSpecialFrame) {
-    const calibration = config?.calibration;
-    avatarSpecialFrame.style.setProperty('--frame-scale', calibration ? String(calibration.scale) : '1');
-    avatarSpecialFrame.style.setProperty('--frame-x', calibration?.x || '0%');
-    avatarSpecialFrame.style.setProperty('--frame-y', calibration?.y || '0%');
-  }
-  avatar.classList.toggle('special-visual-active', visible);
-  avatar.classList.toggle(
-    'frozen-cycle-special-active',
-    visible && !activeSpecialVisualState && displayedState === frozenCycleSpecialVisualState,
-  );
-  avatarSpecialFrame?.classList.toggle('is-active', visible);
-  avatarSpecialFrame?.setAttribute('aria-hidden', visible ? 'false' : 'true');
-
-  if (displayedState) avatar.dataset.visualState = displayedState;
-  else delete avatar.dataset.visualState;
-  avatar.dataset.visualStateVisible = visible ? 'true' : 'false';
-  syncFrozenBlink();
-}
-
-function activateSpecialVisualState(stateId) {
-  clearFrozenC2R2ReturnFade();
-  activeSpecialVisualState = specialVisualStateConfig(stateId) ? stateId : '';
-  syncSpecialVisualState();
-}
-
-function clearSpecialVisualState() {
-  const shouldFadeFrozenReturn = avatar.classList.contains('special-visual-active');
-  activeSpecialVisualState = '';
-  syncSpecialVisualState();
-  if (shouldFadeFrozenReturn && !avatar.classList.contains('special-visual-active')) {
-    playFrozenC2R2ReturnFade();
-  }
-}
-
-function directionCacheKey(setId, slot) {
-  return `${setId}:${slot}`;
-}
-
-function directionFrameCalibration(slot, setId = requestedDirectionSet) {
-  return DIRECTION_FRAME_CALIBRATION[setId]?.[slot] || null;
-}
-
-function applyDirectionFrameCalibration(frame, slot, setId = requestedDirectionSet) {
-  if (!frame) return;
-  const calibration = directionFrameCalibration(slot, setId);
-  frame.dataset.directionSet = setId;
-  frame.dataset.directionSlot = slot;
-  frame.style.setProperty('--frame-scale', String(calibration?.scale ?? 1));
-  frame.style.setProperty('--frame-x', calibration?.x || '0%');
-  frame.style.setProperty('--frame-y', calibration?.y || '0%');
-  frame.style.setProperty('--frame-clip-bottom', calibration?.clipBottom || '0%');
-}
-
-function warmDirectionFrame(slot, url, setId = requestedDirectionSet) {
-  const key = directionCacheKey(setId, slot);
-  if (directionFrameCache.has(key)) return directionFrameCache.get(key);
-
-  const img = new Image();
-  img.decoding = 'async';
-  img.src = url;
-
-  const ready = img.decode
-    ? img.decode().catch(() => undefined)
-    : new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = resolve;
-    });
-
-  const entry = { setId, url, ready };
-  directionFrameCache.set(key, entry);
-  return entry;
-}
-
-async function swapAvatarFrame(slot, url, token, col, row, setId = requestedDirectionSet) {
-  const entry = warmDirectionFrame(slot, url, setId);
-  await entry.ready;
-  if (
-    token !== directionSwapToken ||
-    requestedDirectionSlot !== slot ||
-    requestedDirectionSet !== setId ||
-    (currentDirectionSlot === slot && currentDirectionSet === setId)
-  ) return;
-
-  const nextIndex = activeFrameIndex === 0 ? 1 : 0;
-  const activeFrame = avatarFrames[activeFrameIndex];
-  const nextFrame = avatarFrames[nextIndex];
-  if (!nextFrame || !activeFrame) return;
-
-  if (nextFrame.getAttribute('src') !== url) nextFrame.src = url;
-  try {
-    if (nextFrame.decode) await nextFrame.decode();
-  } catch {
-    if (token === directionSwapToken && requestedDirectionSlot === slot && requestedDirectionSet === setId) {
-      // Keep the visible frame, but allow the same requested direction to retry.
-      nextFrame.removeAttribute('src');
-      directionFrameCache.delete(directionCacheKey(setId, slot));
-      requestedDirectionSlot = '';
-    }
-    return;
-  }
-  if (token !== directionSwapToken || requestedDirectionSlot !== slot || requestedDirectionSet !== setId) return;
-
-  applyDirectionFrameCalibration(nextFrame, slot, setId);
-  nextFrame.classList.add('is-active');
-  activeFrame.classList.remove('is-active');
-  nextFrame.setAttribute('aria-hidden', 'false');
-  activeFrame.setAttribute('aria-hidden', 'true');
-  activeFrameIndex = nextIndex;
-  currentDirectionSet = setId;
-  currentDirectionSlot = slot;
-  requestedDirectionCol = col;
-  requestedDirectionRow = row;
-  avatar.setAttribute('data-direction-set', setId);
-  avatar.setAttribute('data-direction-slot', slot);
-  avatar.setAttribute('aria-label', `阿绿方向帧头像：${slot} · ${directionSetConfig(setId).label}`);
-  syncFrozenBlink();
-}
-
-function setAvatarLook(x, y) {
-  const lookX = clamp(x, -1, 1);
-  const lookY = clamp(y, -1, 1);
-  const col = axisToDirectionIndex(lookX, requestedDirectionCol);
-  const row = axisToDirectionIndex(lookY, requestedDirectionRow);
-  const slot = `c${col}_r${row}`;
-  const setId = requestedDirectionSet;
-
-  avatar.style.setProperty('--look-x', lookX.toFixed(3));
-  avatar.style.setProperty('--look-y', lookY.toFixed(3));
-
-  // Dynamic renderers own gaze. Keep the page anchor still and avoid loading hidden PNG poses.
-  if (talkingSway?.point) {
-    avatar.style.setProperty('--look-x', '0');
-    avatar.style.setProperty('--look-y', '0');
-    talkingSway.point(lookX, lookY);
-    return;
-  }
-  if (swayMode !== 'off') return;
-  if (slot === requestedDirectionSlot && currentDirectionSet === setId) return;
-  requestedDirectionSlot = slot;
-  requestedDirectionCol = col;
-  requestedDirectionRow = row;
-  const token = ++directionSwapToken;
-  swapAvatarFrame(slot, directionFrameUrl(col, row, setId), token, col, row, setId);
-}
-
-function tickSmoothedLook() {
-  lookRafId = 0;
-  renderedLookX += (targetLookX - renderedLookX) * LOOK_SMOOTHING;
-  renderedLookY += (targetLookY - renderedLookY) * LOOK_SMOOTHING;
-
-  const dx = Math.abs(targetLookX - renderedLookX);
-  const dy = Math.abs(targetLookY - renderedLookY);
-  if (dx < LOOK_SETTLE_EPSILON) renderedLookX = targetLookX;
-  if (dy < LOOK_SETTLE_EPSILON) renderedLookY = targetLookY;
-
-  setAvatarLook(renderedLookX, renderedLookY);
-
-  if (renderedLookX !== targetLookX || renderedLookY !== targetLookY) {
-    lookRafId = window.requestAnimationFrame(tickSmoothedLook);
-  }
-}
-
-function requestAvatarLook(x, y) {
-  if (isAvatarFrozen) return;
-  targetLookX = clamp(x, -1, 1);
-  targetLookY = clamp(y, -1, 1);
-  if (!lookRafId) lookRafId = window.requestAnimationFrame(tickSmoothedLook);
-}
-
-function preloadDirectionFrames(setId = requestedDirectionSet) {
-  // Keep exact artwork and on-demand swaps; do not flood startup with 25 decodes.
-  const slots = [];
-  for (let row = 0; row <= DIRECTION_INDEX_MAX; row += 1) {
-    for (let col = 0; col <= DIRECTION_INDEX_MAX; col += 1) {
-      slots.push({ col, row, distance: Math.abs(col - requestedDirectionCol) + Math.abs(row - requestedDirectionRow) });
-    }
-  }
-  slots.sort((a, b) => a.distance - b.distance);
-  const idle = () => new Promise(resolve => {
-    if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 1000 });
-    else window.setTimeout(resolve, 80);
-  });
-  const warmNext = async () => {
-    while (slots.length && requestedDirectionSet === setId && swayMode === 'off') {
-      await idle();
-      if (document.hidden || requestedDirectionSet !== setId || swayMode !== 'off') return;
-      const next = slots.shift();
-      if (!next) return;
-      await warmDirectionFrame(`c${next.col}_r${next.row}`, directionFrameUrl(next.col, next.row, setId), setId).ready;
-    }
-  };
-  // Two independent workers; a slow prefetch never blocks a requested direction.
-  void warmNext();
-  void warmNext();
 }
 
 function createFloatingHeart(x, y, index) {
@@ -4239,7 +3096,7 @@ function createFloatingHeart(x, y, index) {
 }
 
 function spawnHeartBurst(event) {
-  if (!stage || !heartBurstLayer) return;
+  if (!stage || !heartBurstLayer || event.defaultPrevented) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.pointerType === 'mouse' && event.button !== 0) return;
   if (event.target instanceof Node && controlCard?.contains(event.target)) return;
@@ -4266,27 +3123,50 @@ function clearError(owner = null) {
   errorBox.textContent = '';
 }
 
-function setBridgeState(label, offline = false) {
+function setBridgeState(label, summary) {
+  const offline = summary === 'Offline' || summary === 'Reconnecting';
   bridgeStatus.textContent = label;
+  if (bridgeSummary.textContent !== summary) bridgeSummary.textContent = summary;
   bridgeStatus.classList.toggle('is-offline', offline);
-  statusDot?.classList.toggle('is-offline', offline);
+  statusDot.classList.toggle('is-offline', offline);
+  statusDot.classList.toggle('is-pending', summary === 'Reconnecting' || summary === 'Warning');
+}
+
+function updatePlaybackControls() {
+  if (pcmPlayback) {
+    unlockBtn.hidden = playBtn.hidden = true;
+    pauseBtn.hidden = document.getElementById('stopBtn').hidden = false;
+    pauseBtn.textContent = pcmPlayback.paused ? '继续' : '暂停';
+    pauseBtn.setAttribute('aria-pressed', String(pcmPlayback.paused));
+    meterFill.parentElement.hidden = !pcmPlayback.playing;
+    return;
+  }
+  const pending = !liveAudioUnlocked && speechQueue.length > 0;
+  const clip = !!currentPlaybackMeta && !audio.error && !pending;
+  const active = clip && !audio.ended && (!!currentSpeechItem || !audio.paused || audio.currentTime > 0);
+  unlockBtn.hidden = !pending;
+  playBtn.hidden = !clip || currentPlaybackMeta.source === 'voice-preview';
+  pauseBtn.hidden = !active;
+  document.getElementById('stopBtn').hidden = !active && !speechQueue.length;
+  meterFill.parentElement.hidden = !active || audio.paused;
 }
 
 function markLiveAudioUnlocked() {
   liveAudioUnlocked = true;
-  unlockBtn.textContent = speechQueue.length ? '播放队列中' : '语音播放已就绪';
-  unlockBtn.classList.add('is-unlocked');
+  unlockBtn.textContent = '点击播放';
   unlockBtn.disabled = false;
+  updatePlaybackControls();
 }
 
-function markLiveAudioLocked(label = '启动直播播放') {
+function markLiveAudioLocked() {
   liveAudioUnlocked = false;
-  unlockBtn.textContent = label;
-  unlockBtn.classList.remove('is-unlocked');
+  unlockBtn.textContent = '点击播放';
   unlockBtn.disabled = false;
+  updatePlaybackControls();
 }
 
 async function unlockLiveAudio({ playQueued = true } = {}) {
+  if (unlockBtn.disabled) return;
   clearError('audio');
   unlockBtn.disabled = true;
   unlockBtn.textContent = '解锁中…';
@@ -4311,34 +3191,24 @@ async function unlockLiveAudio({ playQueued = true } = {}) {
     }
 
     markLiveAudioUnlocked();
-    generationStatus.textContent = '直播播放已启动：之后收到 Midori 事件会自动播放';
     statusText.textContent = 'Live audio armed';
 
-    if (playQueued) {
+    if (playQueued || speechQueue[0]?.source === 'reply-reader') {
       playNextQueuedSpeech();
     }
   } catch (err) {
-    markLiveAudioLocked('再次解锁音频');
+    markLiveAudioLocked();
     showError(`音频解锁失败：${friendlyError(err.message)}`, 'audio');
   } finally {
     if (!liveAudioUnlocked) unlockBtn.disabled = false;
   }
 }
 
-function setMouth(state) {
-  mouth.classList.remove('mouth-closed', 'mouth-half', 'mouth-open');
-  if (state === 2) {
-    mouth.classList.add('mouth-open');
-  } else if (state === 1) {
-    mouth.classList.add('mouth-half');
-  } else {
-    mouth.classList.add('mouth-closed');
-  }
-}
-
 function ensureAudioGraph() {
   if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const Context = window.AudioContext || window.webkitAudioContext;
+    try { audioCtx = new Context({ sampleRate: 48000 }); }
+    catch { audioCtx = new Context(); }
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 1024;
     data = new Float32Array(analyser.fftSize);
@@ -4376,29 +3246,23 @@ function tick() {
   updateVoiceRing(visual);
   updateVoiceCapsuleVisualizer(visual);
 
-  const state = env > 0.18 ? 2 : env > 0.065 ? 1 : 0;
-  setMouth(state);
   raf = requestAnimationFrame(tick);
 }
 
 async function playAudio(label = 'Playing local audio', { restart = false } = {}) {
   const generation = speechPlaybackGeneration;
   ensureAudioGraph();
+  if (speechSource !== audio.src) {
+    speechSource = audio.src;
+    if (audio.dataset.originalKind === 'music') webSpeech.stop();
+    else void webSpeech.prepare(speechSource, currentPlaybackMeta?.text, audioCtx);
+  }
+  setSpeechPreview(false);
   await audioCtx.resume();
   if (generation !== speechPlaybackGeneration) return;
   if (restart || audio.ended) audio.currentTime = 0;
-  visualActivationArmed = true;
-  try {
-    await audio.play();
-    if (generation !== speechPlaybackGeneration) return;
-  } catch (err) {
-    visualActivationArmed = false;
-    throw err;
-  }
-  if (visualActivationArmed) {
-    visualActivationArmed = false;
-    activateSpecialVisualState(currentPlaybackMeta?.visualState);
-  }
+  await audio.play();
+  if (generation !== speechPlaybackGeneration) return;
   markLiveAudioUnlocked();
   clearError('audio');
   statusText.textContent = label;
@@ -4411,7 +3275,7 @@ async function playAudio(label = 'Playing local audio', { restart = false } = {}
 function pauseAudio(label = 'Paused') {
   audio.pause();
   statusText.textContent = label;
-  pauseBtn.textContent = '继续播放';
+  pauseBtn.textContent = '继续';
   pauseBtn.setAttribute('aria-pressed', 'true');
 }
 
@@ -4420,7 +3284,6 @@ function resetMouthMeter() {
   meterFill.style.width = '0%';
   updateVoiceRing(0);
   updateVoiceCapsuleVisualizer(0, false);
-  setMouth(0);
 }
 
 function withCacheBust(url) {
@@ -4430,16 +3293,16 @@ function withCacheBust(url) {
 }
 
 async function loadAndPlayAudio(audioUrl, meta = {}, { addToRecent = true, label = 'Playing Agent audio' } = {}) {
+  if (pcmPlayback) replyReader?.stop();
   currentPlaybackMeta = normalizeRecentItem({ ...meta, audioUrl });
-  visualActivationArmed = false;
-  clearSpecialVisualState();
   const oldUrl = audio.dataset.objectUrl;
   if (oldUrl) {
     URL.revokeObjectURL(oldUrl);
     delete audio.dataset.objectUrl;
   }
-  audio.src = withCacheBust(audioUrl);
-  audioPath.textContent = audioUrl;
+  speechSource = null;
+  audio.dataset.originalKind = currentPlaybackMeta?.audioKind || 'unknown';
+  audio.src = audioUrl.startsWith('blob:') ? audioUrl : withCacheBust(audioUrl);
   audio.load();
   if (addToRecent) addRecentItem({ ...meta, audioUrl });
   await playAudio(label);
@@ -4451,7 +3314,7 @@ function friendlyError(message) {
     return `请求头像本地服务失败：请确认 ${location.origin}/ 仍在运行，并查看使用与接入说明。`;
   }
   if (message.includes('NotAllowedError') || message.includes('play()')) {
-    return '浏览器阻止了自动播放。请先点一次“启动直播播放”或“播放待播音频”。';
+    return '浏览器暂停了自动播放，请点「点击播放」。';
   }
   return message;
 }
@@ -4478,12 +3341,13 @@ function normalizeRecentItem(item) {
   const stable = {
     eventId: item.eventId || item.event_id || `recent_${Date.now()}`,
     source: item.source || 'manual',
+    // An explicit music upload may carry a title, not a speech transcript.
+    ...(item.audioKind === 'music' ? { audioKind: 'music' } : {}),
     text: item.text || '(无文本)',
     audioUrl: item.audioUrl || item.audio_url,
     createdAt: item.createdAt || item.created_at || new Date().toISOString(),
     duration: item.duration,
     emotion: item.emotion,
-    visualState: item.visualState || item.visual_state || '',
   };
   return stable.audioUrl ? stable : null;
 }
@@ -4501,7 +3365,7 @@ function renderRecentItems() {
   if (!recentItems.length) {
     const empty = document.createElement('li');
     empty.className = 'recent-empty';
-    empty.textContent = '还没有事件音频。收到 Agent 提供的音频后会出现在这里。';
+    empty.textContent = '还没有收到语音。';
     recentList.append(empty);
     return;
   }
@@ -4557,13 +3421,16 @@ function queueSpeechItem(item) {
   if (!stable) return;
   // In-memory event evidence only; never restore this flag from recent history.
   stable.onboardingSpeech = item.onboardingSpeech === true;
+  // The server evicts oldest media first. A locked tab must stay bounded too.
+  while (speechQueue.length >= speechQueueLimit) speechQueue.shift();
   speechQueue.push(stable);
+  replyReader?.playback(stable, liveAudioUnlocked ? 'queued' : 'blocked');
 
   if (!liveAudioUnlocked) {
-    markLiveAudioLocked('播放待播音频');
-    generationStatus.textContent = `已收到 ${speechQueue.length} 条 Midori 语音；请点“播放待播音频”后按顺序播放。`;
+    markLiveAudioLocked();
+    generationStatus.textContent = `有 ${speechQueue.length} 条语音待播放。`;
     statusText.textContent = 'Event queued';
-    showError('网页已经收到阿绿音频，但浏览器阻止了未授权自动播放。点一次“播放待播音频”后，本页会按生成顺序播放队列。', 'audio');
+    showError('浏览器需要你点击一次才能播放声音。', 'audio');
     return;
   }
 
@@ -4574,15 +3441,17 @@ function queueSpeechItem(item) {
 }
 
 async function playNextQueuedSpeech() {
-  if (speechQueueStarting || currentSpeechItem || !liveAudioUnlocked || !speechQueue.length) return;
+  if (pcmPlayback || speechQueueStarting || currentSpeechItem || !liveAudioUnlocked || !speechQueue.length) return;
 
   speechQueueStarting = true;
   const generation = speechPlaybackGeneration;
   const item = speechQueue.shift();
   currentSpeechItem = item;
-  addRecentItem(item);
+  // A private preview or automatic readout must not save a transcript in localStorage.
+  if (!['voice-preview', 'reply-reader'].includes(item.source)) addRecentItem(item);
   markLiveAudioUnlocked();
-  generationStatus.textContent = `正在播放当前 Midori 语音。${queuedSpeechLabel()}`;
+  generationStatus.textContent = item.source === 'reply-reader' ? '正在朗读回复…'
+    : item.source === 'voice-preview' ? '正在试听…' : `正在播放当前 Midori 语音。${queuedSpeechLabel()}`;
 
   try {
     await loadAndPlayAudio(item.audioUrl, item, { addToRecent: false, label: 'Playing Agent audio' });
@@ -4600,12 +3469,14 @@ async function playNextQueuedSpeech() {
     currentSpeechItem = null;
 
     if (autoplayBlocked) {
-      speechQueue.unshift(item);
-      markLiveAudioLocked('播放待播音频');
-      generationStatus.textContent = `播放队列已暂停：还有 ${speechQueue.length} 条待播，请点“播放待播音频”。`;
+      if (speechQueue.length < speechQueueLimit) speechQueue.unshift(item);
+      replyReader?.playback(item, 'blocked');
+      markLiveAudioLocked();
+      generationStatus.textContent = `有 ${speechQueue.length} 条语音待播放。`;
       statusText.textContent = 'Event queued';
       showError(`${msg}\n队列已保留，解锁后会从这条继续。`, 'audio');
     } else {
+      replyReader?.playback(item, 'error');
       statusText.textContent = 'Queued audio failed';
       showError(`${msg}\n这条语音未能播放，正在尝试队列下一条。`, 'audio');
     }
@@ -4626,17 +3497,27 @@ function rememberMidoriEventId(eventId) {
   return true;
 }
 
+function clearVoiceWarning() {
+  clearTimeout(voiceWarningTimer);
+  clearError('voice');
+  if (voiceWarningText && generationStatus?.textContent === voiceWarningText) generationStatus.textContent = '';
+  voiceWarningText = '';
+}
+
 function showMidoriVoiceWarning(payload) {
+  clearVoiceWarning();
   const message = `语音交付异常：${payload.message || payload.error || '语音未能生成或交付，文字回复不受影响。'}`;
+  voiceWarningText = message;
   showError(message, 'voice');
   if (generationStatus) generationStatus.textContent = message;
+  voiceWarningTimer = setTimeout(clearVoiceWarning, 5000);
 }
 
 function scheduleEventBridgeRetry() {
   if (eventBridgeRetryTimer) return;
-  const delay = Math.min(EVENT_BRIDGE_RETRY_MAX_MS, 1000 * (2 ** Math.min(eventBridgeRetryAttempt, 5)));
+  const delay = Math.min(EVENT_BRIDGE_RETRY_MAX_MS, 500 * (2 ** Math.min(eventBridgeRetryAttempt, 6)));
   eventBridgeRetryAttempt = Math.min(eventBridgeRetryAttempt + 1, 6);
-  setBridgeState(`Bridge offline · retry in ${delay / 1000}s`, true);
+  setBridgeState(`Bridge offline · retry in ${delay / 1000}s`, 'Offline');
   eventBridgeRetryTimer = window.setTimeout(() => {
     eventBridgeRetryTimer = 0;
     connectEventBridge();
@@ -4645,7 +3526,7 @@ function scheduleEventBridgeRetry() {
 
 function connectEventBridge() {
   if (!window.EventSource) {
-    setBridgeState('Bridge unsupported', true);
+    setBridgeState('Bridge unsupported', 'Offline');
     return;
   }
   if (eventBridgeRetryTimer) return;
@@ -4665,22 +3546,52 @@ function connectEventBridge() {
     const cursor = String(message.lastEventId || '');
     if (cursor && cursor.length <= 256) eventBridgeCursor = cursor;
   };
+  events.addEventListener('lyrics', () => {
+    if (events !== eventBridge) return;
+    const layer = document.getElementById('spotifyLyricsLayer');
+    if (layer && !layer.dataset.sync) layer.dataset.pendingLyrics = '1';
+    window.dispatchEvent(new Event('midori:lyrics-update'));
+  });
+  events.addEventListener('connection', message => {
+    if (events !== eventBridge) return;
+    rememberCursor(message);
+    void refreshRuntimeCapabilities(events);
+  });
   events.addEventListener('bridge', (message) => {
     if (eventBridge !== events) return;
     try {
       const payload = message.data ? JSON.parse(message.data) : {};
+      if (payload.type === 'connected' || payload.type === 'gap') {
+        void refreshRuntimeCapabilities(events);
+        window.dispatchEvent(new Event('midori:lyrics-reconnect'));
+      }
       if (payload.ok === false) {
         if (payload.type !== 'overflow') rememberCursor(message);
-        setBridgeState('Bridge delivery warning', true);
-        showError(payload.message || '语音交付存在缺段，正在恢复连接。', payload.type === 'overflow' ? 'bridge-overflow' : 'bridge-gap');
+        if (payload.type === 'gap' && (speechQueue.length || currentSpeechItem || speechQueueStarting)) {
+          stopPublicPlayback();
+        }
+        eventBridgeRetryAttempt = 0;
+        setBridgeState('Bridge online · delivery warning', 'Warning');
+        if (payload.type === 'gap') {
+          window.setTimeout(() => {
+            if (eventBridge === events && events.readyState === EventSource.OPEN &&
+                bridgeStatus.textContent === 'Bridge online · delivery warning') {
+              setBridgeState('Bridge online', 'Online');
+              clearError('bridge-gap');
+            }
+          }, 1800);
+        }
+        showError(payload.type === 'media_expired' ? '已跳过一条过期音频。' :
+          payload.type === 'gap' ? '事件通道已恢复，已跳过失效的历史记录。' : payload.message || '语音交付存在缺段。', payload.type === 'overflow' ? 'bridge-overflow' : 'bridge-gap');
         return;
       }
       rememberCursor(message);
       eventBridgeRetryAttempt = 0;
-      setBridgeState('Bridge online');
+      setBridgeState('Bridge online', 'Online');
       clearError('bridge-connection');
       clearError('bridge-overflow');
     } catch (err) {
+      setBridgeState('Bridge warning · parse error', 'Warning');
       showError(`事件桥数据解析失败：${err.message}`, 'bridge-connection');
     }
   });
@@ -4693,7 +3604,7 @@ function connectEventBridge() {
       if (rememberMidoriEventId(eventId)) void handleSpeechEvent(event);
       rememberCursor(message);
     } catch (err) {
-      setBridgeState('Bridge parse error', true);
+      setBridgeState('Bridge warning · parse error', 'Warning');
       showError(`事件桥数据解析失败：${err.message}`, 'bridge-connection');
     }
   });
@@ -4702,7 +3613,10 @@ function connectEventBridge() {
     try {
       const payload = JSON.parse(message.data);
       if (typeof payload.text !== 'string' || !payload.text.trim()) return;
-      if (rememberMidoriEventId(payload.event_id || message.lastEventId)) playMidoriReplyText(payload.text);
+      if (rememberMidoriEventId(payload.event_id || message.lastEventId)) {
+        chatHistory.add('', payload.text.trim());
+        playMidoriReplyText(payload.text);
+      }
       rememberCursor(message);
     } catch (err) { showError(`消息数据解析失败：${err.message}`, 'bridge-connection'); }
   });
@@ -4724,7 +3638,7 @@ function connectEventBridge() {
   events.onerror = () => {
     if (eventBridge !== events) return;
     if (events.readyState !== EventSource.CLOSED) {
-      setBridgeState('Bridge reconnecting…', true);
+      setBridgeState('Bridge reconnecting…', 'Reconnecting');
       return; // CONNECTING still belongs to the browser's native retry loop.
     }
     events.close();
@@ -4732,6 +3646,16 @@ function connectEventBridge() {
     scheduleEventBridgeRetry();
   };
 }
+
+window.addEventListener('pagehide', () => {
+  window.clearTimeout(eventBridgeRetryTimer);
+  eventBridgeRetryTimer = 0;
+  eventBridge?.close();
+  eventBridge = null;
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) connectEventBridge();
+});
 
 function loadLiveSelectOverlay() {
   if (!liveMode) return;
@@ -4752,31 +3676,36 @@ async function handleSpeechEvent(event) {
   const meta = {
     eventId: event.event_id,
     source: event.source || 'event',
+    audioKind: event.audio_kind,
     text: event.text || '(Midori event)',
     audioUrl: event.audio_url,
     createdAt: event.created_at || new Date().toISOString(),
     emotion: event.emotion,
-    visualState: event.visual_state || event.visualState || '',
     onboardingSpeech: isPublicAgentSpeech(event),
   };
   queueSpeechItem(meta);
 }
 
 function stopPublicPlayback() {
+  clearVoiceWarning();
+  speechQueue.length = 0;
+  replyReader?.stop();
   stopLocalAudition();
   speechPlaybackGeneration += 1;
-  speechQueue.length = 0;
   speechQueueStarting = false;
   currentSpeechItem = null;
-  visualActivationArmed = false;
   audio.pause();
   audio.currentTime = 0;
+  webSpeech.stop();
+  speechSource = null;
+  setSpeechPreview(false);
   cancelAnimationFrame(raf);
-  clearSpecialVisualState();
   resetMouthMeter();
-  pauseBtn.textContent = '继续播放';
+  pauseBtn.textContent = '继续';
   pauseBtn.setAttribute('aria-pressed', 'true');
   generationStatus.textContent = '播放已停止，待播队列已清空。';
+  updatePlaybackControls();
+  clearError('audio');
   statusText.textContent = 'Stopped';
 }
 
@@ -4802,61 +3731,9 @@ function isPublicAgentSpeech(event) {
     /^\/media\/[a-f0-9]{32}\.(wav|mp3|ogg|m4a)$/.test(event.audio_url || '');
 }
 
-function collapsePublicOnboarding() {
-  const details = document.querySelector('#publicOnboarding');
-  if (!details || !details.hidden) return;
-  details.append(document.querySelector('#publicIntro'), document.querySelector('.sample-controls'));
-  details.hidden = false;
-  details.open = false;
-}
-
 function completePublicOnboarding() {
-  collapsePublicOnboarding();
   try { localStorage.setItem(PUBLIC_ONBOARDING_KEY, '1'); } catch { /* Best effort. */ }
 }
-
-try {
-  if (localStorage.getItem(PUBLIC_ONBOARDING_KEY) === '1') collapsePublicOnboarding();
-} catch { /* Storage restrictions must not break playback or onboarding. */ }
-
-async function setupPublicSamples() {
-  const select = document.querySelector('#sampleSelect');
-  const play = document.querySelector('#samplePlayBtn');
-  const status = document.querySelector('#sampleStatus');
-  try {
-    const response = await publicFetch('./audio/samples.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const catalog = await response.json();
-    const samples = (Array.isArray(catalog.samples) ? catalog.samples : []).filter(item =>
-      /^[a-z0-9-]+\.(wav|mp3)$/.test(item.file) && typeof item.label === 'string' && typeof item.id === 'string');
-    if (!samples.length) throw new Error('样音清单为空');
-    select.replaceChildren(...samples.map(item => new Option(item.label, item.id)));
-    select.disabled = false;
-    play.disabled = false;
-    const current = () => samples.find(item => item.id === select.value);
-    const describe = () => {
-      const item = current();
-      status.textContent = item.kind === 'synthetic-speech'
-        ? `${item.label} · AI 合成语音，非本人录音；本地播放，不调用 TTS。`
-        : item.kind === 'generated-tone' ? '原创提示测试音；本地播放，不调用 TTS。'
-          : `${item.label} · 用户提供的测试音频，来源类型未注明；本地播放，不调用 TTS。`;
-    };
-    select.addEventListener('change', describe);
-    play.addEventListener('click', () => {
-      const item = current();
-      if (!item) return;
-      stopPublicPlayback();
-      clearError('audio');
-      loadAndPlayAudio(`./audio/${item.file}`, {
-        text: item.text || item.label, source: 'builtin-test', eventId: `sample:${item.id}`,
-      }, { addToRecent: false, label: item.label }).catch(err => showError(friendlyError(err.message), 'audio'));
-    });
-    describe();
-  } catch (err) {
-    status.textContent = `样音清单加载失败：${err.message}`;
-  }
-}
-void setupPublicSamples();
 
 clearRecentBtn.addEventListener('click', () => {
   recentItems = [];
@@ -4869,6 +3746,10 @@ unlockBtn.addEventListener('click', () => {
 });
 
 playBtn.addEventListener('click', () => {
+  if (currentPlaybackMeta?.source === 'reply-reader') {
+    currentSpeechItem = currentPlaybackMeta;
+    generationStatus.textContent = '正在朗读回复…';
+  }
   playAudio('Replaying current audio from start', { restart: true }).catch((err) => {
     showError(friendlyError(err.message), 'audio');
     statusText.textContent = 'Playback failed';
@@ -4876,6 +3757,11 @@ playBtn.addEventListener('click', () => {
 });
 
 pauseBtn.addEventListener('click', () => {
+  if (pcmPlayback) {
+    pcmPlayback.toggle();
+    updatePlaybackControls();
+    return;
+  }
   if (audio.paused) {
     playAudio('Resumed playback').catch((err) => {
       showError(friendlyError(err.message), 'audio');
@@ -4886,11 +3772,6 @@ pauseBtn.addEventListener('click', () => {
   }
 });
 
-volumeBtn?.addEventListener('click', (event) => {
-  toggleVolumeExpanded({ focusSlider: event.detail === 0 });
-});
-
-volumeSlider?.addEventListener('pointerdown', () => setVolumeExpanded(true));
 volumeSlider?.addEventListener('input', setVolumeFromSlider);
 volumeSlider?.addEventListener('change', setVolumeFromSlider);
 
@@ -4904,28 +3785,17 @@ panelToggleBtn?.addEventListener('click', (event) => {
   setControlPanelCollapsed(!isControlPanelCollapsed);
 });
 
-document.addEventListener('pointerdown', (event) => {
-  if (!volumeControl?.classList.contains('is-expanded')) return;
-  if (event.target instanceof Node && volumeControl.contains(event.target)) return;
-  setVolumeExpanded(false);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !volumeControl?.classList.contains('is-expanded')) return;
-  setVolumeExpanded(false);
-  volumeBtn?.focus({ preventScroll: true });
-});
-
 function handleAudioPlaybackError() {
-  visualActivationArmed = false;
-  clearSpecialVisualState();
 
   const failedSpeech = currentSpeechItem;
+  updatePlaybackControls();
+  replyReader?.playback(failedSpeech, 'error');
+  if (failedSpeech?.source === 'voice-preview') replyReader?.previewEnd();
   currentSpeechItem = null;
   resetMouthMeter();
   if (!failedSpeech) return;
 
-  pauseBtn.textContent = '继续播放';
+  pauseBtn.textContent = '继续';
   pauseBtn.setAttribute('aria-pressed', 'true');
   statusText.textContent = speechQueue.length ? 'Queued audio failed; playing next queued audio' : 'Queued audio failed';
 
@@ -4938,23 +3808,33 @@ function handleAudioPlaybackError() {
   }
 }
 
-audio.addEventListener('volumechange', updateVolumeButton);
-
-audio.addEventListener('playing', () => {
-  if (!visualActivationArmed) return;
-  visualActivationArmed = false;
-  activateSpecialVisualState(currentPlaybackMeta?.visualState);
-});
+audio.addEventListener('volumechange', updateVolumeDisplay);
+for (const event of ['playing', 'pause', 'volumechange']) {
+  audio.addEventListener(event, () => {
+    if (event === 'playing' && currentSpeechItem) clearVoiceWarning();
+    updatePlaybackControls();
+    if (!audio.ended) {
+      replyReader?.playback(currentSpeechItem, audio.paused ? 'paused' : 'playing');
+      if (currentSpeechItem && event !== 'volumechange' && !audio.error && audio.readyState >= 2) {
+        if (audio.paused) generationStatus.textContent = '已暂停。';
+        else if (currentSpeechItem.source === 'reply-reader') generationStatus.textContent = '正在朗读回复…';
+        else if (currentSpeechItem.source === 'voice-preview') generationStatus.textContent = '正在试听…';
+        else if (generationStatus.textContent === '已暂停。') generationStatus.textContent = '正在播放…';
+      }
+    }
+  });
+}
 
 audio.addEventListener('error', handleAudioPlaybackError);
 
 audio.addEventListener('ended', () => {
-  visualActivationArmed = false;
-  clearSpecialVisualState();
   const finishedSpeech = currentSpeechItem;
+  updatePlaybackControls();
+  replyReader?.playback(finishedSpeech, 'done');
+  if (finishedSpeech?.source === 'voice-preview') replyReader?.previewEnd();
   currentSpeechItem = null;
   statusText.textContent = speechQueue.length ? 'Audio finished; playing next queued audio' : 'Audio finished';
-  pauseBtn.textContent = '继续播放';
+  pauseBtn.textContent = '继续';
   pauseBtn.setAttribute('aria-pressed', 'true');
   resetMouthMeter();
 
@@ -4962,122 +3842,29 @@ audio.addEventListener('ended', () => {
     generationStatus.textContent = `当前语音已读完，继续播放下一条。${queuedSpeechLabel()}`;
     playNextQueuedSpeech();
   } else if (finishedSpeech) {
-    generationStatus.textContent = '当前语音已读完，等待下一条 Midori 事件。';
+    generationStatus.textContent = finishedSpeech.source === 'reply-reader' ? '本轮朗读完成。'
+      : finishedSpeech.source === 'voice-preview' ? '试听结束。' : '当前语音已读完，等待下一条 Midori 事件。';
     markLiveAudioUnlocked();
   }
 });
 
 window.addEventListener('pointermove', (event) => {
-  talkingSway?.activity?.();
-  const rect = avatar.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height * 0.48;
-  const range = Math.max(180, rect.width * 0.72);
-  const x = clamp((event.clientX - cx) / range, -1, 1);
-  const y = clamp((event.clientY - cy) / range, -1, 1);
-  requestAvatarLook(x, y);
+  talkingSway?.activity();
+  talkingSway?.pointCursor({ x: event.clientX, y: event.clientY });
+  if (!isAvatarFrozen && event.pointerType === 'mouse' && document.documentElement.dataset.theme === 'light') {
+    avatarGlow.style.setProperty('--look-x', (2 * event.clientX / innerWidth - 1).toFixed(3));
+    avatarGlow.style.setProperty('--look-y', (2 * event.clientY / innerHeight - 1).toFixed(3));
+  }
 });
-window.addEventListener('blur', () => talkingSway?.leave?.());
-document.addEventListener('pointerleave', () => talkingSway?.leave?.());
+function leavePortrait() {
+  talkingSway?.leave?.();
+  avatarGlow.style.removeProperty('--look-x');
+  avatarGlow.style.removeProperty('--look-y');
+}
+window.addEventListener('blur', leavePortrait);
+document.addEventListener('pointerleave', leavePortrait);
 
 stage?.addEventListener('pointerdown', spawnHeartBurst);
-
-function isFrozenBlinkEligible() {
-  return Boolean(
-    avatarBlinkHalf
-    && avatarBlinkClosed
-    && swayMode === 'off'
-    && isAvatarFrozen
-    && !document.hidden
-    && requestedDirectionSet === DEFAULT_DIRECTION_SET
-    && currentDirectionSet === DEFAULT_DIRECTION_SET
-    && requestedDirectionSlot === FROZEN_BLINK_SLOT
-    && currentDirectionSlot === FROZEN_BLINK_SLOT
-    && !displayedSpecialVisualState()
-  );
-}
-
-function setFrozenBlinkState(nextState = 'open') {
-  const requestedState = FROZEN_BLINK_FRAMES[nextState] ? nextState : 'open';
-  const visibleState = requestedState !== 'open' && isFrozenBlinkEligible()
-    ? requestedState
-    : 'open';
-
-  avatar.dataset.blinkState = visibleState;
-  avatar.classList.toggle('blink-frame-active', visibleState !== 'open');
-  Object.entries(FROZEN_BLINK_FRAMES).forEach(([state, frame]) => {
-    const active = state === visibleState;
-    frame?.classList.toggle('is-active', active);
-    frame?.setAttribute('aria-hidden', active ? 'false' : 'true');
-  });
-}
-
-function clearFrozenBlinkTimers() {
-  if (blinkScheduleTimer) {
-    window.clearTimeout(blinkScheduleTimer);
-    blinkScheduleTimer = 0;
-  }
-  blinkSequenceTimers.forEach((timer) => window.clearTimeout(timer));
-  blinkSequenceTimers = [];
-  blinkSequenceToken += 1;
-}
-
-function scheduleBlink() {
-  if (blinkScheduleTimer) window.clearTimeout(blinkScheduleTimer);
-  if (!isFrozenBlinkEligible()) {
-    blinkScheduleTimer = 0;
-    setFrozenBlinkState('open');
-    return;
-  }
-
-  const wait = randomBetween(FROZEN_BLINK_WAIT_MIN_MS, FROZEN_BLINK_WAIT_MAX_MS);
-  blinkScheduleTimer = window.setTimeout(() => {
-    blinkScheduleTimer = 0;
-    runFrozenBlinkSequence();
-  }, wait);
-}
-
-function runFrozenBlinkSequence() {
-  if (!isFrozenBlinkEligible()) {
-    syncFrozenBlink();
-    return;
-  }
-
-  blinkSequenceTimers.forEach((timer) => window.clearTimeout(timer));
-  blinkSequenceTimers = [];
-  const token = ++blinkSequenceToken;
-  const steps = [
-    { at: 0, state: 'half' },
-    { at: FROZEN_BLINK_HALF_MS, state: 'closed' },
-    { at: FROZEN_BLINK_HALF_MS + FROZEN_BLINK_CLOSED_MS, state: 'half' },
-    { at: FROZEN_BLINK_HALF_MS + FROZEN_BLINK_CLOSED_MS + FROZEN_BLINK_RETURN_HALF_MS, state: 'open' },
-  ];
-  const finishedAt = steps[steps.length - 1].at;
-
-  steps.forEach(({ at, state }) => {
-    const timer = window.setTimeout(() => {
-      if (token !== blinkSequenceToken || !isFrozenBlinkEligible()) return;
-      setFrozenBlinkState(state);
-    }, at);
-    blinkSequenceTimers.push(timer);
-  });
-
-  const doneTimer = window.setTimeout(() => {
-    if (token !== blinkSequenceToken) return;
-    blinkSequenceTimers = [];
-    setFrozenBlinkState('open');
-    scheduleBlink();
-  }, finishedAt + 20);
-  blinkSequenceTimers.push(doneTimer);
-}
-
-function syncFrozenBlink() {
-  clearFrozenBlinkTimers();
-  setFrozenBlinkState('open');
-  const eligible = isFrozenBlinkEligible();
-  avatar.dataset.blinkEligible = eligible ? 'true' : 'false';
-  if (eligible) scheduleBlink();
-}
 
 function toggleFreeze() {
   isAvatarFrozen = !isAvatarFrozen;
@@ -5085,210 +3872,73 @@ function toggleFreeze() {
   avatar.classList.toggle('is-frozen', isAvatarFrozen);
   freezeBtn.classList.toggle('is-active', isAvatarFrozen);
   freezeBtn.setAttribute('aria-pressed', isAvatarFrozen ? 'true' : 'false');
-  freezeBtn.setAttribute('aria-label', '冻结立绘朝向');
-  freezeBtn.dataset.tooltip = isAvatarFrozen ? '解冻立绘朝向' : '冻结立绘朝向';
-  cycleDirBtn.setAttribute('aria-label', isAvatarFrozen ? '切换立绘' : '冻结后可切换立绘');
-  cycleDirBtn.dataset.tooltip = isAvatarFrozen ? '切换立绘' : '冻结后可切换立绘';
-
-  if (isAvatarFrozen) {
-    // Cancel smoothing loop so tickSmoothedLook won't race with cycleFrozenDirection
-    if (lookRafId) {
-      window.cancelAnimationFrame(lookRafId);
-      lookRafId = 0;
-    }
-    // Force settle look to (0,0) immediately
-    renderedLookX = 0;
-    renderedLookY = 0;
-    targetLookX = 0;
-    targetLookY = 0;
-    setAvatarLook(0, 0);
-
-    // Freeze still chooses the original neutral pose even if PNG rendering is
-    // suspended behind an SVG. Restore that pose when sway is turned off.
-    if (swayMode !== 'off') {
-      requestedDirectionCol = 2;
-      requestedDirectionRow = 2;
-      requestedDirectionSlot = FROZEN_BLINK_SLOT;
-    }
-    frozenDirectionCol = requestedDirectionCol;
-    frozenDirectionRow = requestedDirectionRow;
-    cycleDirIndex = CYCLE_DIR_SLOTS.findIndex(([c, r]) => c === requestedDirectionCol && r === requestedDirectionRow);
-    if (cycleDirIndex < 0) cycleDirIndex = 2;
-    cycleDirBtn.classList.remove('is-disabled');
-    cycleDirBtn.disabled = false;
-  } else {
-    frozenCycleSpecialVisualState = '';
-    syncSpecialVisualState();
-    cycleDirBtn.classList.add('is-disabled');
-    cycleDirBtn.disabled = true;
-  }
-  syncFrozenBlink();
-  syncSwayControls();
-}
-
-function cycleFrozenDirection() {
-  if (!isAvatarFrozen || swayMode !== 'off') return;
-
-  if (frozenCycleSpecialVisualState) {
-    frozenCycleSpecialVisualState = '';
-    syncSpecialVisualState();
-    cycleDirIndex = CYCLE_DIR_SLOTS.findIndex(([c, r]) => c === 2 && r === 3);
-  } else if (
-    requestedDirectionSet === DEFAULT_DIRECTION_SET
-    && requestedDirectionSlot === FROZEN_BLINK_SLOT
-  ) {
-    frozenCycleSpecialVisualState = FROZEN_CYCLE_SPECIAL_VISUAL_STATE;
-    syncSpecialVisualState();
-    return;
-  } else {
-    cycleDirIndex = (cycleDirIndex + 1) % CYCLE_DIR_SLOTS.length;
-  }
-
-  const [col, row] = CYCLE_DIR_SLOTS[cycleDirIndex];
-  frozenDirectionCol = col;
-  frozenDirectionRow = row;
-  const slot = `c${col}_r${row}`;
-  requestedDirectionCol = col;
-  requestedDirectionRow = row;
-  requestedDirectionSlot = slot;
-  syncFrozenBlink();
-  const token = ++directionSwapToken;
-  // swapAvatarFrame is async; it sets currentDirectionSlot + aria attrs on success
-  swapAvatarFrame(slot, directionFrameUrl(col, row, requestedDirectionSet), token, col, row, requestedDirectionSet);
+  const label = isAvatarFrozen ? '恢复鼠标跟随' : '暂停鼠标跟随';
+  freezeBtn.setAttribute('aria-label', label);
+  freezeBtn.dataset.tooltip = label;
 }
 
 function nextSwayMode(mode) {
-  return SWAY_MODE_ORDER[(SWAY_MODE_ORDER.indexOf(mode) + 1) % SWAY_MODE_ORDER.length];
+  return SWAY_MODE_ORDER[(SWAY_MODE_ORDER.indexOf(getAvatar(mode)?.portraitId || mode) + 1) % SWAY_MODE_ORDER.length];
 }
 
 function syncSwayControls() {
-  const active = swayMode !== 'off';
-  const label = swayMode === 'green' ? '常服' : SWAY_AVATARS[swayMode]?.label;
-  const copy = active ? `轻摇 · ${label}` : '开启轻摇';
-  swayBtn?.classList.toggle('is-active', active);
-  swayBtn?.setAttribute('aria-pressed', String(active));
-  swayBtn?.setAttribute('aria-label', copy);
-  swayBtn?.setAttribute('aria-busy', String(requestedSwayMode !== swayMode));
-  if (swayBtn) {
-    swayBtn.dataset.swayMode = swayMode;
-    swayBtn.dataset.tooltip = copy;
-  }
-  avatar.dataset.swayMode = swayMode;
-  // SVGs contain one frontal pose, not a direction matrix. Retain the old
-  // direction selection while this mode is active; never silently rotate it.
-  cycleDirBtn.disabled = active || !isAvatarFrozen;
-  cycleDirBtn.classList.toggle('is-disabled', cycleDirBtn.disabled);
-  const directionCopy = active ? '轻摇模式使用正面立绘'
-    : isAvatarFrozen ? '切换立绘' : '冻结后可切换立绘';
-  cycleDirBtn.setAttribute('aria-label', directionCopy);
-  cycleDirBtn.dataset.tooltip = directionCopy;
+  const id = swayMode || requestedSwayMode || 'green';
+  const label = id === 'green' ? '常服' : getAvatar(id)?.label;
+  const copy = '切换轻摇立绘 · ' + label;
+  swayBtn.setAttribute('aria-label', copy);
+  swayBtn.setAttribute('aria-busy', String(requestedSwayMode !== swayMode));
+  swayBtn.dataset.swayMode = id;
+  swayBtn.dataset.tooltip = copy;
+  avatar.dataset.swayMode = id;
+  scheduleNightMoonLayerLayoutSync();
 }
 
-async function setSwayMode(nextMode) {
-  const next = Object.hasOwn(SWAY_AVATARS, nextMode) ? nextMode : 'off';
+async function setSwayMode(next) {
+  const config = getAvatar(next);
+  if (!config) return false;
   const token = ++swaySwapToken;
   requestedSwayMode = next;
   syncSwayControls();
-
-  if (next === 'off') {
-    // A Freeze click during SVG mode selected a neutral PNG without loading it.
-    // Decode the retained/selected frozen pose before revealing it again.
-    if (isAvatarFrozen && swayMode !== 'off') {
-      const col = frozenDirectionCol;
-      const row = frozenDirectionRow;
-      const slot = `c${col}_r${row}`;
-      requestedDirectionSlot = slot;
-      requestedDirectionCol = col;
-      requestedDirectionRow = row;
-      const directionToken = ++directionSwapToken;
-      await swapAvatarFrame(slot, directionFrameUrl(col, row), directionToken, col, row);
-      if (token !== swaySwapToken) return;
-    }
-    // Release mouth listeners and the old SMIL tree as well as image resources.
-    talkingSway?.dispose();
-    talkingSway = null;
-    if (avatarSwayFrame?.tagName !== 'IMG') avatarSwayFrame?.replaceChildren();
-    swayMode = 'off';
-    avatar.classList.remove('sway-mode-active');
-    avatarSwayFrame?.classList.remove('is-active');
-    avatarSwayFrame?.setAttribute('aria-hidden', 'true');
-    avatarSwayFrame?.removeAttribute('src');
-    if (!isAvatarFrozen) setAvatarLook(renderedLookX, renderedLookY);
-    preloadDirectionFrames(requestedDirectionSet);
-    avatar.setAttribute('aria-label', `阿绿方向帧头像：${currentDirectionSlot} · ${directionSetConfig(currentDirectionSet).label}`);
-    syncSpecialVisualState();
-    syncSwayControls();
-    refreshSiteIconForbiddenRect(true);
-    if (avatarSwayStatus) avatarSwayStatus.textContent = '已回到方向立绘';
-    emitAvatarChange();
-    return true;
-  }
-
-  const config = SWAY_AVATARS[next];
-  // Decode off-DOM; retain the current fully rendered pose until ready. The
-  // token prevents a slow request resurrecting a mode after another click.
-  let image = new Image();
-  let candidate = null;
-  image.id = 'avatarSwayFrame';
-  image.className = 'avatar-frame avatar-sway-frame is-active';
-  image.alt = '';
-  image.decoding = 'async';
-  image.draggable = false;
-  image.setAttribute('aria-hidden', 'true');
+  let candidate;
   try {
-    if (config.renderer === 'svg' || config.renderer === 'mesh') {
-      candidate = await createAvatarRenderer({
-        id: next, audio, readEnergy: audioLevel, contextRunning: () => audioCtx?.state === 'running',
-        bounds: avatar.getBoundingClientRect(),
-        onError: error => reportAvatarError(next, error),
-        onRecovery: () => { if (swayMode === next) emitAvatarChange(); },
-      });
-      image = candidate.element;
-    } else {
-      image.src = config.src;
-      await image.decode();
-      if (!image.naturalWidth || !image.naturalHeight) throw new Error('立绘没有可绘制内容');
-    }
+    candidate = await createAvatarRenderer({
+      id: next, audio, mouthInput, readEnergy: audioLevel, contextRunning: () => audioCtx?.state === 'running',
+      bounds: avatar.getBoundingClientRect(),
+      onError: error => reportAvatarError(next, error),
+      onRecovery: () => { if (swayMode === next) emitAvatarChange(); },
+    });
   } catch (error) {
     candidate?.dispose();
     if (token !== swaySwapToken) return false;
     reportAvatarError(next, error);
     requestedSwayMode = swayMode;
     syncSwayControls();
-    if (avatarSwayStatus) avatarSwayStatus.textContent = `${config.label}加载失败，已保留当前立绘，请重试。`;
+    avatarSwayStatus.textContent = swayMode ? '加载失败，已保留当前立绘。' : '立绘加载失败，请点击切换立绘重试。';
+    if (!swayMode) showError(avatarSwayStatus.textContent, 'portrait');
     return false;
   }
   if (token !== swaySwapToken) { candidate?.dispose(); return; }
-  directionSwapToken += 1; // Invalidate any outstanding PNG swap.
-  // A cancelled swap must not leave a requested slot falsely marked as loaded.
-  requestedDirectionSlot = currentDirectionSlot;
-  requestedDirectionCol = Number(currentDirectionSlot[1]);
-  requestedDirectionRow = Number(currentDirectionSlot[4]);
-  clearFrozenC2R2ReturnFade();
   talkingSway?.dispose();
-  // A staged native document must stay in its original parent to retain SMIL.
-  if (image.parentNode === avatarSwayFrame.parentNode) avatarSwayFrame.remove();
-  else avatarSwayFrame.replaceWith(image);
-  avatarSwayFrame = image;
+  avatarSwayFrame.replaceWith(candidate.element);
+  avatarSwayFrame = candidate.element;
+  clearError('portrait');
   talkingSway = candidate;
   swayMode = next;
   talkingSway?.setFrozen(isAvatarFrozen);
+  talkingSway?.setRuntime({ replying: midoriInputDock.dataset.busy === 'true' });
   talkingSway?.start();
-  avatar.style.setProperty('--look-x', '0');
-  avatar.style.setProperty('--look-y', '0');
-  avatar.classList.add('sway-mode-active');
-  avatar.setAttribute('aria-label', `${config.label}轻摇立绘：自动轻摇与眨眼${next === 'swim' ? '' : '、微笑'}`);
-  syncSpecialVisualState();
+  avatar.setAttribute('aria-label', config.label + '动态立绘');
   syncSwayControls();
-  refreshSiteIconForbiddenRect(true);
+  invalidateSiteIcons();
   if (avatarSwayStatus) avatarSwayStatus.textContent = `已切换${config.label}`;
   emitAvatarChange();
   return true;
 }
 
 function avatarSnapshot() {
-  return { ...talkingSway?.getState?.(), id: swayMode, requestedId: requestedSwayMode,
-    expression: talkingSway?.getState?.().expression || 'neutral',
+  const state = talkingSway?.getState();
+  return { ...state, id: swayMode, requestedId: requestedSwayMode,
+    expression: state?.expression || 'neutral',
     loading: swayMode !== requestedSwayMode, frozen: isAvatarFrozen };
 }
 
@@ -5308,8 +3958,14 @@ window.midoriAvatar = Object.freeze({
     if (!selected) throw new Error('立绘未能完成切换');
     return avatarSnapshot();
   },
+  hitTest: (x, y, hoverOnly = false) => talkingSway?.hit(x, y, hoverOnly),
+  cheekPoint: side => talkingSway?.cheekPoint(side),
+  setAccessories(options) {
+    talkingSway?.setAccessories?.(options);
+    return avatarSnapshot();
+  },
   setExpression(id) {
-    if (!getAvatar(swayMode)?.expressions.includes(id)) throw new Error('当前立绘不支持这个表情');
+    if (id !== 'auto' && !getAvatar(swayMode)?.expressions.includes(id)) throw new Error('当前立绘不支持这个表情');
     talkingSway.setExpression(id);
     emitAvatarChange(); return avatarSnapshot();
   },
@@ -5317,12 +3973,21 @@ window.midoriAvatar = Object.freeze({
     talkingSway?.setMotion?.(options);
     emitAvatarChange(); return avatarSnapshot();
   },
+  setSinging(enabled) { webSong.setEnabled(Boolean(enabled)); },
   getState: avatarSnapshot,
 });
 // The existing chat form remains the source of truth for pending replies.
 const avatarConversationObserver = new MutationObserver(() => talkingSway?.setRuntime?.({ replying: midoriInputDock.dataset.busy === 'true' }));
 avatarConversationObserver.observe(midoriInputDock, { attributes: true, attributeFilter: ['data-busy'] });
-window.addEventListener('pagehide', event => { if (!event.persisted) { talkingSway?.dispose(); avatarConversationObserver.disconnect(); } });
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
+  clearTimeout(previewTimer);
+  talkingSway?.dispose();
+  avatarConversationObserver.disconnect();
+  pcmPlayback?.stop();
+  webSpeech.dispose();
+  webSong.dispose();
+});
 
 swayBtn?.addEventListener('click', (event) => {
   if (isModifiedActivation(event)) return;
@@ -5332,44 +3997,36 @@ swayBtn?.addEventListener('click', (event) => {
 syncSwayControls();
 
 freezeBtn.addEventListener('click', toggleFreeze);
-cycleDirBtn.addEventListener('click', cycleFrozenDirection);
 siteIconToggleBtn?.addEventListener('click', (event) => {
   if (isModifiedActivation(event)) return;
   setSiteIconsCollapsed(!areSiteIconsCollapsed);
 });
 modeToggleBtn?.addEventListener('click', toggleTheme);
-midoriYouTubePlayerMinimize?.addEventListener('click', () => {
-  setMidoriYouTubePlayerMinimized(midoriYouTubePlayerDock?.dataset.minimized !== 'true');
+const setMidoriYouTubePlayerMinimized = setupPlayerDock({
+  platform: 'YouTube', dock: midoriYouTubePlayerDock,
+  heading: midoriYouTubePlayerDragHandle, toggle: midoriYouTubePlayerMinimize,
 });
 midoriYouTubePlayerClose?.addEventListener('click', closeMidoriYouTubePlayer);
-midoriBilibiliPlayerMinimize?.addEventListener('click', () => {
-  setMidoriBilibiliPlayerMinimized(midoriBilibiliPlayerDock?.dataset.minimized !== 'true');
+const setMidoriBilibiliPlayerMinimized = setupPlayerDock({
+  platform: 'Bilibili', dock: midoriBilibiliPlayerDock,
+  heading: midoriBilibiliPlayerDragHandle, toggle: midoriBilibiliPlayerMinimize,
 });
 midoriBilibiliPlayerClose?.addEventListener('click', closeMidoriBilibiliPlayer);
-setupMidoriYouTubePlayerResize();
-setupMidoriYouTubePlayerDrag();
-setupMidoriBilibiliPlayerResize();
-setupMidoriBilibiliPlayerDrag();
 
-buildNightStarfield();
+const syncNightSky = setupNightSky(nightStarfield, params.get('meteor') === 'preview');
 const initialTheme = requestedTheme === 'light' || requestedTheme === 'night'
   ? requestedTheme
   : document.documentElement.dataset.theme;
-applyDirectionFrameCalibration(avatarFrame, currentDirectionSlot, currentDirectionSet);
-applyDirectionFrameCalibration(avatarFrameNext, currentDirectionSlot, currentDirectionSet);
 setTheme(initialTheme, { persist: false });
 setupNightMoon2p5d();
 scheduleNightMoonLayerLayoutSync();
-setupPragmataDriftMotion();
+new ResizeObserver(scheduleNightMoonLayerLayoutSync).observe(avatar.closest('.avatar-shell'));
 setupNightSpaceshipMotion();
 setupVoiceCapsuleCanvas();
 setupMidoriInputDock();
 setupFloatingSiteIcons();
 window.addEventListener('resize', setupVoiceCapsuleCanvas);
 window.addEventListener('resize', scheduleNightMoonLayerLayoutSync);
-window.addEventListener('resize', syncPragmataEntryY);
-document.addEventListener('visibilitychange', syncFrozenBlink);
-document.addEventListener('visibilitychange', syncShootingStarScheduler);
 document.addEventListener('visibilitychange', syncNightMoon2p5d);
 document.addEventListener('visibilitychange', syncNightSpaceshipMotion);
 if (voicePreviewMode) tickVoicePreview();
@@ -5377,25 +4034,17 @@ else {
   updateVoiceRing(0);
   updateVoiceCapsuleVisualizer(0, false);
 }
-setVolumeExpanded(false);
-setFrozenBlinkState('open');
-setMouth(0);
-avatar.setAttribute('data-direction-set', currentDirectionSet);
-avatar.setAttribute('data-direction-slot', currentDirectionSlot);
-avatar.setAttribute('aria-label', `阿绿方向帧头像：${currentDirectionSlot} · ${directionSetConfig(currentDirectionSet).label}`);
-syncSpecialVisualState();
-preloadDirectionFrames(DEFAULT_DIRECTION_SET);
-setAvatarLook(0, 0);
+updateVolumeDisplay();
 pauseBtn.setAttribute('aria-pressed', 'false');
 renderRecentItems();
 connectEventBridge();
 loadLiveSelectOverlay();
 
 // Tim-approved close-distance presentation; shares existing SVG/audio owners.
-import { initGachikoiDistance } from './assets/gachikoi/gachikoi-distance.mjs?v=art-scale-v1';
+import { initGachikoiDistance } from './assets/gachikoi/gachikoi-distance.mjs?v=settled-v1';
 initGachikoiDistance({
   avatar, swayBtn, dock: midoriInputDock, voice: voiceVisualizer,
-  getFrame: () => avatarSwayFrame, getMode: () => swayMode, setMode: setSwayMode,
+  getFrame: () => avatarSwayFrame, getMode: () => swayMode,
 });
 
 // Accepted floating timer. Reuse the icon drop guard without calling its respawn.
@@ -5409,4 +4058,88 @@ initPomodoro({
     return {left: rect.left + dock.left, right: rect.right + dock.left,
       top: rect.top + dock.top, bottom: rect.bottom + dock.top};
   },
+}).then(() => {
+  const clock = document.getElementById('midoriPomodoro')?.shadowRoot?.getElementById('clock');
+  if (!clock) return;
+  const invalidate = () => { iconLayout = null; };
+  new MutationObserver(invalidate).observe(clock, {attributes: true, attributeFilter: ['style', 'hidden']});
+  invalidate();
 }).catch(error => console.error('Pomodoro initialization failed', error));
+
+import { initCompanion } from './assets/companion/console.mjs';
+import { initConnections } from './assets/companion/connections.mjs';
+import { namedSpotifyCommand, spotifyMessage } from './assets/companion/music.mjs';
+const previewId = params.get('avatar');
+initCompanion({
+  setPanel: setControlPanelCollapsed, setApps: setSiteIconsCollapsed,
+  freeze: toggleFreeze, select: setSwayMode, preview: previewId === 'green-full' ? 'green' : getAvatar(previewId)?.id,
+  layout: scheduleNightMoonLayerLayoutSync,
+});
+async function openVoiceStream(text, change, current) {
+  if (!window.ReadableStream || !audioCtx || !await preparePCM(audioCtx)) return;
+  if (!current() || pcmPlayback || speechQueueStarting || currentSpeechItem || speechQueue.length ||
+      (!audio.paused && !audio.ended)) return;
+  try {
+    stopLocalAudition();
+    setSpeechPreview(false);
+    pcmPlayback = createPCM({
+      context: audioCtx, audio, analyser, visualizer: voiceCapsuleAnalyser, speech: webSpeech, text,
+      change(phase) {
+        updatePlaybackControls();
+        change(phase);
+      },
+      release() {
+        pcmPlayback = null;
+        cancelAnimationFrame(raf);
+        resetMouthMeter();
+        updatePlaybackControls();
+        if (speechQueue.length) queueMicrotask(playNextQueuedSpeech);
+      },
+    });
+  } catch {
+    return; // Browser rejected the worklet before any text was sent.
+  }
+  currentPlaybackMeta = speechSource = null;
+  updatePlaybackControls();
+  cancelAnimationFrame(raf);
+  tick();
+  return pcmPlayback;
+}
+
+function stopReplyReader() {
+  pcmPlayback?.stop();
+  const owned = item => item && ['reply-reader', 'voice-preview'].includes(item.source);
+  for (let i = speechQueue.length - 1; i >= 0; i--) {
+    if (owned(speechQueue[i])) speechQueue.splice(i, 1);
+  }
+  if (owned(currentPlaybackMeta)) currentPlaybackMeta = null;
+  updatePlaybackControls();
+  if (!owned(currentSpeechItem)) return;
+  speechPlaybackGeneration++;
+  currentSpeechItem = null;
+  speechQueueStarting = false;
+  pauseAudio('朗读已停止');
+  audio.currentTime = 0;
+  webSpeech.stop();
+  resetMouthMeter();
+  generationStatus.textContent = '朗读已停止。';
+  if (speechQueue.length && liveAudioUnlocked) void playNextQueuedSpeech();
+}
+
+replyReader = initConnections(() => setControlPanelCollapsed(false), {
+  unlock: () => { if (!liveAudioUnlocked) void unlockLiveAudio(); },
+  volume: () => audio.muted ? 0 : audio.volume,
+  stop: stopReplyReader,
+  stream: openVoiceStream,
+  play: (audioUrl, text, preview) => queueSpeechItem({
+    source: preview ? 'voice-preview' : 'reply-reader', audioUrl, text,
+    eventId: crypto.randomUUID(), createdAt: new Date().toISOString(),
+  }),
+  clearWarning: clearVoiceWarning,
+  warn: message => showMidoriVoiceWarning({ message }),
+  progress: message => { generationStatus.textContent = message; },
+  status: (provider, enabled) => {
+    const chat = runtimeCapabilities?.chat?.mode === 'pi' ? '已选择本机 Pi' : runtimeCapabilities?.chat?.configured ? '已配置' : '未配置';
+    bridgeStatus.title = `Agent 聊天适配器${chat}，语音服务${provider}，自动朗读${enabled ? "开启" : "关闭"}。`;
+  },
+});

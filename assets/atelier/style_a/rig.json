@@ -1,0 +1,571 @@
+{
+  "id": "style_a",
+  "name": "明前奶绿 · 赛璐璐版 (Style A)",
+  "canvas": [
+    1536,
+    2048
+  ],
+  "anchors": {
+    "headPivot": [
+      776.5,
+      658.0
+    ],
+    "bodyPivot": [
+      795.0,
+      2011.0
+    ],
+    "waistPivot": [
+      779.0,
+      1370.0
+    ],
+    "bustCenter": [
+      779.0,
+      852.7
+    ],
+    "eyeL": [
+      696.2,
+      495.8
+    ],
+    "eyeR": [
+      849.7,
+      487.1
+    ],
+    "mouth": [
+      779.5,
+      592.5
+    ],
+    "faceBox": [
+      613,
+      225,
+      940,
+      642
+    ]
+  },
+  "parts": [
+    {
+      "id": "01_side_braid",
+      "texture": "01_side_braid.png",
+      "bbox": [
+        295,
+        565,
+        609,
+        1126
+      ],
+      "centroid": [
+        609.2,
+        1031.6
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "02_hair_back",
+      "texture": "02_hair_back.png",
+      "bbox": [
+        492,
+        136,
+        559,
+        596
+      ],
+      "centroid": [
+        764.5,
+        439.4
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "04_legs_skirt_back",
+      "texture": "04_legs_skirt_back.png",
+      "bbox": [
+        443,
+        1044,
+        704,
+        993
+      ],
+      "centroid": [
+        790.3,
+        1492.8
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "05_skirt_front",
+      "texture": "05_skirt_front.png",
+      "bbox": [
+        443,
+        971,
+        704,
+        861
+      ],
+      "centroid": [
+        790.2,
+        1322.1
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "06_torso_and_arms",
+      "texture": "06_torso_and_arms.png",
+      "bbox": [
+        541,
+        522,
+        476,
+        914
+      ],
+      "centroid": [
+        783.2,
+        923.7
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "07_collar_tassel",
+      "texture": "07_collar_tassel.png",
+      "bbox": [
+        737,
+        795,
+        106,
+        171
+      ],
+      "centroid": [
+        789.4,
+        881.9
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "09_face_skin",
+      "texture": "09_face_skin.png",
+      "bbox": [
+        607,
+        219,
+        339,
+        429
+      ],
+      "centroid": [
+        773.0,
+        423.4
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "10_blush_heavy",
+      "texture": "10_blush_heavy.png",
+      "bbox": [
+        635,
+        476,
+        284,
+        107
+      ],
+      "centroid": [
+        774.8,
+        528.2
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "11_eye_white_L",
+      "texture": "11_eye_white_L.png",
+      "bbox": [
+        654,
+        472,
+        83,
+        50
+      ],
+      "centroid": [
+        696.2,
+        495.8
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "12_eye_white_R",
+      "texture": "12_eye_white_R.png",
+      "bbox": [
+        809,
+        462,
+        84,
+        52
+      ],
+      "centroid": [
+        849.7,
+        487.1
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "13_iris_L",
+      "texture": "13_iris_L.png",
+      "bbox": [
+        668,
+        461,
+        62,
+        59
+      ],
+      "centroid": [
+        698.6,
+        489.0
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "14_iris_R",
+      "texture": "14_iris_R.png",
+      "bbox": [
+        817,
+        451,
+        62,
+        61
+      ],
+      "centroid": [
+        847.7,
+        480.7
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "15_eye_lash_L",
+      "texture": "15_eye_lash_L.png",
+      "bbox": [
+        631,
+        451,
+        115,
+        72
+      ],
+      "centroid": [
+        683.8,
+        477.4
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "16_eye_lash_R",
+      "texture": "16_eye_lash_R.png",
+      "bbox": [
+        803,
+        446,
+        109,
+        70
+      ],
+      "centroid": [
+        859.0,
+        468.1
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "17_eye_closed_L",
+      "texture": "17_eye_closed_L.png",
+      "bbox": [
+        640,
+        445,
+        105,
+        77
+      ],
+      "centroid": [
+        692.4,
+        502.1
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "18_eye_closed_R",
+      "texture": "18_eye_closed_R.png",
+      "bbox": [
+        802,
+        438,
+        105,
+        75
+      ],
+      "centroid": [
+        853.3,
+        494.2
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "19_eyebrow_L",
+      "texture": "19_eyebrow_L.png",
+      "bbox": [
+        633,
+        418,
+        104,
+        32
+      ],
+      "centroid": [
+        689.6,
+        429.7
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "20_eyebrow_R",
+      "texture": "20_eyebrow_R.png",
+      "bbox": [
+        803,
+        412,
+        98,
+        24
+      ],
+      "centroid": [
+        846.2,
+        422.3
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "21_mouth_neutral",
+      "texture": "21_mouth_neutral.png",
+      "bbox": [
+        747,
+        579,
+        65,
+        31
+      ],
+      "centroid": [
+        779.5,
+        592.5
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "22_mouth_open_a",
+      "texture": "22_mouth_open_a.png",
+      "bbox": [
+        744,
+        570,
+        72,
+        52
+      ],
+      "centroid": [
+        779.3,
+        593.2
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "23_mouth_open_o",
+      "texture": "23_mouth_open_o.png",
+      "bbox": [
+        753,
+        567,
+        51,
+        51
+      ],
+      "centroid": [
+        778.3,
+        592.4
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24_mouth_pout",
+      "texture": "24_mouth_pout.png",
+      "bbox": [
+        753,
+        582,
+        54,
+        27
+      ],
+      "centroid": [
+        779.8,
+        592.6
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24b_mouth_i",
+      "texture": "24b_mouth_i.png",
+      "bbox": [
+        742,
+        575,
+        74,
+        35
+      ],
+      "centroid": [
+        778.6,
+        590.5
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24c_mouth_u",
+      "texture": "24c_mouth_u.png",
+      "bbox": [
+        759,
+        570,
+        40,
+        50
+      ],
+      "centroid": [
+        778.8,
+        594.2
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24d_mouth_e",
+      "texture": "24d_mouth_e.png",
+      "bbox": [
+        743,
+        571,
+        73,
+        50
+      ],
+      "centroid": [
+        779.0,
+        593.5
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24f_mouth_cat",
+      "texture": "24f_mouth_cat.png",
+      "bbox": [
+        744,
+        580,
+        70,
+        32
+      ],
+      "centroid": [
+        778.6,
+        593.7
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "24g_mouth_tongue",
+      "texture": "24g_mouth_tongue.png",
+      "bbox": [
+        742,
+        577,
+        75,
+        39
+      ],
+      "centroid": [
+        779.1,
+        596.3
+      ],
+      "neutralVisible": false
+    },
+    {
+      "id": "27_hair_bangs",
+      "texture": "27_hair_bangs.png",
+      "bbox": [
+        610,
+        198,
+        326,
+        399
+      ],
+      "centroid": [
+        769.5,
+        362.3
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "28_headband",
+      "texture": "28_headband.png",
+      "bbox": [
+        600,
+        239,
+        330,
+        114
+      ],
+      "centroid": [
+        762.6,
+        287.5
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "25_hair_side_L",
+      "texture": "25_hair_side_L.png",
+      "bbox": [
+        492,
+        167,
+        273,
+        714
+      ],
+      "centroid": [
+        609.9,
+        476.8
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "26_hair_side_R",
+      "texture": "26_hair_side_R.png",
+      "bbox": [
+        843,
+        198,
+        215,
+        456
+      ],
+      "centroid": [
+        946.8,
+        468.1
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "08_earring",
+      "texture": "08_earring.png",
+      "bbox": [
+        885,
+        520,
+        53,
+        208
+      ],
+      "centroid": [
+        912.0,
+        641.4
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "29_ahoge",
+      "texture": "29_ahoge.png",
+      "bbox": [
+        685,
+        0,
+        172,
+        183
+      ],
+      "centroid": [
+        751.7,
+        67.0
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "03_lily_ribbons",
+      "texture": "03_lily_ribbons.png",
+      "bbox": [
+        870,
+        194,
+        277,
+        819
+      ],
+      "centroid": [
+        1029.1,
+        603.2
+      ],
+      "neutralVisible": true
+    },
+    {
+      "id": "30_lilies",
+      "texture": "30_lilies.png",
+      "bbox": [
+        844,
+        160,
+        221,
+        410
+      ],
+      "centroid": [
+        969.5,
+        327.1
+      ],
+      "neutralVisible": true
+    }
+  ]
+}

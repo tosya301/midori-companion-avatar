@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "replacementHead": {
+    "file": "head.png",
+    "rect": [
+      600,
+      78,
+      809,
+      956
+    ]
+  },
+  "layers": [
+    {
+      "name": "back-left",
+      "file": "back-left.png",
+      "rect": [
+        766,
+        739,
+        128,
+        227
+      ]
+    },
+    {
+      "name": "back-right",
+      "file": "back-right.png",
+      "rect": [
+        1016,
+        779,
+        144,
+        196
+      ]
+    },
+    {
+      "name": "outer-left",
+      "file": "outer-left.png",
+      "rect": [
+        569,
+        454,
+        149,
+        543
+      ]
+    },
+    {
+      "name": "curl-right",
+      "file": "curl-right.png",
+      "rect": [
+        1118,
+        584,
+        234,
+        409
+      ]
+    },
+    {
+      "name": "front-left",
+      "file": "front-left.png",
+      "rect": [
+        660,
+        754,
+        189,
+        520
+      ]
+    }
+  ],
+  "sourceSha256": "1293dd167a3f921969736524b3bc8e6d2e3510f3bc79a444c21998e877e93e40",
+  "notes": [
+    "Source RGB is preserved on every visible moving hair pixel.",
+    "Five groups include long-forelock internal shade paths omitted by the old attachment-only hair mask.",
+    "All selected source ownership is rendered against every original path in drawing order; hats, face, eye rims and ribbons remain static.",
+    "Place these layers immediately after the replacement head, before the existing neck, jaw, fixed collar and expression patches.",
+    "Root and expression safety pins are runtime obligations; strip-stress images are material coverage diagnostics, not WebGL motion certification.",
+    "Stationary roots stay in the original head; three-pixel same-source backing closes internal GPU alpha seams inside the opaque source silhouette.",
+    "Static internal head backing extends only inside fully opaque original hair and only within maxDisplacement+5 pixels of an adjacent original foreground boundary.",
+    "Body underpaint is supplied by the current semantic body build, including source-coordinate garment ownership corrections."
+  ],
+  "requiredSeamProtection": {
+    "leftSharedSeam": {
+      "layers": [
+        "outer-left",
+        "front-left"
+      ],
+      "polyline": [
+        [
+          667,
+          750
+        ],
+        [
+          680,
+          820
+        ],
+        [
+          704,
+          905
+        ],
+        [
+          726,
+          988
+        ]
+      ],
+      "coreRadius": 5,
+      "feather": 28
+    },
+    "fixedRibbon": {
+      "layers": [
+        "curl-right"
+      ],
+      "rect": [
+        1233,
+        647,
+        54,
+        342
+      ],
+      "feather": 28
+    },
+    "reason": "The single source PNG has adjacent antialiased contours, not complete overlapping surfaces. Pin shared seams while allowing free hair tips to bend."
+  },
+  "recommendedMotion": {
+    "outer-left": {
+      "maxDisplacementPixels": 8,
+      "rootFixedUntilY": 470
+    },
+    "front-left": {
+      "maxDisplacementPixels": 12,
+      "rootFixedUntilY": 770
+    },
+    "curl-right": {
+      "maxDisplacementPixels": 8,
+      "rootFixedUntilY": 600
+    },
+    "back-left": {
+      "maxDisplacementPixels": 4,
+      "rootFixedUntilY": 755
+    },
+    "back-right": {
+      "maxDisplacementPixels": 4,
+      "rootFixedUntilY": 795
+    }
+  }
+}

@@ -73,6 +73,8 @@ export const createSonnetGlitchEffect = (pixi: PixiModule): SonnetGlitchEffect =
         // ever adds off-screen pixels — while shifting the frame that the scene's vignette pass
         // derives its screen coordinates from, which made the vignette pop outward on every glitch
         // transition. The tear samples with uInputClamp, so it never needs the extra margin.
+        resolution: 'inherit',
+        antialias: 'inherit',
         padding: 0,
     });
     filter.enabled = false;

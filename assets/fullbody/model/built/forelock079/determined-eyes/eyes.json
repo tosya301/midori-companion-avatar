@@ -1,0 +1,2000 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "file": "eye0-00-rest.png",
+      "nativeRest": "eye0-00-rest.png",
+      "gazeBase": "eye0-00-base.png",
+      "gazeMask": "../../determined-v22/eye0-00-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0,
+      "smile": 0
+    },
+    {
+      "file": "eye1-00-rest.png",
+      "nativeRest": "eye1-00-rest.png",
+      "gazeBase": "eye1-00-base.png",
+      "gazeMask": "../../determined-v22/eye1-00-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0,
+      "smile": 0
+    },
+    {
+      "file": "eye0-01-rest.png",
+      "nativeRest": "eye0-01-rest.png",
+      "gazeBase": "eye0-01-base.png",
+      "gazeMask": "../../determined-v22/eye0-01-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.015625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-01-rest.png",
+      "nativeRest": "eye1-01-rest.png",
+      "gazeBase": "eye1-01-base.png",
+      "gazeMask": "../../determined-v22/eye1-01-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.015625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-02-rest.png",
+      "nativeRest": "eye0-02-rest.png",
+      "gazeBase": "eye0-02-base.png",
+      "gazeMask": "../../determined-v22/eye0-02-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.03125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-02-rest.png",
+      "nativeRest": "eye1-02-rest.png",
+      "gazeBase": "eye1-02-base.png",
+      "gazeMask": "../../determined-v22/eye1-02-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.03125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-03-rest.png",
+      "nativeRest": "eye0-03-rest.png",
+      "gazeBase": "eye0-03-base.png",
+      "gazeMask": "../../determined-v22/eye0-03-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.046875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-03-rest.png",
+      "nativeRest": "eye1-03-rest.png",
+      "gazeBase": "eye1-03-base.png",
+      "gazeMask": "../../determined-v22/eye1-03-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.046875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-04-rest.png",
+      "nativeRest": "eye0-04-rest.png",
+      "gazeBase": "eye0-04-base.png",
+      "gazeMask": "../../determined-v22/eye0-04-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.0625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-04-rest.png",
+      "nativeRest": "eye1-04-rest.png",
+      "gazeBase": "eye1-04-base.png",
+      "gazeMask": "../../determined-v22/eye1-04-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.0625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-05-rest.png",
+      "nativeRest": "eye0-05-rest.png",
+      "gazeBase": "eye0-05-base.png",
+      "gazeMask": "../../determined-v22/eye0-05-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.078125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-05-rest.png",
+      "nativeRest": "eye1-05-rest.png",
+      "gazeBase": "eye1-05-base.png",
+      "gazeMask": "../../determined-v22/eye1-05-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.078125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-06-rest.png",
+      "nativeRest": "eye0-06-rest.png",
+      "gazeBase": "eye0-06-base.png",
+      "gazeMask": "../../determined-v22/eye0-06-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.09375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-06-rest.png",
+      "nativeRest": "eye1-06-rest.png",
+      "gazeBase": "eye1-06-base.png",
+      "gazeMask": "../../determined-v22/eye1-06-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.09375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-07-rest.png",
+      "nativeRest": "eye0-07-rest.png",
+      "gazeBase": "eye0-07-base.png",
+      "gazeMask": "../../determined-v22/eye0-07-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.109375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-07-rest.png",
+      "nativeRest": "eye1-07-rest.png",
+      "gazeBase": "eye1-07-base.png",
+      "gazeMask": "../../determined-v22/eye1-07-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.109375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-08-rest.png",
+      "nativeRest": "eye0-08-rest.png",
+      "gazeBase": "eye0-08-base.png",
+      "gazeMask": "../../determined-v22/eye0-08-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-08-rest.png",
+      "nativeRest": "eye1-08-rest.png",
+      "gazeBase": "eye1-08-base.png",
+      "gazeMask": "../../determined-v22/eye1-08-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-09-rest.png",
+      "nativeRest": "eye0-09-rest.png",
+      "gazeBase": "eye0-09-base.png",
+      "gazeMask": "../../determined-v22/eye0-09-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.140625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-09-rest.png",
+      "nativeRest": "eye1-09-rest.png",
+      "gazeBase": "eye1-09-base.png",
+      "gazeMask": "../../determined-v22/eye1-09-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.140625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-10-rest.png",
+      "nativeRest": "eye0-10-rest.png",
+      "gazeBase": "eye0-10-base.png",
+      "gazeMask": "../../determined-v22/eye0-10-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.15625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-10-rest.png",
+      "nativeRest": "eye1-10-rest.png",
+      "gazeBase": "eye1-10-base.png",
+      "gazeMask": "../../determined-v22/eye1-10-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.15625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-11-rest.png",
+      "nativeRest": "eye0-11-rest.png",
+      "gazeBase": "eye0-11-base.png",
+      "gazeMask": "../../determined-v22/eye0-11-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.171875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-11-rest.png",
+      "nativeRest": "eye1-11-rest.png",
+      "gazeBase": "eye1-11-base.png",
+      "gazeMask": "../../determined-v22/eye1-11-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.171875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-12-rest.png",
+      "nativeRest": "eye0-12-rest.png",
+      "gazeBase": "eye0-12-base.png",
+      "gazeMask": "../../determined-v22/eye0-12-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.1875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-12-rest.png",
+      "nativeRest": "eye1-12-rest.png",
+      "gazeBase": "eye1-12-base.png",
+      "gazeMask": "../../determined-v22/eye1-12-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.1875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-13-rest.png",
+      "nativeRest": "eye0-13-rest.png",
+      "gazeBase": "eye0-13-base.png",
+      "gazeMask": "../../determined-v22/eye0-13-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.203125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-13-rest.png",
+      "nativeRest": "eye1-13-rest.png",
+      "gazeBase": "eye1-13-base.png",
+      "gazeMask": "../../determined-v22/eye1-13-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.203125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-14-rest.png",
+      "nativeRest": "eye0-14-rest.png",
+      "gazeBase": "eye0-14-base.png",
+      "gazeMask": "../../determined-v22/eye0-14-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.21875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-14-rest.png",
+      "nativeRest": "eye1-14-rest.png",
+      "gazeBase": "eye1-14-base.png",
+      "gazeMask": "../../determined-v22/eye1-14-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.21875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-15-rest.png",
+      "nativeRest": "eye0-15-rest.png",
+      "gazeBase": "eye0-15-base.png",
+      "gazeMask": "../../determined-v22/eye0-15-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.234375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-15-rest.png",
+      "nativeRest": "eye1-15-rest.png",
+      "gazeBase": "eye1-15-base.png",
+      "gazeMask": "../../determined-v22/eye1-15-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.234375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-16-rest.png",
+      "nativeRest": "eye0-16-rest.png",
+      "gazeBase": "eye0-16-base.png",
+      "gazeMask": "../../determined-v22/eye0-16-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.25,
+      "smile": 0
+    },
+    {
+      "file": "eye1-16-rest.png",
+      "nativeRest": "eye1-16-rest.png",
+      "gazeBase": "eye1-16-base.png",
+      "gazeMask": "../../determined-v22/eye1-16-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.25,
+      "smile": 0
+    },
+    {
+      "file": "eye0-17-rest.png",
+      "nativeRest": "eye0-17-rest.png",
+      "gazeBase": "eye0-17-base.png",
+      "gazeMask": "../../determined-v22/eye0-17-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.265625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-17-rest.png",
+      "nativeRest": "eye1-17-rest.png",
+      "gazeBase": "eye1-17-base.png",
+      "gazeMask": "../../determined-v22/eye1-17-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.265625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-18-rest.png",
+      "nativeRest": "eye0-18-rest.png",
+      "gazeBase": "eye0-18-base.png",
+      "gazeMask": "../../determined-v22/eye0-18-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.28125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-18-rest.png",
+      "nativeRest": "eye1-18-rest.png",
+      "gazeBase": "eye1-18-base.png",
+      "gazeMask": "../../determined-v22/eye1-18-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.28125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-19-rest.png",
+      "nativeRest": "eye0-19-rest.png",
+      "gazeBase": "eye0-19-base.png",
+      "gazeMask": "../../determined-v22/eye0-19-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.296875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-19-rest.png",
+      "nativeRest": "eye1-19-rest.png",
+      "gazeBase": "eye1-19-base.png",
+      "gazeMask": "../../determined-v22/eye1-19-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.296875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-20-rest.png",
+      "nativeRest": "eye0-20-rest.png",
+      "gazeBase": "eye0-20-base.png",
+      "gazeMask": "../../determined-v22/eye0-20-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.3125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-20-rest.png",
+      "nativeRest": "eye1-20-rest.png",
+      "gazeBase": "eye1-20-base.png",
+      "gazeMask": "../../determined-v22/eye1-20-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.3125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-21-rest.png",
+      "nativeRest": "eye0-21-rest.png",
+      "gazeBase": "eye0-21-base.png",
+      "gazeMask": "../../determined-v22/eye0-21-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.328125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-21-rest.png",
+      "nativeRest": "eye1-21-rest.png",
+      "gazeBase": "eye1-21-base.png",
+      "gazeMask": "../../determined-v22/eye1-21-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.328125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-22-rest.png",
+      "nativeRest": "eye0-22-rest.png",
+      "gazeBase": "eye0-22-base.png",
+      "gazeMask": "../../determined-v22/eye0-22-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.34375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-22-rest.png",
+      "nativeRest": "eye1-22-rest.png",
+      "gazeBase": "eye1-22-base.png",
+      "gazeMask": "../../determined-v22/eye1-22-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.34375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-23-rest.png",
+      "nativeRest": "eye0-23-rest.png",
+      "gazeBase": "eye0-23-base.png",
+      "gazeMask": "../../determined-v22/eye0-23-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.359375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-23-rest.png",
+      "nativeRest": "eye1-23-rest.png",
+      "gazeBase": "eye1-23-base.png",
+      "gazeMask": "../../determined-v22/eye1-23-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.359375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-24-rest.png",
+      "nativeRest": "eye0-24-rest.png",
+      "gazeBase": "eye0-24-base.png",
+      "gazeMask": "../../determined-v22/eye0-24-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-24-rest.png",
+      "nativeRest": "eye1-24-rest.png",
+      "gazeBase": "eye1-24-base.png",
+      "gazeMask": "../../determined-v22/eye1-24-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-25-rest.png",
+      "nativeRest": "eye0-25-rest.png",
+      "gazeBase": "eye0-25-base.png",
+      "gazeMask": "../../determined-v22/eye0-25-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.390625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-25-rest.png",
+      "nativeRest": "eye1-25-rest.png",
+      "gazeBase": "eye1-25-base.png",
+      "gazeMask": "../../determined-v22/eye1-25-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.390625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-26-rest.png",
+      "nativeRest": "eye0-26-rest.png",
+      "gazeBase": "eye0-26-base.png",
+      "gazeMask": "../../determined-v22/eye0-26-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.40625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-26-rest.png",
+      "nativeRest": "eye1-26-rest.png",
+      "gazeBase": "eye1-26-base.png",
+      "gazeMask": "../../determined-v22/eye1-26-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.40625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-27-rest.png",
+      "nativeRest": "eye0-27-rest.png",
+      "gazeBase": "eye0-27-base.png",
+      "gazeMask": "../../determined-v22/eye0-27-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.421875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-27-rest.png",
+      "nativeRest": "eye1-27-rest.png",
+      "gazeBase": "eye1-27-base.png",
+      "gazeMask": "../../determined-v22/eye1-27-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.421875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-28-rest.png",
+      "nativeRest": "eye0-28-rest.png",
+      "gazeBase": "eye0-28-base.png",
+      "gazeMask": "../../determined-v22/eye0-28-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.4375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-28-rest.png",
+      "nativeRest": "eye1-28-rest.png",
+      "gazeBase": "eye1-28-base.png",
+      "gazeMask": "../../determined-v22/eye1-28-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.4375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-29-rest.png",
+      "nativeRest": "eye0-29-rest.png",
+      "gazeBase": "eye0-29-base.png",
+      "gazeMask": "../../determined-v22/eye0-29-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.453125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-29-rest.png",
+      "nativeRest": "eye1-29-rest.png",
+      "gazeBase": "eye1-29-base.png",
+      "gazeMask": "../../determined-v22/eye1-29-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.453125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-30-rest.png",
+      "nativeRest": "eye0-30-rest.png",
+      "gazeBase": "eye0-30-base.png",
+      "gazeMask": "../../determined-v22/eye0-30-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.46875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-30-rest.png",
+      "nativeRest": "eye1-30-rest.png",
+      "gazeBase": "eye1-30-base.png",
+      "gazeMask": "../../determined-v22/eye1-30-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.46875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-31-rest.png",
+      "nativeRest": "eye0-31-rest.png",
+      "gazeBase": "eye0-31-base.png",
+      "gazeMask": "../../determined-v22/eye0-31-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.484375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-31-rest.png",
+      "nativeRest": "eye1-31-rest.png",
+      "gazeBase": "eye1-31-base.png",
+      "gazeMask": "../../determined-v22/eye1-31-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.484375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-32-rest.png",
+      "nativeRest": "eye0-32-rest.png",
+      "gazeBase": "eye0-32-base.png",
+      "gazeMask": "../../determined-v22/eye0-32-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.5,
+      "smile": 0
+    },
+    {
+      "file": "eye1-32-rest.png",
+      "nativeRest": "eye1-32-rest.png",
+      "gazeBase": "eye1-32-base.png",
+      "gazeMask": "../../determined-v22/eye1-32-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.5,
+      "smile": 0
+    },
+    {
+      "file": "eye0-33-rest.png",
+      "nativeRest": "eye0-33-rest.png",
+      "gazeBase": "eye0-33-base.png",
+      "gazeMask": "../../determined-v22/eye0-33-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.515625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-33-rest.png",
+      "nativeRest": "eye1-33-rest.png",
+      "gazeBase": "eye1-33-base.png",
+      "gazeMask": "../../determined-v22/eye1-33-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.515625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-34-rest.png",
+      "nativeRest": "eye0-34-rest.png",
+      "gazeBase": "eye0-34-base.png",
+      "gazeMask": "../../determined-v22/eye0-34-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.53125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-34-rest.png",
+      "nativeRest": "eye1-34-rest.png",
+      "gazeBase": "eye1-34-base.png",
+      "gazeMask": "../../determined-v22/eye1-34-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.53125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-35-rest.png",
+      "nativeRest": "eye0-35-rest.png",
+      "gazeBase": "eye0-35-base.png",
+      "gazeMask": "../../determined-v22/eye0-35-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.546875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-35-rest.png",
+      "nativeRest": "eye1-35-rest.png",
+      "gazeBase": "eye1-35-base.png",
+      "gazeMask": "../../determined-v22/eye1-35-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.546875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-36-rest.png",
+      "nativeRest": "eye0-36-rest.png",
+      "gazeBase": "eye0-36-base.png",
+      "gazeMask": "../../determined-v22/eye0-36-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.5625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-36-rest.png",
+      "nativeRest": "eye1-36-rest.png",
+      "gazeBase": "eye1-36-base.png",
+      "gazeMask": "../../determined-v22/eye1-36-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.5625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-37-rest.png",
+      "nativeRest": "eye0-37-rest.png",
+      "gazeBase": "eye0-37-base.png",
+      "gazeMask": "../../determined-v22/eye0-37-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.578125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-37-rest.png",
+      "nativeRest": "eye1-37-rest.png",
+      "gazeBase": "eye1-37-base.png",
+      "gazeMask": "../../determined-v22/eye1-37-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.578125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-38-rest.png",
+      "nativeRest": "eye0-38-rest.png",
+      "gazeBase": "eye0-38-base.png",
+      "gazeMask": "../../determined-v22/eye0-38-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.59375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-38-rest.png",
+      "nativeRest": "eye1-38-rest.png",
+      "gazeBase": "eye1-38-base.png",
+      "gazeMask": "../../determined-v22/eye1-38-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.59375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-39-rest.png",
+      "nativeRest": "eye0-39-rest.png",
+      "gazeBase": "eye0-39-base.png",
+      "gazeMask": "../../determined-v22/eye0-39-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.609375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-39-rest.png",
+      "nativeRest": "eye1-39-rest.png",
+      "gazeBase": "eye1-39-base.png",
+      "gazeMask": "../../determined-v22/eye1-39-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.609375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-40-rest.png",
+      "nativeRest": "eye0-40-rest.png",
+      "gazeBase": "eye0-40-base.png",
+      "gazeMask": "../../determined-v22/eye0-40-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-40-rest.png",
+      "nativeRest": "eye1-40-rest.png",
+      "gazeBase": "eye1-40-base.png",
+      "gazeMask": "../../determined-v22/eye1-40-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-41-rest.png",
+      "nativeRest": "eye0-41-rest.png",
+      "gazeBase": "eye0-41-base.png",
+      "gazeMask": "../../determined-v22/eye0-41-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.640625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-41-rest.png",
+      "nativeRest": "eye1-41-rest.png",
+      "gazeBase": "eye1-41-base.png",
+      "gazeMask": "../../determined-v22/eye1-41-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.640625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-42-rest.png",
+      "nativeRest": "eye0-42-rest.png",
+      "gazeBase": "eye0-42-base.png",
+      "gazeMask": "../../determined-v22/eye0-42-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.65625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-42-rest.png",
+      "nativeRest": "eye1-42-rest.png",
+      "gazeBase": "eye1-42-base.png",
+      "gazeMask": "../../determined-v22/eye1-42-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.65625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-43-rest.png",
+      "nativeRest": "eye0-43-rest.png",
+      "gazeBase": "eye0-43-base.png",
+      "gazeMask": "../../determined-v22/eye0-43-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.671875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-43-rest.png",
+      "nativeRest": "eye1-43-rest.png",
+      "gazeBase": "eye1-43-base.png",
+      "gazeMask": "../../determined-v22/eye1-43-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.671875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-44-rest.png",
+      "nativeRest": "eye0-44-rest.png",
+      "gazeBase": "eye0-44-base.png",
+      "gazeMask": "../../determined-v22/eye0-44-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.6875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-44-rest.png",
+      "nativeRest": "eye1-44-rest.png",
+      "gazeBase": "eye1-44-base.png",
+      "gazeMask": "../../determined-v22/eye1-44-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.6875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-45-rest.png",
+      "nativeRest": "eye0-45-rest.png",
+      "gazeBase": "eye0-45-base.png",
+      "gazeMask": "../../determined-v22/eye0-45-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.703125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-45-rest.png",
+      "nativeRest": "eye1-45-rest.png",
+      "gazeBase": "eye1-45-base.png",
+      "gazeMask": "../../determined-v22/eye1-45-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.703125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-46-rest.png",
+      "nativeRest": "eye0-46-rest.png",
+      "gazeBase": "eye0-46-base.png",
+      "gazeMask": "../../determined-v22/eye0-46-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.71875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-46-rest.png",
+      "nativeRest": "eye1-46-rest.png",
+      "gazeBase": "eye1-46-base.png",
+      "gazeMask": "../../determined-v22/eye1-46-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.71875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-47-rest.png",
+      "nativeRest": "eye0-47-rest.png",
+      "gazeBase": "eye0-47-base.png",
+      "gazeMask": "../../determined-v22/eye0-47-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.734375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-47-rest.png",
+      "nativeRest": "eye1-47-rest.png",
+      "gazeBase": "eye1-47-base.png",
+      "gazeMask": "../../determined-v22/eye1-47-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.734375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-48-rest.png",
+      "nativeRest": "eye0-48-rest.png",
+      "gazeBase": "eye0-48-base.png",
+      "gazeMask": "../../determined-v22/eye0-48-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.75,
+      "smile": 0
+    },
+    {
+      "file": "eye1-48-rest.png",
+      "nativeRest": "eye1-48-rest.png",
+      "gazeBase": "eye1-48-base.png",
+      "gazeMask": "../../determined-v22/eye1-48-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.75,
+      "smile": 0
+    },
+    {
+      "file": "eye0-49-rest.png",
+      "nativeRest": "eye0-49-rest.png",
+      "gazeBase": "eye0-49-base.png",
+      "gazeMask": "../../determined-v22/eye0-49-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.765625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-49-rest.png",
+      "nativeRest": "eye1-49-rest.png",
+      "gazeBase": "eye1-49-base.png",
+      "gazeMask": "../../determined-v22/eye1-49-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.765625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-50-rest.png",
+      "nativeRest": "eye0-50-rest.png",
+      "gazeBase": "eye0-50-base.png",
+      "gazeMask": "../../determined-v22/eye0-50-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.78125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-50-rest.png",
+      "nativeRest": "eye1-50-rest.png",
+      "gazeBase": "eye1-50-base.png",
+      "gazeMask": "../../determined-v22/eye1-50-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.78125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-51-rest.png",
+      "nativeRest": "eye0-51-rest.png",
+      "gazeBase": "eye0-51-base.png",
+      "gazeMask": "../../determined-v22/eye0-51-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.796875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-51-rest.png",
+      "nativeRest": "eye1-51-rest.png",
+      "gazeBase": "eye1-51-base.png",
+      "gazeMask": "../../determined-v22/eye1-51-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.796875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-52-rest.png",
+      "nativeRest": "eye0-52-rest.png",
+      "gazeBase": "eye0-52-base.png",
+      "gazeMask": "../../determined-v22/eye0-52-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.8125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-52-rest.png",
+      "nativeRest": "eye1-52-rest.png",
+      "gazeBase": "eye1-52-base.png",
+      "gazeMask": "../../determined-v22/eye1-52-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.8125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-53-rest.png",
+      "nativeRest": "eye0-53-rest.png",
+      "gazeBase": "eye0-53-base.png",
+      "gazeMask": "../../determined-v22/eye0-53-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.828125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-53-rest.png",
+      "nativeRest": "eye1-53-rest.png",
+      "gazeBase": "eye1-53-base.png",
+      "gazeMask": "../../determined-v22/eye1-53-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.828125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-54-rest.png",
+      "nativeRest": "eye0-54-rest.png",
+      "gazeBase": "eye0-54-base.png",
+      "gazeMask": "../../determined-v22/eye0-54-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.84375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-54-rest.png",
+      "nativeRest": "eye1-54-rest.png",
+      "gazeBase": "eye1-54-base.png",
+      "gazeMask": "../../determined-v22/eye1-54-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.84375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-55-rest.png",
+      "nativeRest": "eye0-55-rest.png",
+      "gazeBase": "eye0-55-base.png",
+      "gazeMask": "../../determined-v22/eye0-55-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.859375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-55-rest.png",
+      "nativeRest": "eye1-55-rest.png",
+      "gazeBase": "eye1-55-base.png",
+      "gazeMask": "../../determined-v22/eye1-55-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.859375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-56-rest.png",
+      "nativeRest": "eye0-56-rest.png",
+      "gazeBase": "eye0-56-base.png",
+      "gazeMask": "../../determined-v22/eye0-56-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-56-rest.png",
+      "nativeRest": "eye1-56-rest.png",
+      "gazeBase": "eye1-56-base.png",
+      "gazeMask": "../../determined-v22/eye1-56-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-57-rest.png",
+      "nativeRest": "eye0-57-rest.png",
+      "gazeBase": "eye0-57-base.png",
+      "gazeMask": "../../determined-v22/eye0-57-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.890625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-57-rest.png",
+      "nativeRest": "eye1-57-rest.png",
+      "gazeBase": "eye1-57-base.png",
+      "gazeMask": "../../determined-v22/eye1-57-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.890625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-58-rest.png",
+      "nativeRest": "eye0-58-rest.png",
+      "gazeBase": "eye0-58-base.png",
+      "gazeMask": "../../determined-v22/eye0-58-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.90625,
+      "smile": 0
+    },
+    {
+      "file": "eye1-58-rest.png",
+      "nativeRest": "eye1-58-rest.png",
+      "gazeBase": "eye1-58-base.png",
+      "gazeMask": "../../determined-v22/eye1-58-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.90625,
+      "smile": 0
+    },
+    {
+      "file": "eye0-59-rest.png",
+      "nativeRest": "eye0-59-rest.png",
+      "gazeBase": "eye0-59-base.png",
+      "gazeMask": "../../determined-v22/eye0-59-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.921875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-59-rest.png",
+      "nativeRest": "eye1-59-rest.png",
+      "gazeBase": "eye1-59-base.png",
+      "gazeMask": "../../determined-v22/eye1-59-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.921875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-60-rest.png",
+      "nativeRest": "eye0-60-rest.png",
+      "gazeBase": "eye0-60-base.png",
+      "gazeMask": "../../determined-v22/eye0-60-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.9375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-60-rest.png",
+      "nativeRest": "eye1-60-rest.png",
+      "gazeBase": "eye1-60-base.png",
+      "gazeMask": "../../determined-v22/eye1-60-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.9375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-61-rest.png",
+      "nativeRest": "eye0-61-rest.png",
+      "gazeBase": "eye0-61-base.png",
+      "gazeMask": "../../determined-v22/eye0-61-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.953125,
+      "smile": 0
+    },
+    {
+      "file": "eye1-61-rest.png",
+      "nativeRest": "eye1-61-rest.png",
+      "gazeBase": "eye1-61-base.png",
+      "gazeMask": "../../determined-v22/eye1-61-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.953125,
+      "smile": 0
+    },
+    {
+      "file": "eye0-62-rest.png",
+      "nativeRest": "eye0-62-rest.png",
+      "gazeBase": "eye0-62-base.png",
+      "gazeMask": "../../determined-v22/eye0-62-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.96875,
+      "smile": 0
+    },
+    {
+      "file": "eye1-62-rest.png",
+      "nativeRest": "eye1-62-rest.png",
+      "gazeBase": "eye1-62-base.png",
+      "gazeMask": "../../determined-v22/eye1-62-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.96875,
+      "smile": 0
+    },
+    {
+      "file": "eye0-63-rest.png",
+      "nativeRest": "eye0-63-rest.png",
+      "gazeBase": "eye0-63-base.png",
+      "gazeMask": "../../determined-v22/eye0-63-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 0.984375,
+      "smile": 0
+    },
+    {
+      "file": "eye1-63-rest.png",
+      "nativeRest": "eye1-63-rest.png",
+      "gazeBase": "eye1-63-base.png",
+      "gazeMask": "../../determined-v22/eye1-63-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 0.984375,
+      "smile": 0
+    },
+    {
+      "file": "eye0-64-rest.png",
+      "nativeRest": "eye0-64-rest.png",
+      "gazeBase": "eye0-64-base.png",
+      "gazeMask": "../../determined-v22/eye0-64-window.png",
+      "rect": [
+        762,
+        568,
+        162,
+        184
+      ],
+      "eye": 0,
+      "openness": 1,
+      "smile": 0
+    },
+    {
+      "file": "eye1-64-rest.png",
+      "nativeRest": "eye1-64-rest.png",
+      "gazeBase": "eye1-64-base.png",
+      "gazeMask": "../../determined-v22/eye1-64-window.png",
+      "rect": [
+        984,
+        568,
+        160,
+        184
+      ],
+      "eye": 1,
+      "openness": 1,
+      "smile": 0
+    }
+  ],
+  "nativeGaze": {
+    "rangePixels": [
+      8,
+      4
+    ],
+    "rangeDownPixels": 7,
+    "alphaMode": "straight",
+    "windowChannel": "r",
+    "eyes": [
+      {
+        "eye": 0,
+        "rect": [
+          762,
+          568,
+          162,
+          184
+        ],
+        "iris": "../../determined-v22/eye0-iris.png",
+        "background": "../../determined-v22/eye0-background.png"
+      },
+      {
+        "eye": 1,
+        "rect": [
+          984,
+          568,
+          160,
+          184
+        ],
+        "iris": "../../determined-v22/eye1-iris.png",
+        "background": "../../determined-v22/eye1-background.png"
+      }
+    ]
+  },
+  "coordinates": {
+    "width": 1914,
+    "height": 1989,
+    "eye0": "image-left / eyeROpen",
+    "eye1": "image-right / eyeLOpen"
+  },
+  "provenance": "Approved production v22 SVG, original eye/brow/fringe/mask geometry; 65 openness levels; native/reconstruction gaze blend",
+  "forelock079": {
+    "revision": "external-079-forelock-r2.2-small-hook",
+    "ownershipSha256": "37150b871fde7862e5deca5bdecae874730b94ec9c093d98568123c2802b89ae",
+    "original": "determined-v22/eyes.json"
+  }
+}

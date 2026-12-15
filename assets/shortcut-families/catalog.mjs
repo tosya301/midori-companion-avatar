@@ -2,7 +2,6 @@ export const families = [
   { id:'mail', name:'邮箱', root:'gmail', apps:['gmail','outlook','qq'] },
   { id:'music', name:'音乐', root:'spotify', apps:['spotify','applemusic','netease','qqmusic'] },
   { id:'social', name:'社交', root:'x', apps:['x','xiaohongshu','instagram'] },
-  { id:'creative', name:'创作', root:'figma', apps:['figma','blender','photoshop','aftereffects'] },
   { id:'video', name:'视频', root:'youtube', apps:['youtube','bilibili','tiktok'] },
 ];
 const icon = name => new URL(`./icons/${name}.png`, import.meta.url).href;
@@ -18,10 +17,6 @@ export const apps = {
   x:{name:'X',src:original('x'),href:'https://x.com/',context:'x'},
   xiaohongshu:{name:'小红书',src:icon('xiaohongshu'),href:'https://www.xiaohongshu.com/explore'},
   instagram:{name:'Instagram',src:icon('instagram'),href:'https://www.instagram.com/'},
-  figma:{name:'Figma',src:original('figma'),href:'https://www.figma.com/',context:'figma'},
-  blender:{name:'Blender',src:icon('blender'),launch:'blender'},
-  photoshop:{name:'PS',fullName:'Adobe Photoshop',src:icon('photoshop'),href:'https://www.adobe.com/products/photoshop.html'},
-  aftereffects:{name:'AE',fullName:'Adobe After Effects',src:icon('aftereffects'),href:'https://www.adobe.com/products/aftereffects.html'},
   youtube:{name:'YouTube',src:original('youtube'),href:'https://www.youtube.com/',context:'youtube'},
   bilibili:{name:'Bilibili',src:original('bilibili'),href:'https://www.bilibili.com/',context:'bilibili'},
   tiktok:{name:'TikTok',src:icon('tiktok'),href:'https://www.tiktok.com/'},

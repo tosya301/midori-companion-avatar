@@ -1,8 +1,8 @@
 {
   "version": "milky-v4-talking-mouth-5-small-derived",
   "avatar_key": "v4",
-  "accepted_avatar_svg": "/Users/dperenn/Documents/Codex/2026-09-05/wen/outputs/milky-green-v4-svg/milky-green-v4-smile-plus15.svg",
-  "source_svg": "/Users/dperenn/Documents/Codex/2026-09-05/wen/work/milky-vector/adobe-original.svg",
+  "accepted_avatar_svg": "milky-green-v4-smile-plus15.svg",
+  "source_svg": "adobe-original.svg",
   "coordinate_system": {
     "width": 1914,
     "height": 1989,
