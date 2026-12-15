@@ -359,17 +359,16 @@ function unloadSpotifyLyricsFrame() {
   }
 }
 
-// The embedded Folia flag selects a host-owned clock and already matched LRC.
-// Spotify desktop uses the same contract as local playback. Its local state
-// stays separate from the demo and any explicit Agent push.
-function frameUrlFor(mode, suppliedClock) {
+function frameUrlFor(mode) {
   const theme = currentTheme();
   if (mode.stage084) return `./lyrics-stage/folia-084/index.html?visualizer=${encodeURIComponent(mode.mode)}`;
   if (mode.engine === 'folium') return './lyrics-stage/aurora/index.html';
   if (mode.engine === 'original') {
     return `./lyrics-stage/original/index.html?mode=${encodeURIComponent(mode.mode)}&theme=${theme}`;
   }
-  return `./lyrics-stage/folia/index.html?lyricStage=1&visualizer=${encodeURIComponent(mode.mode)}${suppliedClock ? '&localAudition=1' : ''}`;
+  // Folia calls its host-clock mode "localAudition". Every Midori source
+  // supplies progress and lyrics, including Agent pushes and demo tracks.
+  return `./lyrics-stage/folia/index.html?lyricStage=1&visualizer=${encodeURIComponent(mode.mode)}&localAudition=1`;
 }
 
 function postStateToFrame() {
@@ -402,7 +401,6 @@ function ensureSpotifyLyricsFrame(state) {
   const desktop = state.source === 'spotify-desktop';
   const portrait = desktop && selected.mode === 'monet' && state.track.hasCover;
   const mode = state.lyrics?.lines?.length || portrait ? selected : SPOTIFY_LYRIC_MODES[0];
-  const suppliedClock = isLocalAuditionActive() || desktop;
   const nextFrameKey = `${mode.engine}:${mode.mode}${isLocalAuditionActive() ? ':local-audition' : desktop && mode.engine === 'folia' && !mode.stage084 ? ':desktop' : ''}`;
   currentMode = mode;
   updateStageMenuSelection(selected);
@@ -416,7 +414,7 @@ function ensureSpotifyLyricsFrame(state) {
   if (nextFrameKey !== frameKey) {
     frameKey = nextFrameKey;
     frameReady = false;
-    const nextFrameUrl = frameUrlFor(mode, suppliedClock);
+    const nextFrameUrl = frameUrlFor(mode);
     if (mode.engine === 'folia') {
       frame.src = 'about:blank';
       void foliaServiceWorkerReset.then(() => {

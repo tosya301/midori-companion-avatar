@@ -13,7 +13,14 @@ withAudioServer(async({base:BASE, post, playSample})=>{
     const p=await browser.newPage({viewport:{width:1440,height:1000}});p.setDefaultTimeout(25000);
     p.on('pageerror',e=>report.pageErrors.push(e.message));
     p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ERR_ABORTED'))report.networkFailures.push({url:r.url(),error:r.failure()?.errorText});});
-    p.on('request',r=>{if(!r.url().startsWith(BASE)&&/^https?:/.test(r.url()))report.externalRequests.push(r.url());});
+    const unexpectedLyricRequests=[];
+    p.on('request',r=>{
+      const url=new URL(r.url());
+      if(url.origin!==BASE&&/^https?:$/.test(url.protocol))report.externalRequests.push(r.url());
+      if(url.origin===BASE&&['/api/spotify/progress','/api/lyric-proxy'].includes(url.pathname)){
+        unexpectedLyricRequests.push(r.method()+' '+url.pathname);
+      }
+    });
     await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
     await p.waitForFunction(()=>document.querySelector('#bridgeStatus').textContent.includes('online'));
     assert.equal(await p.title(),`Midori Companion Avatar ${require('../../package.json').version}`);
@@ -177,6 +184,7 @@ withAudioServer(async({base:BASE, post, playSample})=>{
     await p.evaluate(()=>window.__midoriSpotifyLyricsDebug.wake());
     await p.waitForFunction(()=>document.querySelector('#spotifyLyricsLayer').dataset.active==='false');
     report.checks.push('paused published clock hides lyric stage');
+    assert.deepEqual(unexpectedLyricRequests,[],'Folia must use the published clock and lyrics without extra queries');
 
     const source=await fetch(BASE+'/source/folia-source.zip');assert(source.ok,'AGPL corresponding source link served');
     assert.equal(Buffer.from(await source.arrayBuffer()).subarray(0,2).toString(),'PK');

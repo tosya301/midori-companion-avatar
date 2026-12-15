@@ -3,8 +3,8 @@
 <p align="center">和奶绿聊聊天，听她读回复，或一起听首歌。</p>
 
 <p align="center">
-  <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0.zip">下载 v0.4.0 完整版</a></strong>
-  · <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0-lite.zip">下载 v0.4.0 精简版</a></strong>
+  <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0-lyrics-fix.zip">下载 v0.4.0 完整版</a></strong>
+  · <strong><a href="https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0-lite-lyrics-fix.zip">下载 v0.4.0 精简版</a></strong>
   <br>
   <a href="docs/CONNECTIONS.md">连接指南</a>
   · <a href="docs/MUSIC.md">音乐歌词</a>
@@ -20,7 +20,7 @@
 
 ## 第一次打开
 
-准备好 **Python 3.10 或更高版本** 和桌面浏览器。[下载 ZIP](https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0.zip) 后完整解压，打开能看到 `server.py` 的文件夹。运行网页无需安装 Node.js 或下载模型。
+准备好 **Python 3.10 或更高版本** 和桌面浏览器。[下载 ZIP](https://github.com/tosya301/midori-companion-avatar/releases/download/v0.4.0/midori-companion-avatar-v0.4.0-lyrics-fix.zip) 后完整解压，打开能看到 `server.py` 的文件夹。运行网页无需安装 Node.js 或下载模型。
 
 | 系统 | 启动方法 |
 | --- | --- |
